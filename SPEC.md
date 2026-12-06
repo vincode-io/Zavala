@@ -14,6 +14,7 @@ The user is the maintainer of the Embark-on-Mac fork. The suite exists so they c
 | P | Area | Examples |
 |---|---|---|
 | 1 | Outline editing & UI core | create/delete rows, indent/outdent, move up/down, collapse/expand (single and all), split/join on Return/Delete, notes, complete/uncomplete, cut/copy/paste/duplicate, drag-drop, keyboard navigation and focus, text formatting, title and tags field, undo/redo of all of the above |
+| 1b | Persistence: nothing the user typed is lost | an outline survives save, close, and reopen; edits made just before quitting or suspending are kept; rich text, notes, completion, collapse state, and images round-trip; a locked outline round-trips. Tested as *behavior* (what the user sees after reopening), not file format |
 | 2 | Settings, search/replace, tags, links, images, numbering, text zoom, history, Open Quickly, backlinks, lock, print, export, share | setting defaults and how each setting changes editor behavior; find/replace; tags; everything else outside the editing core (decided at Checkpoint C) |
 | 3 | Sync / CloudKit | low priority, because this area will be heavily reworked |
 
@@ -23,10 +24,9 @@ Embark will be built on a fork of this repo, so the suite lives here and travels
 
 ### Out of scope
 
-- Persistence and file format (being replaced, possibly by Automerge). Export output (P2) is a separate, user-facing feature and is in scope. Tests may use OPML import as a *fixture* loader, but they never assert on file format, save timing, or migration.
+- The **byte format** of Zavala's saved files, and migration between formats. The format may be replaced (Automerge, or Markdown with extended attributes), so no test reads or writes it directly. Persistence *behavior* is in scope: see Priority 1b and "Persistence tests" below. Export output (P2) is a separate, user-facing feature and is in scope. Tests may use OPML import as a *fixture* loader.
 - iPhone-only behavior.
 - Salvaging tests from the earlier attempt (commits `bc70519e`..`97bdc514`).
-- Upstream contributions. This suite serves the fork.
 
 ## What makes a test acceptable (the quality bar)
 
@@ -184,8 +184,30 @@ DSL markers: `- ` is a row, two spaces per level, `[x]` means complete, `(+)` me
 **Never**
 - Mark a behavior `covered` without a recorded failing-mutation check.
 - Weaken an assertion, or `.disabled` / skip a test, to get green. A failure is either a bug report or a divergence entry.
-- Assert on persistence format, save timing, or CloudKit record shape (out of scope).
+- Assert on the saved file's format, on exact save timing, or on CloudKit record shape. Persistence tests assert only what the user would see after reopening.
 - Rewrite a test for an intended Embark change without adding a `DIVERGENCES.md` entry.
+
+## Persistence tests (Priority 1b)
+
+**Why this was added.** Zavala has open reports of random data loss (discussion #285: outlines disappearing or corrupted, reported by users who sync through iCloud, not reproducible; Zavala keeps its files in the app group container and syncs through CloudKit). The maintainer also noted (discussion #328) that rich-text formatting is limited by how `NSAttributedString` is serialized: custom attributes are dropped, and Code formatting is restored from a special font. The storage layer is likely to change, so the suite needs tests that describe what must never be lost, and that still pass after the format changes.
+
+**Approach.**
+- **Characterize behavior, not bytes.** Each test builds an outline, saves it through the public API (`Outline.save()`, `forceSave()`, `unload()`, `suspend()`), discards the in-memory state, loads it again, and compares the result with `OutlineSnapshot`. The test never opens the file.
+- **One seam.** Tests use a temporary accounts folder (the `TestHost` setup that already exists). If a test needs to drop the in-memory outline, that is the only production seam allowed, and it is listed in the commit.
+- **Same rules as the rest of the suite.** Each behavior gets an ID (`PS-nnn`) in `BEHAVIORS.md`, a test, and a mutation check. Real bugs found go in the Known bugs table, not into a weakened assertion.
+
+**Behaviors.** The full list is the `PS` rows in `BEHAVIORS.md` (section P1b). In short:
+1. A saved outline reopens with the same rows, nesting, text, notes, completion, and collapsed state.
+2. Edits made just before `unload()`, `suspend()`, or `save()` are kept; none are dropped because a save was still pending.
+3. Unloading an outline that is still in use elsewhere does not discard or save it early (`beingUsedCount`); an extra `unload()` is survivable.
+4. Bold, italic, links, highlight, and Code formatting survive a round trip. Known weak spot: Code is restored from a font, and custom attributes are not encoded.
+5. Images attached to rows survive a round trip, including when the outline is loaded without images first.
+6. A locked outline round-trips and stays locked; its contents are not readable without the key.
+7. Corrupt or truncated data is reported, and does not silently replace a good outline with an empty one.
+
+**Not testable here.** Races between processes that share the files, files evicted by the OS on low disk space, and cross-device merges through CloudKit need real devices or a real container. They stay in the P3 sync inventory, and the findings feed the issue tracker.
+
+**Order of work.** The PS rows are drafted and `uncovered`. Cover them in the order given in the P1b notes; the first group targets the failure mode reported in #285.
 
 ## Success Criteria
 
