@@ -124,6 +124,11 @@ public final class AccountManager {
 		// Send out all the document delete events for this account to clean up the search index
 		localAccount.documents?.forEach { $0.documentDidDelete() }
 
+		// Let go of the file presenters of the account file and of any outline files that are open. Dropping the
+		// objects doesn't: the system keeps every registered presenter alive until it is removed.
+		accountFiles[AccountType.local.rawValue]?.suspend()
+		localAccount.documents?.forEach { $0.suspend() }
+
 		accountsDictionary[AccountType.local.rawValue] = nil
 		accountFiles[AccountType.local.rawValue] = nil
 
@@ -138,6 +143,10 @@ public final class AccountManager {
 		// Send out all the document delete events for this account to clean up the search index
 		cloudKitAccount.documents?.forEach { $0.documentDidDelete() }
 		
+		// Let go of the file presenters, as in `deleteLocalAccount()`.
+		accountFiles[AccountType.cloudKit.rawValue]?.suspend()
+		cloudKitAccount.documents?.forEach { $0.suspend() }
+
 		accountsDictionary[AccountType.cloudKit.rawValue] = nil
 		accountFiles[AccountType.cloudKit.rawValue] = nil
 
