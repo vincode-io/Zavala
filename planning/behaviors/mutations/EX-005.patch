@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..bd1efec4 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1150,7 +1150,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 		html.append("<html>\n")
+ 		html.append("<head>\n")
+ 		html.append("<meta charset=\"utf-8\">\n")
+-		html.append("<title>\(title?.escapingXMLCharacters ?? "")</title>\n")
++		html.append("<title></title>\n")
+ 		html.append("<style>\n")
+ 		html.append("h1 { text-align: center; }\n")
+ 		html.append("</style>\n")

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..530806fa 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -265,7 +265,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 				let (cleanAttrText, newImages) = splitOffImages(attrString: attrText, isNotes: false)
+ 				topicData = cleanAttrText.toData()
+ 				
+-				var notesImages = images?.filter { $0.isInNotes ?? false } ?? [Image]()
++				var notesImages = images ?? [Image]()
+ 				notesImages.append(contentsOf: newImages)
+ 				
+ 				if let images {

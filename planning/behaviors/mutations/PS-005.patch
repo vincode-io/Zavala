@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..7ed91c5b 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -3009,7 +3009,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 							ancestorUpdated: ancestorUpdated,
+ 							updated: updated,
+ 							ancestorNumberingStyle: ancestorNumberingStyle,
+-							numberingStyle: numberingStyle,
++							numberingStyle: nil,
+ 							ancestorAutomaticallyCreateLinks: ancestorAutomaticallyCreateLinks,
+ 							automaticallyCreateLinks: automaticallyCreateLinks,
+ 							ancestorAutomaticallyChangeLinkTitles: ancestorAutomaticallyChangeLinkTitles,

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+index 2b0b2620..9d4d09f0 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+@@ -160,7 +160,7 @@ extension Row: VCKModel {
+ 		var recordNoteData = recordNoteString?.toData()
+ 
+ 		if outline?.isLocked == true, let encryptionService = outline?.encryptionService {
+-			recordTopicData = try? encryptionService.encrypt(recordTopicData)
++			_ = encryptionService
+ 			recordNoteData = try? encryptionService.encrypt(recordNoteData)
+ 		}
+ 

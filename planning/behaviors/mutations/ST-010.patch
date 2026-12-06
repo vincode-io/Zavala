@@ -1,0 +1,13 @@
+diff --git a/Zavala/Settings/SettingsOutlineDefaultsView.swift b/Zavala/Settings/SettingsOutlineDefaultsView.swift
+index 9ff06896..89c7eb23 100644
+--- a/Zavala/Settings/SettingsOutlineDefaultsView.swift
++++ b/Zavala/Settings/SettingsOutlineDefaultsView.swift
+@@ -52,7 +52,7 @@ struct SettingsOutlineDefaultsView: View {
+ 			.onChange(of: correctSpellingAutomatically) { old, new in
+ 				AppDefaults.shared.correctSpellingAutomatically = new
+ 			}
+-			.disabled(checkSpellingWhileTyping == false)
++			.disabled(false)
+ 			.fixMacTogglePadding()
+ 
+ 			Toggle(isOn: $automaticallyCreateLinks) {

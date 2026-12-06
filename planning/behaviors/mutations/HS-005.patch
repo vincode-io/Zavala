@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..98c04a71 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -608,7 +608,7 @@ extension MainSplitViewController: DocumentsDelegate {
+ 			goBackwardStack.removeFirst()
+ 		}
+ 		
+-		if isNavigationBranch, let lastPin, lastPin.document != document {
++		if isNavigationBranch, let lastPin {
+ 			goBackwardStack.insert(lastPin, at: 0)
+ 			goBackwardStack = Array(goBackwardStack.prefix(10))
+ 			self.lastPin = nil

@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..8a6158e1 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -491,7 +491,6 @@ public final class Account: Identifiable, Equatable {
+ 		outline.updateAllLinkRelationships()
+ 		fixAltLinks(excluding: outline)
+ 		
+-		await outline.forceSave()
+ 		saveToCloudKit(document)
+ 		await outline.unload()
+ 

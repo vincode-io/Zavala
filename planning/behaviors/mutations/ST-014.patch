@@ -1,0 +1,13 @@
+diff --git a/Zavala/Utility/OutlineFontCache.swift b/Zavala/Utility/OutlineFontCache.swift
+index 0c5fc29f..ed120c18 100644
+--- a/Zavala/Utility/OutlineFontCache.swift
++++ b/Zavala/Utility/OutlineFontCache.swift
+@@ -63,7 +63,7 @@ class OutlineFontCache {
+ 		if level < topicFonts.count {
+ 			return topicFonts[level]
+ 		} else {
+-			return topicFonts.last ?? UIFont.preferredFont(forTextStyle: .body)
++			return topicFonts.first ?? UIFont.preferredFont(forTextStyle: .body)
+ 		}
+ 	}
+ 	

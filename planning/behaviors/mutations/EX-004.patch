@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..dff99f56 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -800,7 +800,7 @@ private extension Row {
+ 		}
+ 
+ 		// Markdown will try to escape underscores in link URLs, but we don't want that. Most likely they are file names.
+-		let markdown = result.markdownRepresentation
++		let markdown = result.string
+ 		let linkURLPattern = /(!?\[[^\]]*\])\(([^)]+)\)/
+ 		let fixedMarkdown = markdown.replacing(linkURLPattern) { match in
+ 			let linkText = String(match.output.1)

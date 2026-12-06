@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift b/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
+index 2252f29a..e8430b60 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
+@@ -23,7 +23,7 @@ public final class TextChangedCommand: OutlineCommand {
+ 				selection: NSRange) {
+ 		self.row = row
+ 
+-		oldRowStrings = row.rowStrings
++		oldRowStrings = rowStrings
+ 		newRowStrings = rowStrings
+ 		
+ 		super.init(actionName: actionName, undoManager: undoManager, delegate: delegate, outline: outline)

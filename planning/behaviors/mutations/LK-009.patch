@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift b/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
+index 2252f29a..6205da0f 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Commands/TextChangedCommand.swift
+@@ -37,7 +37,7 @@ public final class TextChangedCommand: OutlineCommand {
+ 	}
+ 	
+ 	public override func undo() {
+-		outline.updateRow(row, rowStrings: oldRowStrings, applyChanges: applyChanges)
++		outline.updateRow(row, rowStrings: .topic(NSAttributedString(string: row.topic?.string ?? "")), applyChanges: applyChanges)
+ 	}
+ 	
+ }

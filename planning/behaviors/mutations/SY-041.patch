@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..99ecfd62 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -351,7 +351,7 @@ extension Outline: VCKModel {
+             }
+         }()
+ 
+-        let recordTitle = merge(client: title, ancestor: ancestorTitle, server: serverTitle)
++        let recordTitle = serverTitle ?? title
+         record[Outline.CloudKitRecord.Fields.title] = recordTitle
+ 
+         let recordDisambiguator = merge(client: disambiguator, ancestor: ancestorDisambiguator, server: serverDisambiguator)

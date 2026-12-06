@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
+index 86dc85ba..021ebd88 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
+@@ -24,7 +24,7 @@ final class OPMLVisitor {
+ 	
+ 	func visitor(_ visited: Row) {
+ 		let indent = String(repeating: " ", count: (indentLevel + 1) * 2)
+-		let escapedText = visited.topicMarkdown(type: .opml, useAltLinks: useAltLinks, useSidecar: useSidecar)?.escapingXMLCharacters ?? ""
++		let escapedText = visited.topicMarkdown(type: .opml, useAltLinks: useAltLinks, useSidecar: useSidecar) ?? ""
+ 
+ 		opml.append(indent + "<outline text=\"\(escapedText)\"")
+ 		if let escapedNote = visited.noteMarkdown(type: .opml, useAltLinks: useAltLinks, useSidecar: useSidecar)?.escapingXMLCharacters {

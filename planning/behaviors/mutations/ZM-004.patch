@@ -1,0 +1,21 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..d16b8a1d 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -394,12 +394,14 @@ final class AppDefaults {
+ 		}
+ 	}
+ 	
++	nonisolated(unsafe) static var memoryZoom = 0
+ 	var textZoom: Int {
+ 		get {
+-			return Self.int(for: Key.textZoom)
++			return Self.memoryZoom
+ 		}
+ 		set {
+-			Self.setInt(for: Key.textZoom, newValue)
++			Self.memoryZoom = newValue
++			NotificationCenter.default.post(name: UserDefaults.didChangeNotification, object: nil)
+ 		}
+ 	}
+ 	

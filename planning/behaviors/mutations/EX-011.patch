@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..0e9834f9 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -781,7 +781,7 @@ private extension Row {
+ 			let sortedImages = images.sorted(by: { $0.offset ?? 0 > $1.offset ?? 0 })
+ 			for image in sortedImages {
+ 				let markdownString = if useSidecar {
+-					"![](\(dirName)/\(image.id.imageUUID).png)"
++					"![](\(image.id.imageUUID).png)"
+ 				} else {
+ 					"![](\(image.id.imageUUID).png)"
+ 				}

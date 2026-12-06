@@ -1,0 +1,16 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..74f03bb9 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -658,11 +658,6 @@ public final class Account: Identifiable, Equatable {
+ 			tags = [Tag]()
+ 		}
+ 		
+-		// Recursively try to create any skipped tag levels
+-		if let tagParentName = tag.parentName {
+-			createTag(name: tagParentName)
+-		}
+-		
+ 		tags?.append(tag)
+ 		tags?.sort(by: { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending })
+ 		accountTagsDidChange()

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..6823e478 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1237,7 +1237,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 			opml.append("  <correctSpellingAutomatically>\(correctSpellingAutomatically ? "true" : "false")</correctSpellingAutomatically>\n")
+ 		}
+ 
+-		if !(tagIDs?.isEmpty ?? true) {
++		if (tagIDs?.isEmpty ?? true) {
+ 			opml.append("  <tags>\n")
+ 			for tag in tags {
+ 				opml.append("    <tag>\(tag.name.escapingXMLCharacters)</tag>\n")

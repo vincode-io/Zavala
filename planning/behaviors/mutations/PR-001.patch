@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/PrintDocVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/PrintDocVisitor.swift
+index 2c91cda2..212350b5 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/PrintDocVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/PrintDocVisitor.swift
+@@ -87,7 +87,7 @@ private extension PrintDocVisitor {
+ 			attrs[.strikethroughStyle] = 0
+ 		}
+ 		
+-		let fontSize = CGFloat(indentLevel < 3 ? 18 - ((indentLevel + 1) * 2) : 12)
++		let fontSize = CGFloat(16)
+ 
+ 		let topicFont = if let descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body).withDesign(.serif) {
+ 			UIFont(descriptor: descriptor, size: fontSize)

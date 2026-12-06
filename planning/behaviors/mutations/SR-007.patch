@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..cfa9db32 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1443,7 +1443,6 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 				coordinate.row.topic = mutableAttrString
+ 			}
+ 			
+-			coordinate.range.length = 0
+ 
+ 			if let reload = coordinate.row.shadowTableIndex {
+ 				reloads.insert(reload)

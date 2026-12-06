@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..623e6db7 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -703,7 +703,7 @@ public final class Account: Identifiable, Equatable {
+ 		
+ 		// Recursively try to delete any unused tag levels
+ 		if let oldTagParentName {
+-			deleteTag(name: oldTagParentName)
++			_ = oldTagParentName
+ 		}
+ 
+ 		tags?.sort(by: { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending })

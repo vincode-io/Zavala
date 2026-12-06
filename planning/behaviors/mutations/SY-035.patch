@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..162dd977 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -532,8 +532,6 @@ public final class Account: Identifiable, Equatable {
+ 	
+ 	func apply(_ update: CloudKitOutlineUpdate) async throws {
+ 		guard !update.isDelete else {
+-			guard let document = findDocument(documentUUID: update.documentID.documentUUID) else { return }
+-			deleteDocument(document, updateCloudKit: false)
+ 			return
+ 		}
+ 		

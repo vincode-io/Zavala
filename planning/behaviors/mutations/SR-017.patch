@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..3a96d1ca 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -2359,7 +2359,7 @@ extension EditorViewController: EditorFindSessionDelegate {
+ 												 undoManager: undoManager,
+ 												 delegate: self,
+ 												 outline: outline,
+-												 coordinates: outline.searchResultCoordinates,
++												 coordinates: Array(outline.searchResultCoordinates.prefix(1)),
+ 												 replacementText: replacementText)
+ 		
+ 		command.execute()

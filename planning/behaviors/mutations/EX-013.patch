@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..c847861d 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -764,7 +764,7 @@ private extension Row {
+ 			}
+ 		}
+ 
+-		if useAltLinks {
++		if false {
+ 			result.enumerateAttribute(.link, in: .init(location: 0, length: result.length), options: []) { (value, range, _) in
+ 				guard let url = value as? URL,
+ 					  let entityID = EntityID(url: url),

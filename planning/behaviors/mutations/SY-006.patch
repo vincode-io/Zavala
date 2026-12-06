@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift b/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
+index 352812b1..51bb7e9c 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
+@@ -141,7 +141,7 @@ public final class AccountManager {
+ 		accountsDictionary[AccountType.cloudKit.rawValue] = nil
+ 		accountFiles[AccountType.cloudKit.rawValue] = nil
+ 
+-		try? FileManager.default.removeItem(atPath: cloudKitAccountFolder.path)
++
+ 
+ 		accountManagerAccountsDidChange()
+ 

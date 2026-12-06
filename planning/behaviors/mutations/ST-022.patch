@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..32334294 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -1668,7 +1668,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 												preferredStyle: .alert)
+ 		
+ 		let alwaysDeleteCompletedAction = UIAlertAction(title: .deleteAlwaysControlLabel, style: .destructive) { [weak self] action in
+-			AppDefaults.shared.confirmDeleteCompletedRows = false
+ 			self?.deleteRows(completedRows, currentRow: self?.currentRows?.first, rowStrings: self?.currentRowStrings)
+ 		}
+ 		alertController.addAction(alwaysDeleteCompletedAction)

@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..f2f3da71 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -1912,7 +1912,7 @@ extension EditorViewController: UICollectionViewDelegate, UICollectionViewDataSo
+ 				return 0
+ 			}
+ 		case Outline.Section.backlinks.rawValue:
+-			return outline == nil ? 0 : 1
++			return 0
+ 		default:
+ 			return outline?.shadowTable?.count ?? 0
+ 		}

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Commands/ReplaceSearchResultCommand.swift b/VinOutlineKit/Sources/VinOutlineKit/Commands/ReplaceSearchResultCommand.swift
+index c96f3a50..a3302a41 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Commands/ReplaceSearchResultCommand.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Commands/ReplaceSearchResultCommand.swift
+@@ -43,7 +43,7 @@ public final class ReplaceSearchResultCommand: OutlineCommand {
+ 		}
+ 		
+ 		for (row, rowStrings) in oldRowStrings {
+-			outline.updateRow(row, rowStrings: rowStrings, applyChanges: true)
++			_ = (row, rowStrings)
+ 		}
+ 	}
+ 	

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift b/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
+index 0b45de0e..7356ebaf 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/AccountManager.swift
+@@ -126,8 +126,6 @@ public final class AccountManager {
+ 
+ 		// Let go of the file presenters of the account file and of any outline files that are open. Dropping the
+ 		// objects doesn't: the system keeps every registered presenter alive until it is removed.
+-		accountFiles[AccountType.local.rawValue]?.suspend()
+-		localAccount.documents?.forEach { $0.suspend() }
+ 
+ 		accountsDictionary[AccountType.local.rawValue] = nil
+ 		accountFiles[AccountType.local.rawValue] = nil

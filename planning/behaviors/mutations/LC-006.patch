@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..b7e0afca 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -338,7 +338,7 @@ class MainSplitViewController: UISplitViewController, MainCoordinator, MainCoord
+ 		case .share, .showGetInfo, .deleteOutline, .exportPDFDocs, .exportPDFLists, .exportHTMLDocs, .exportHTMLLists, .exportMarkdownDocs, .exportMarkdownLists, .exportOPMLs, .printDocs, .printLists, .printScreens:
+ 			return !isOutlineFunctionsUnavailable
+ 		case .addLock:
+-			return !isOutlineFunctionsUnavailable && editorViewController?.outline?.isLocked != true && editorViewController?.outline?.isCollaborating != true
++			return !isOutlineFunctionsUnavailable && editorViewController?.outline?.isLocked != true
+ 		case .removeLock:
+ 			if let outline = editorViewController?.outline {
+ 				return outline.isLocked == true

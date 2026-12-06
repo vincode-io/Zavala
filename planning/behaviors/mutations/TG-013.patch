@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..ba90dcaa 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -638,7 +638,7 @@ public final class Account: Identifiable, Equatable {
+ 	
+ 	@discardableResult
+ 	public func createTag(name: String) -> Tag {
+-		let normalizedName = Tag.normalize(name: name)
++		let normalizedName = Tag.normalize(name: name) + "x"
+ 		
+ 		if let tag = tags?.first(where: { $0.name == normalizedName }) {
+ 			return tag

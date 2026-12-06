@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..37d477f5 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -519,7 +519,7 @@ public final class Account: Identifiable, Equatable {
+ 
+ 		if let tags {
+             for tag in tags {
+-                outline.createTag(tag)
++                _ = tag
+             }
+ 		}
+ 		

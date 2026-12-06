@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..d67e6673 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -156,7 +156,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 	public var outlineNumbering: String? {
+ 		switch outline?.numberingStyle {
+ 		case .simple: return simpleNumbering
+-		case .decimal: return decimalNumbering
++		case .decimal: return simpleNumbering
+ 		case .legal: return legalNumbering
+ 		default: return nil
+ 		}

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..7d3c39fd 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -2750,8 +2750,6 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 			return
+ 		}
+ 
+-		guard beingUsedCount == 0 else { return }
+-
+ 		await rowsFile?.saveIfNecessary()
+ 		rowsFile?.suspend()
+ 		rowsFile = nil

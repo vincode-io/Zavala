@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..413610f6 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -3108,7 +3108,6 @@ private extension Outline {
+ 	func outlineContentDidChange() {
+ 		self.updated = Date()
+ 		requestCloudKitUpdate(for: id)
+-		rowsFile?.markAsDirty()
+ 	}
+ 	
+ 	func outlineViewPropertyDidChange() {

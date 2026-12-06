@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..413b7094 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -145,7 +145,6 @@ extension Outline: VCKModel {
+ 			}
+ 
+ 			if isNewRow {
+-				addToIndex(row)
+ 				needsHierarchyRebuild = true
+ 			}
+ 		}

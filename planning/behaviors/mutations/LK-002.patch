@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainCoordinator.swift b/Zavala/MainCoordinator.swift
+index f4a36842..4f4f0543 100644
+--- a/Zavala/MainCoordinator.swift
++++ b/Zavala/MainCoordinator.swift
+@@ -96,7 +96,7 @@ extension MainCoordinator {
+ 	}
+ 
+ 	func copyDocumentLink() {
+-		UIPasteboard.general.url = selectedDocuments.first?.id.url
++		UIPasteboard.general.url = nil
+ 	}
+ 	
+ 	func showSettings() {

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownListVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownListVisitor.swift
+index b1660c50..0ee01bc2 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownListVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownListVisitor.swift
+@@ -39,7 +39,7 @@ final class MarkdownListVisitor {
+ 
+ 		// Strikethrough can't span paragraphs, so a completed topic with more than one has each one struck through.
+ 		var topicParagraphs = topicMarkdown.components(separatedBy: "\n\n")
+-		if visited.isComplete ?? false {
++		if false {
+ 			topicParagraphs = topicParagraphs.map { $0.isEmpty ? $0 : "~~\($0)~~" }
+ 		}
+ 

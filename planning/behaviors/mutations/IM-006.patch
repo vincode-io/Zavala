@@ -1,0 +1,12 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..b05e5b06 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -792,7 +792,6 @@ extension MainSplitViewController: EditorDelegate {
+ 			if let pngData = image.pngData() {
+ 				activity.userInfo = [UIImage.UserInfoKeys.pngData: pngData]
+ 			}
+-			UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil, errorHandler: nil)
+ 		} else {
+ 			let imageVC = UIStoryboard.image.instantiateController(ofType: ImageViewController.self)
+ 			imageVC.image = image

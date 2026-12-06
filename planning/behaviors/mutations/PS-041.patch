@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+index f6e0e62c..13fe7e4d 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+@@ -30,6 +30,7 @@ public extension Outline {
+ 			// the remove lock sync happened. That makes it impossible to decrypt the data on disk, so we get
+ 			// here. It doesn't matter though because on an unlock, we sync all the rows in the outline anyway.
+ 			logger.info("Rows read deserialization failed: \(error.localizedDescription, privacy: .public)")
++			account?.accountManager?.errorHandler?.presentError(error, title: "Cannot Read Outline")
+ 			return
+ 		}
+ 

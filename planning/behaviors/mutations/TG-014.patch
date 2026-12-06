@@ -1,0 +1,17 @@
+diff --git a/Zavala/Collections/CollectionsViewController.swift b/Zavala/Collections/CollectionsViewController.swift
+index 31272ea2..f4437798 100644
+--- a/Zavala/Collections/CollectionsViewController.swift
++++ b/Zavala/Collections/CollectionsViewController.swift
+@@ -733,7 +733,11 @@ private extension CollectionsViewController {
+ 			alert.addAction(deleteAction)
+ 			alert.addAction(UIAlertAction(title: .cancelControlLabel, style: .cancel))
+ 			alert.preferredAction = deleteAction
+-			self?.present(alert, animated: true, completion: nil)
++			for element in tagDocuments {
++				if let tag = element.tag {
++					element.account?.forceDeleteTag(tag)
++				}
++			}
+ 		}
+ 		
+ 		return action

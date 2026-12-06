@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+index d0b89655..a2e755d1 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+@@ -22,7 +22,7 @@ final class SearchResultVisitor {
+ 		if options.contains(.caseInsensitive) {
+ 			searchRegEx = search.searchRegEx(caseInsensitive: true)
+ 		} else {
+-			searchRegEx = search.searchRegEx(caseInsensitive: false)
++			searchRegEx = nil
+ 		}
+ 		
+ 		self.isCompletedFilterOn = isCompletedFilterOn

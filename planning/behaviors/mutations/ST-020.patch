@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppDelegate.swift b/Zavala/AppDelegate.swift
+index 4183ffed..23b6fe6a 100644
+--- a/Zavala/AppDelegate.swift
++++ b/Zavala/AppDelegate.swift
+@@ -786,7 +786,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, FileActionResponder {
+ 		builder.insertChild(sortDocumentsMenu, atStartOfMenu: .view)
+ 
+ 		// Shortcuts Menu
+-		if AppDefaults.shared.showShortcutsMenu {
++		if true {
+ 			var shortcutItems = [UIAction]()
+ 			for (index, shortcutName) in AppDefaults.shared.shortcutsMenuEntries.enumerated() {
+ 				shortcutItems.append(UIAction(title: shortcutName) { [weak self] _ in

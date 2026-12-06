@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..e3a9d0c3 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -917,8 +917,6 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 	}
+ 
+ 	public func createTag(_ tag: Tag) {
+-		guard !hasTag(tag) else { return }
+-		
+ 		if isCloudKit && ancestorTagIDs == nil {
+ 			ancestorTagIDs = tagIDs
+ 		}

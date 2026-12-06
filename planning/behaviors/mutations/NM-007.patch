@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowContainer.swift b/VinOutlineKit/Sources/VinOutlineKit/RowContainer.swift
+index 8a5623cc..804b3f87 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowContainer.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowContainer.swift
+@@ -24,7 +24,7 @@ public extension RowContainer {
+ 	}
+ 
+ 	func firstIndexOfRow(_ row: Row) -> Int? {
+-		return rows.firstIndex(where: { $0.id == row.id })
++		return rows.filter { !($0.isComplete ?? false) || $0.id == row.id }.firstIndex(where: { $0.id == row.id })
+ 	}
+ 
+ 	func containsRow(_ row: Row) -> Bool {

@@ -1,0 +1,15 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitOutlineZoneDelegate.swift b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitOutlineZoneDelegate.swift
+index 90177502..c2878736 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitOutlineZoneDelegate.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitOutlineZoneDelegate.swift
+@@ -91,10 +91,6 @@ class CloudKitOutlineZoneDelegate: VCKZoneDelegate {
+ 		}
+ 
+ 		for changedRecord in changed {
+-			guard !requestRecordIDs.contains(changedRecord.recordID) else {
+-				continue
+-			}
+-
+ 			if let shareRecord = changedRecord as? CKShare {
+ 				shareUpdates.append((shareRecord.recordID, shareRecord))
+ 			} else {

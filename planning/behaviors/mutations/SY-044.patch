@@ -1,0 +1,14 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..95ca4450 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -490,8 +490,7 @@ private extension Outline {
+ 		guard hasLegacyTopLevel || hasLegacyRowOrders else { return false }
+ 
+ 		// Check if rows are missing fractional indices
+-		let rowsMissingOrder = rowIndex.values.contains { $0.order.isEmpty }
+-		return rowsMissingOrder
++		return false
+ 	}
+ 
+ 	/// Migrate from CloudKit legacy rowOrder to fractional indexing.

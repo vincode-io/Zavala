@@ -1,0 +1,13 @@
+diff --git a/Zavala/Settings/SettingsFontsView.swift b/Zavala/Settings/SettingsFontsView.swift
+index 7fedf872..50f280cb 100644
+--- a/Zavala/Settings/SettingsFontsView.swift
++++ b/Zavala/Settings/SettingsFontsView.swift
+@@ -37,7 +37,7 @@ struct SettingsFontsView: View {
+ 			}
+ 		}
+ 		.alert(String.restoreDefaultsMessage, isPresented: $restoreAlertIsPresenting) {
+-			Button(String.cancelControlLabel, role: .cancel) {}
++			Button(String.cancelControlLabel, role: .cancel) { AppDefaults.shared.outlineFonts = OutlineFontDefaults.defaults }
+ 			Button(String.restoreControlLabel, role: .destructive) {
+ 				AppDefaults.shared.outlineFonts = OutlineFontDefaults.defaults
+ 			}

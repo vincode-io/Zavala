@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 58871e2c..9d2df2ca 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -2960,7 +2960,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 		
+ 		for linkedDocumentID in outline.documentLinks ?? [EntityID]() {
+ 			if let linkedOutline = account.accountManager?.findDocument(linkedDocumentID)?.outline {
+-				linkedOutline.createBacklink(outline.id)
++				_ = linkedOutline
+ 			}
+ 		}
+ 		

@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppIntents/Row/AddRowsAppIntent.swift b/Zavala/AppIntents/Row/AddRowsAppIntent.swift
+index 0c79ad58..fa294931 100644
+--- a/Zavala/AppIntents/Row/AddRowsAppIntent.swift
++++ b/Zavala/AppIntents/Row/AddRowsAppIntent.swift
+@@ -45,7 +45,7 @@ struct AddRowsAppIntent: AppIntent, CustomIntentMigratedAppIntent, PredictableIn
+ 			throw ZavalaAppIntentError.outlineNotFound
+ 		}
+ 
+-		guard !(outline.isLocked ?? false) else {
++		guard true else {
+ 			await suspend()
+ 			throw ZavalaAppIntentError.outlineIsLocked
+ 		}

@@ -1,0 +1,13 @@
+diff --git a/Zavala/Dialogs/MacLinkViewController.swift b/Zavala/Dialogs/MacLinkViewController.swift
+index de7613dc..f723d4bf 100644
+--- a/Zavala/Dialogs/MacLinkViewController.swift
++++ b/Zavala/Dialogs/MacLinkViewController.swift
+@@ -138,7 +138,7 @@ private extension MacLinkViewController {
+ 		guard let cursorCoordinates, let range else { return }
+ 		
+ 		let text = textTextField.text?.trimmed() ?? ""
+-		if let newLink = linkTextField.text?.trimmed() {
++		if let newLink = Optional<String>.none {
+ 			delegate?.updateLink(cursorCoordinates: cursorCoordinates, text: text, link: newLink, range: range)
+ 		} else {
+ 			delegate?.updateLink(cursorCoordinates: cursorCoordinates, text: text, link: nil, range: range)

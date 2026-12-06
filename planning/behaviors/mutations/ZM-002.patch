@@ -1,0 +1,13 @@
+diff --git a/Zavala/Utility/OutlineFontCache.swift b/Zavala/Utility/OutlineFontCache.swift
+index 0c5fc29f..e70a5202 100644
+--- a/Zavala/Utility/OutlineFontCache.swift
++++ b/Zavala/Utility/OutlineFontCache.swift
+@@ -127,7 +127,7 @@ extension OutlineFontCache {
+ 		for field in sortedFields {
+ 			guard let config = outlineFonts?.rowFontConfigs[field] else { continue }
+ 			
+-			let fontSize = config.size + textZoom > 0 ? config.size + textZoom : 1
++			let fontSize = config.size + textZoom
+ 			guard let font = UIFont(name: config.name, size: CGFloat(fontSize)) else { continue }
+ 			
+ 			switch field {

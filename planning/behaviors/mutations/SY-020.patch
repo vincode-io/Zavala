@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 58871e2c..e8360472 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1282,7 +1282,6 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 		self.title = title
+ 		updated = Date()
+ 		documentTitleDidChange()
+-		requestCloudKitUpdate(for: id)
+ 	}
+ 	
+ 	public func update(disambiguator: Int) {

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..ff5138b6 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -672,7 +672,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 		return RowCoder(cloudKitMetaData: cloudKitMetaData,
+ 						id: id,
+ 						ancestorTopicData: ancestorTopicData,
+-						topicData: topicData,
++						topicData: topic.flatMap { NSAttributedString(string: $0.string).toData() },
+ 						ancestorNoteData: ancestorNoteData,
+ 						noteData: noteData,
+ 						isExpanded: isExpanded,

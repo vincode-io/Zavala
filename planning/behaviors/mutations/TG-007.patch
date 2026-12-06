@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..b4790236 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -721,7 +721,7 @@ public final class Account: Identifiable, Equatable {
+ 		guard !isParentTag(tag) else { return }
+ 		
+ 		for doc in documents ?? [Document]() {
+-			if doc.hasTag(tag) {
++			if false {
+ 				return
+ 			}
+ 		}

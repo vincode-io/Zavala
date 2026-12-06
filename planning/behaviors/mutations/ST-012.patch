@@ -1,0 +1,13 @@
+diff --git a/Zavala/OutlineFonts/OutlineFontDefaults.swift b/Zavala/OutlineFonts/OutlineFontDefaults.swift
+index 26d0b103..ecd69bf2 100644
+--- a/Zavala/OutlineFonts/OutlineFontDefaults.swift
++++ b/Zavala/OutlineFonts/OutlineFontDefaults.swift
+@@ -12,7 +12,7 @@ struct OutlineFontDefaults: Equatable {
+ 	static var defaults: OutlineFontDefaults {
+ 		var defaults = OutlineFontDefaults()
+ 		#if targetEnvironment(macCatalyst) || canImport(AppKit)
+-		defaults.rowFontConfigs[.title] = OutlineFontConfig(name: "Helvetica Neue", size: 26, color: .primaryText)
++		defaults.rowFontConfigs[.title] = OutlineFontConfig(name: "Helvetica Neue", size: 27, color: .primaryText)
+ 		defaults.rowFontConfigs[.tags] = tagConfigV2
+ 		defaults.rowFontConfigs[.rowNumbering(1)] = OutlineFontConfig(name: "Helvetica Neue", size: 14, color: .secondaryText)
+ 		defaults.rowFontConfigs[.rowTopic(1)] = OutlineFontConfig(name: "Helvetica Neue", size: 14, color: .primaryText)

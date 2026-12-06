@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..ad8c4b5c 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1397,8 +1397,6 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 
+ 		self.searchText = searchText
+ 
+-		clearSearchResults()
+-
+ 		if searchText.isEmpty {
+ 			isSearching = .beginSearch
+ 		} else {

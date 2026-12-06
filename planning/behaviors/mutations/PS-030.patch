@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+index f6e0e62c..fc78f07a 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+@@ -9,7 +9,7 @@ public extension Outline {
+ 
+ 	func loadRowFileData(_ data: Data) {
+ 		var rowData = data
+-		if isLocked == true, let encryptionService {
++		if isLocked == true && false, let encryptionService {
+ 			do {
+ 				if let decryptedData = try encryptionService.decrypt(data) {
+ 					rowData = decryptedData

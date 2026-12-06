@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..c679c64f 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -855,7 +855,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 			}
+ 			
+ 			if rowSpacingSize != AppDefaults.shared.rowSpacingSize {
+-				rowSpacingSize = AppDefaults.shared.rowSpacingSize
+ 				collectionView.reloadData()
+ 			}
+ 

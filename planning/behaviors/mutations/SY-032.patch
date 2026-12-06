@@ -1,0 +1,14 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..2582729f 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -168,8 +168,7 @@ extension Outline: VCKModel {
+ 		}
+ 
+ 		for deleteRecordID in update.deleteRowRecordIDs {
+-			if let row = rowIndex[deleteRecordID.rowUUID] {
+-				removeFromIndex(row)
++			if rowIndex[deleteRecordID.rowUUID] != nil {
+ 				needsHierarchyRebuild = true
+ 			}
+ 		}

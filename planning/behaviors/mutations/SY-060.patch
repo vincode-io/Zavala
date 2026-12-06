@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..2fc0feeb 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -227,7 +227,6 @@ extension Outline: VCKModel {
+ 		changes.append(OutlineElementChanges(section: adjustedRowsSection, reloads: reloadIndexes))
+ 
+ 		if !changes.isEmpty {
+-			outlineElementsDidChange(changes)
+ 		}
+ 	}
+ 	

@@ -1,0 +1,12 @@
+diff --git a/Zavala/LockSessionManager.swift b/Zavala/LockSessionManager.swift
+index a1174b04..17c50dd9 100644
+--- a/Zavala/LockSessionManager.swift
++++ b/Zavala/LockSessionManager.swift
+@@ -116,7 +116,6 @@ final class LockSessionManager {
+ 	}
+ 
+ 	@objc private func deviceDidLock() {
+-		lockNow()
+ 	}
+ 
+ }

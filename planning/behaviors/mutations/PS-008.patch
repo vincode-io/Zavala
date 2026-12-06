@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+index f6e0e62c..34b91ced 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+@@ -122,7 +122,6 @@ public extension Outline {
+ 
+ 	func buildImageFileData() -> Data? {
+ 		guard let images, !images.isEmpty else {
+-			imagesFile?.delete()
+ 			return nil
+ 		}
+ 

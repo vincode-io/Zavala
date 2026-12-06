@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..2d195f82 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -682,7 +682,7 @@ public final class Account: Identifiable, Equatable {
+ 		// Rename any decendents with this tag as a path
+ 		for accountTag in accountTags {
+ 			if accountTag.isDecendent(of: tag) {
+-				accountTag.renamePath(from: tag.name, to: normalizedTagName)
++				_ = accountTag
+ 			}
+ 		}
+ 

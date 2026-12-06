@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 58871e2c..ff2e9f0c 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -3690,7 +3690,7 @@ private extension Outline {
+ 	}
+ 	
+ 	func replaceLinkTitleIfPossible(row: Row, newText: NSAttributedString?, isInNotes: Bool) {
+-		guard automaticallyChangeLinkTitles ?? false, let newText else { return }
++		guard let newText else { return }
+ 		
+ 		load()
+ 		
