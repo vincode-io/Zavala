@@ -1,0 +1,307 @@
+//
+//  ExportFormatBehaviors.swift
+//  VinOutlineKitTests
+//
+//  EX-004..007, 011, 012: links and formatting in exports, the HTML pages, OPML, escaping, images, and the OPML round trip.
+//  The tests compare the exported text. They never look at the saved file.
+//  Sentences live in planning/behaviors/BEHAVIORS.md.
+//
+
+import Foundation
+import Testing
+import UIKit
+@testable import VinOutlineKit
+
+@Suite("Export formats")
+final class ExportFormatBehaviors: VOKTestCase {
+
+	/// Formatted text the way the editor makes it: parsed from Markdown, with code given the monospaced font
+	/// that Zavala uses to recognize Code (see PS-004).
+	private func typed(_ markdown: String) -> NSAttributedString {
+		let body = UIFont.preferredFont(forTextStyle: .body)
+		let text = NSMutableAttributedString(markdownRepresentation: markdown, attributes: [.font: body])
+		text.enumerateAttribute(.codeInline, in: NSRange(location: 0, length: text.length)) { value, range, _ in
+			guard value != nil else { return }
+			text.addAttribute(.font, value: UIFont.monospacedSystemFont(ofSize: body.pointSize - 2, weight: .regular), range: range)
+		}
+		return text
+	}
+
+	/// The creation and modification dates change on every run.
+	private func withoutDates(_ opml: String) -> String {
+		opml.components(separatedBy: "\n").filter { !$0.hasPrefix("  <dateCreated>") && !$0.hasPrefix("  <dateModified>") }.joined(separator: "\n")
+	}
+
+	@Test("EX-004 Bold, italic, code, and links are exported with their Markdown syntax")
+	func ex004() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Formatted
+			- Linked
+			""")
+		defer { deleteAccountManager(accountManager) }
+
+		try outline.row(titled: "Formatted").topic = typed("**bold** _italic_ `code`")
+		let linked = try outline.row(titled: "Linked")
+		let web = NSMutableAttributedString(string: "Zavala site")
+		web.addAttribute(.link, value: try #require(URL(string: "https://zavala.vincode.io")), range: NSRange(location: 0, length: web.length))
+		linked.topic = web
+
+		#expect(outline.markdownList(format: false) == """
+			# Behavior Fixture
+
+			* **bold** _italic_ `code`
+			* [Zavala site](https://zavala.vincode.io)
+
+			""")
+	}
+
+	@Test("EX-013 With alternate links, a link to another Zavala outline becomes a link to that outline's exported file")
+	func ex013() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- See other plan
+			""")
+		defer { deleteAccountManager(accountManager) }
+		let other = try #require(accountManager.localAccount?.createOutline(title: "Other Plan")).outline
+		let otherURL = try #require(other?.id.url)
+		let link = NSMutableAttributedString(string: "other plan")
+		link.addAttribute(.link, value: otherURL, range: NSRange(location: 0, length: link.length))
+		try outline.row(titled: "See other plan").topic = link
+
+		#expect(outline.markdownList(format: false) == """
+			# Behavior Fixture
+
+			* [other plan](\(otherURL.absoluteString))
+
+			""")
+		#expect(outline.markdownList(format: false, useAltLinks: true) == """
+			# Behavior Fixture
+
+			* [other plan](Other_Plan.md)
+
+			""")
+		#expect(outline.markdownList(format: false, useAltLinks: true, linkType: .html) == """
+			# Behavior Fixture
+
+			* [other plan](Other_Plan.html)
+
+			""")
+		#expect(outline.opml(useAltLinks: true).contains("<outline text=\"[other plan](Other_Plan.opml)\"/>"))
+	}
+
+	@Test("EX-005 HTML List and HTML Doc are the Markdown exports as one HTML page, with the title in the page title")
+	func ex005() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Chapter
+			  > Chapter text
+			  - Point
+			""")
+		defer { deleteAccountManager(accountManager) }
+
+		#expect(outline.htmlDoc() == """
+			<!DOCTYPE html>
+			<html>
+			<head>
+			<meta charset="utf-8">
+			<title>Behavior Fixture</title>
+			<style>
+			h1 { text-align: center; }
+			</style>
+			</head>
+			<body>
+			<h1>Behavior Fixture</h1>
+			<h2>Chapter</h2>
+			<p>Chapter text</p>
+			<ul>
+			<li><p>Point</p>
+			</li>
+			</ul>
+			</body>
+			</html>
+
+			""")
+		#expect(outline.htmlList() == """
+			<!DOCTYPE html>
+			<html>
+			<head>
+			<meta charset="utf-8">
+			<title>Behavior Fixture</title>
+			<style>
+			h1 { text-align: center; }
+			</style>
+			</head>
+			<body>
+			<h1>Behavior Fixture</h1>
+			<ul>
+			<li><p>Chapter</p>
+			<p>Chapter text</p>
+			<ul>
+			<li><p>Point</p>
+			</li>
+			</ul>
+			</li>
+			</ul>
+			</body>
+			</html>
+
+			""")
+	}
+
+	@Test("EX-007 Special characters are escaped in OPML and HTML")
+	func ex007() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Salt & pepper
+			  > 1 < 2 > 0
+			- Say "hi"
+			""")
+		defer { deleteAccountManager(accountManager) }
+		outline.update(title: "Fish & <Chips>")
+
+		#expect(withoutDates(outline.opml()) == """
+			<?xml version="1.0" encoding="UTF-8"?>
+			<!-- OPML generated by Zavala -->
+			<opml version="2.0">
+			<head>
+			  <title>Fish &amp; &lt;Chips&gt;</title>
+			  <expansionState></expansionState>
+			</head>
+			<body>
+			  <outline text="Salt &amp; pepper" _note="1 &lt; 2 &gt; 0"/>
+			  <outline text="Say &quot;hi&quot;"/>
+			</body>
+			</opml>
+
+			""")
+
+		// In HTML the rows and the page title are escaped. Straight quotes in the text become curly quotes.
+		let html = outline.htmlList()
+		let titleHeading = "<h1>Fish &amp; &lt;Chips&gt;</h1>"
+		let lines = html.components(separatedBy: "\n")
+		#expect(lines.filter { !$0.hasPrefix("<h1>") }.joined(separator: "\n") == """
+			<!DOCTYPE html>
+			<html>
+			<head>
+			<meta charset="utf-8">
+			<title>Fish &amp; &lt;Chips&gt;</title>
+			<style>
+			h1 { text-align: center; }
+			</style>
+			</head>
+			<body>
+			<ul>
+			<li><p>Salt &amp; pepper</p>
+			<p>1 &lt; 2 &gt; 0</p>
+			</li>
+			<li><p>Say \u{201C}hi\u{201D}</p>
+			</li>
+			</ul>
+			</body>
+			</html>
+
+			""")
+		// The heading at the top of the page isn't escaped: "<Chips>" is read as a tag and disappears from the page.
+		withKnownIssue("ZB-017 The title is written into Markdown and HTML without escaping, so a title containing < or > loses text") {
+			#expect(lines.contains(titleHeading))
+		}
+	}
+
+	@Test("EX-006 OPML has the title, owner, tags, settings, and each row nested by level, with its note and completion")
+	func ex006() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Parent
+			  > Parent note
+			  - [x] Done child
+			- Plain
+			""")
+		defer { deleteAccountManager(accountManager) }
+		let account = try #require(accountManager.localAccount)
+		outline.update(ownerName: "Pat Example")
+		outline.update(ownerEmail: "pat@example.com")
+		outline.update(ownerURL: "https://example.com/pat")
+		outline.numberingStyle = .decimal
+		outline.createTag(account.createTag(name: "work"))
+		outline.automaticallyCreateLinks = true
+		outline.automaticallyChangeLinkTitles = false
+		outline.checkSpellingWhileTyping = true
+		outline.correctSpellingAutomatically = false
+
+		let opml = outline.opml()
+		#expect(opml.contains("<dateCreated>") && opml.contains("<dateModified>"))
+		#expect(withoutDates(opml) == """
+			<?xml version="1.0" encoding="UTF-8"?>
+			<!-- OPML generated by Zavala -->
+			<opml version="2.0">
+			<head>
+			  <title>Behavior Fixture</title>
+			  <ownerName>Pat Example</ownerName>
+			  <ownerEmail>pat@example.com</ownerEmail>
+			  <ownerID>https://example.com/pat</ownerID>
+			  <expansionState>0</expansionState>
+			  <numberingStyle>decimal</numberingStyle>
+			  <automaticallyCreateLinks>true</automaticallyCreateLinks>
+			  <automaticallyChangeLinkTitles>false</automaticallyChangeLinkTitles>
+			  <checkSpellingWhileTyping>true</checkSpellingWhileTyping>
+			  <correctSpellingAutomatically>false</correctSpellingAutomatically>
+			  <tags>
+			    <tag>work</tag>
+			  </tags>
+			</head>
+			<body>
+			  <outline text="Parent" _note="Parent note">
+			    <outline text="Done child" _status="checked"/>
+			  </outline>
+			  <outline text="Plain"/>
+			</body>
+			</opml>
+
+			""")
+	}
+
+	@Test("EX-011 Images are exported as links to image files, beside the export when the sidecar folder is used")
+	func ex011() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Bravo
+			""")
+		defer { deleteAccountManager(accountManager) }
+		let imageID = try attachImage(Data([0x89, 0x50, 0x4E, 0x47]), toRowTitled: "Bravo", in: outline)
+		let name = imageID.imageUUID
+
+		#expect(outline.markdownList(format: false) == """
+			# Behavior Fixture
+
+			* ![](\(name).png)Bravo
+
+			""")
+		#expect(outline.markdownList(format: false, useSidecar: true) == """
+			# Behavior Fixture
+
+			* ![](Behavior_Fixture_files/\(name).png)Bravo
+
+			""")
+		#expect(outline.htmlList(useSidecar: true).contains("<li><p><img src=\"Behavior_Fixture_files/\(name).png\" />Bravo</p>"))
+	}
+
+	@Test("EX-012 Exporting to OPML and importing the file gives back the same rows, completion, and notes")
+	func ex012() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- Alpha
+			  > Alpha note
+			  - [x] Alpha child
+			    - Deep & "quoted" <row>
+			- [x] Bravo
+			- Charlie
+			  > Line one
+			  > Line two
+			""")
+		defer { deleteAccountManager(accountManager) }
+		let account = try #require(accountManager.localAccount)
+		let before = OutlineSnapshot.render(OutlineSnapshot.nodes(from: outline))
+
+		let imported = try await account.importOPML(Data(outline.opml().utf8), tags: nil)
+		let copy = try #require(imported.outline)
+		copy.load()
+
+		#expect(OutlineSnapshot.render(OutlineSnapshot.nodes(from: copy)) == before)
+		#expect(copy.title == outline.title)
+	}
+
+}
