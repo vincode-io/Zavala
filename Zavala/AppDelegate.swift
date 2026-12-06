@@ -471,6 +471,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate, FileActionResponder {
 		appKitPlugin.start()
 		#endif
 
+		// Before the guard below: the test host indexes too (every edit reindexes its outline), and those writes
+		// must not reach the real Spotlight index.
+		if TestHost.isActive {
+			DocumentIndexer.searchableIndex = InMemorySearchableIndex()
+		}
+
 		guard !TestHost.isActive else { return true }
 
 		UIApplication.shared.registerForRemoteNotifications()
