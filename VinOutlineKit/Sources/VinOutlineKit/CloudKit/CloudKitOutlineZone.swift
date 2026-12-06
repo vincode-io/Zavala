@@ -46,9 +46,9 @@ final class CloudKitOutlineZone: VCKZone {
 		}
 	}
 	
-	init(container: CKContainer, delegate: VCKZoneDelegate) {
+	init(container: CKContainer?, delegate: VCKZoneDelegate) {
 		self.container = container
-		self.database = container.privateCloudDatabase
+		self.database = container?.privateCloudDatabase
 		self.zoneID = CKRecordZone.ID(zoneName: "Outline", ownerName: CKCurrentUserDefaultName)
 		self.delegate = delegate
 	}

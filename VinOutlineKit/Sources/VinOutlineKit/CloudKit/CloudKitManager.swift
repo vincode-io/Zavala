@@ -42,10 +42,15 @@ public class CloudKitManager {
 		return !isSyncing && isNetworkAvailable
 	}
 	
-	public let container: CKContainer = {
+	/// Makes the iCloud container. A test host has no iCloud entitlement, and `CKContainer(identifier:)` traps
+	/// without one, so tests set this to return nil: the manager is then built without a container, queues
+	/// requests as usual, and never starts to send or fetch.
+	public static var containerProvider: () -> CKContainer? = {
 		let orgID = Bundle.main.object(forInfoDictionaryKey: "OrganizationIdentifier") as! String
 		return CKContainer(identifier: "iCloud.\(orgID).Zavala")
-	}()
+	}
+
+	public let container: CKContainer?
 
 	private weak var errorHandler: ErrorHandler?
 	private weak var account: Account?
@@ -66,6 +71,7 @@ public class CloudKitManager {
 
 	init(account: Account, errorHandler: ErrorHandler, cloudKitAccountFolder: URL) {
 		self.account = account
+		self.container = Self.containerProvider()
 
 		let delegate = CloudKitOutlineZoneDelegate(account: account, zoneID: CloudKitOutlineZone.defaultZoneID)
 		self.outlineZone = CloudKitOutlineZone(container: container, delegate: delegate)
@@ -172,6 +178,7 @@ public class CloudKitManager {
 	}
 	
 	func userDidAcceptCloudKitShareWith(_ shareMetadata: CKShare.Metadata) async {
+		guard let container else { return }
 		isSyncing = true
 		cloudKitSyncWillBegin()
 		
@@ -208,7 +215,7 @@ public class CloudKitManager {
 					}
 				}
 				
-				self.container.add(op)
+				container.add(op)
 			}
 		}
 	}
@@ -262,6 +269,7 @@ public class CloudKitManager {
 private extension CloudKitManager {
 	
 	func startWorkTask() {
+		guard container != nil else { return }
 		workTask = Task { [weak self] in
 			guard let self else { return }
 			for await _ in self.workChannel.debounce(for: .seconds(5)) {
@@ -317,7 +325,7 @@ private extension CloudKitManager {
 			return zone
 		}
 
-		guard let account else {
+		guard let account, let container else {
 			return nil
 		}
 		
@@ -429,6 +437,7 @@ private extension CloudKitManager {
 	}
 	
 	func fetchAllChanges() async throws {
+		guard let container else { return }
 		isSyncing = true
 		defer {
 			isSyncing = false
@@ -485,7 +494,7 @@ private extension CloudKitManager {
 					}
 				}
 				
-				self.container.sharedCloudDatabase.add(op)
+				container.sharedCloudDatabase.add(op)
 			}
 		}
 		
@@ -519,7 +528,8 @@ private extension CloudKitManager {
 		}
 	}
 	
-	func loadDocumentsAndStageModifications(requests: OrderedSet<CloudKitActionRequest>) -> ([Document], [CKRecordZone.ID: ([VCKModel], [CKRecord.ID])]) {
+	/// Internal, not private, so a test can read what the queue would send without sending it.
+	internal func loadDocumentsAndStageModifications(requests: OrderedSet<CloudKitActionRequest>) -> ([Document], [CKRecordZone.ID: ([VCKModel], [CKRecord.ID])]) {
 		var loadedDocuments = [Document]()
 		var modifications = [CKRecordZone.ID: ([VCKModel], [CKRecord.ID])]()
 
@@ -673,6 +683,7 @@ private extension CloudKitManager {
 	}
 	
 	func subscribeToSharedDatabaseChanges() async throws {
+		guard let container else { return }
 		let outlineSubscription = sharedDatabaseSubscription(recordType: Outline.CloudKitRecord.recordType)
 		let rowSubscription = sharedDatabaseSubscription(recordType: Row.CloudKitRecord.recordType)
 		let imageSubscription = sharedDatabaseSubscription(recordType: Image.CloudKitRecord.recordType)
@@ -693,7 +704,7 @@ private extension CloudKitManager {
 					}
 				}
 				
-				self.container.sharedCloudDatabase.add(op)
+				container.sharedCloudDatabase.add(op)
 			}
 		}
 	}

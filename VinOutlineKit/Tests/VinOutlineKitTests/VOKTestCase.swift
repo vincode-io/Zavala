@@ -29,6 +29,16 @@ class VOKTestCase: ErrorHandler, OutlineCommandDelegate {
 	}
 	
 	func deleteAccountManager(_ accountManager: AccountManager) {
+		// `deleteLocalAccount()` removes the account's folder but leaves the file presenters of its account file and of
+		// its outlines' files registered with the system, so every test used to leave about three behind. A few hundred
+		// of them stop the iPad simulator delivering "this file changed" notices to a new presenter, which PS-050 to
+		// PS-052 wait for (the Mac copes with far more). Release the ones for this test's own folder.
+		let root = accountManager.accountsFolder.resolvingSymlinksInPath().path
+		for presenter in NSFileCoordinator.filePresenters {
+			if let path = presenter.presentedItemURL?.resolvingSymlinksInPath().path, path.hasPrefix(root) {
+				NSFileCoordinator.removeFilePresenter(presenter)
+			}
+		}
 		accountManager.deleteLocalAccount()
 	}
 	
