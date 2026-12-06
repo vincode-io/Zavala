@@ -1,0 +1,15 @@
+diff --git a/Zavala/MainCoordinator.swift b/Zavala/MainCoordinator.swift
+index f4a36842..7724a788 100644
+--- a/Zavala/MainCoordinator.swift
++++ b/Zavala/MainCoordinator.swift
+@@ -392,10 +392,6 @@ extension MainCoordinator {
+ 
+ 		Task {
+ 			do {
+-				try await LockSessionManager.shared.authenticate(
+-					reason: .lockOutlineAuthPrompt(title: outline.title ?? .outlineControlLabel)
+-				)
+-
+ 				outline.load()
+ 
+ 				let key = try LockKeyManager.createKey(for: outline.id)

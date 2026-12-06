@@ -1,0 +1,15 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..1494b8b5 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -885,9 +885,7 @@ private extension Account {
+ 		
+ 		switch document {
+ 		case .outline(let outline):
+-			for row in outline.allRows {
+-				requests.append(CloudKitActionRequest(zoneID: zoneID, id: row.entityID))
+-			}
++
+ 			if let rowImages = outline.images?.values {
+ 				for images in rowImages {
+ 					for image in images {

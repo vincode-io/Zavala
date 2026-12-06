@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+index d0b89655..f9bd9ebc 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+@@ -35,7 +35,7 @@ final class SearchResultVisitor {
+ 		}
+ 		
+ 		if let topicText = visited.topic?.string.makeSearchable() {
+-			for match in searchRegEx.allMatches(in: topicText) {
++			for match in searchRegEx.allMatches(in: topicText).prefix(1) {
+ 				let coordinates = SearchResultCoordinates(isCurrentResult: firstMatch, row: visited, isInNotes: false, range: match.range)
+ 				searchResultCoordinates.append(coordinates)
+ 				

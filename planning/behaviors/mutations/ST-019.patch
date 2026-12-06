@@ -1,0 +1,13 @@
+diff --git a/Zavala/Utility/UIWindowSceneDelegate+.swift b/Zavala/Utility/UIWindowSceneDelegate+.swift
+index 7f4ce8a6..f4c44629 100644
+--- a/Zavala/Utility/UIWindowSceneDelegate+.swift
++++ b/Zavala/Utility/UIWindowSceneDelegate+.swift
+@@ -17,7 +17,7 @@ extension UIWindowSceneDelegate {
+ 		case .light:
+ 			self.window??.overrideUserInterfaceStyle = .light
+ 		case .dark:
+-			self.window??.overrideUserInterfaceStyle = .dark
++			self.window??.overrideUserInterfaceStyle = .light
+ 		}
+ 		
+ 		#if targetEnvironment(macCatalyst)

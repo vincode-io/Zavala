@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/AccountManager+Persistence.swift b/VinOutlineKit/Sources/VinOutlineKit/AccountManager+Persistence.swift
+index 216e4fad..597b3e75 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/AccountManager+Persistence.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/AccountManager+Persistence.swift
+@@ -30,6 +30,7 @@ public extension AccountManager {
+ 	}
+ 	
+ 	func buildAccountFileData(accountType: AccountType) -> Data? {
++		if true { return nil }
+ 		guard let account = accountsDictionary[accountType.rawValue] else { return nil }
+ 		
+ 		let encoder = PropertyListEncoder()

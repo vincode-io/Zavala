@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
+index 86dc85ba..e408f60d 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/OPMLVisitor.swift
+@@ -31,7 +31,7 @@ final class OPMLVisitor {
+ 			opml.append(" _note=\"\(escapedNote)\"")
+ 		}
+ 
+-		if visited.isComplete ?? false {
++		if false {
+ 			opml.append(" _status=\"checked\"")
+ 		}
+ 		

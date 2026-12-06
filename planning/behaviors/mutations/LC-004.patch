@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainCoordinator.swift b/Zavala/MainCoordinator.swift
+index f4a36842..a70fa893 100644
+--- a/Zavala/MainCoordinator.swift
++++ b/Zavala/MainCoordinator.swift
+@@ -452,7 +452,7 @@ extension MainCoordinator {
+ 			.filter { $0.isLocked == true && LockSessionManager.shared.isUnlocked($0.id) }
+ 			.map { $0.id }
+ 		guard !outlineIDs.isEmpty else { return }
+-		LockSessionManager.shared.lock(Set(outlineIDs))
++		LockSessionManager.shared.lockNow()
+ 	}
+ 
+ }

@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..1f6e2f32 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -517,7 +517,7 @@ final class AppDefaults {
+ 	}
+ 
+ 	static func registerDefaults() {
+-		var defaults: [String: Any] = [Key.enableLocalAccount: true]
++		var defaults: [String: Any] = [Key.enableLocalAccount: true, Key.enableMainWindowAsDefault: true]
+ 		
+ 		defaults[Key.userInterfaceColorPalette] = UserInterfaceColorPalette.automatic.rawValue
+ 		defaults[Key.outlineFonts] = OutlineFontDefaults.defaults.userInfo

@@ -1,0 +1,12 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..3de62801 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -612,7 +612,6 @@ extension MainSplitViewController: DocumentsDelegate {
+ 			goBackwardStack.insert(lastPin, at: 0)
+ 			goBackwardStack = Array(goBackwardStack.prefix(10))
+ 			self.lastPin = nil
+-			goForwardStack.removeAll()
+ 		}
+ 
+ 		activityManager.selectingDocument(documentContainers, document)

@@ -1,0 +1,13 @@
+diff --git a/Zavala/Settings/SettingsFontsView.swift b/Zavala/Settings/SettingsFontsView.swift
+index 7fedf872..72300650 100644
+--- a/Zavala/Settings/SettingsFontsView.swift
++++ b/Zavala/Settings/SettingsFontsView.swift
+@@ -133,7 +133,7 @@ class SettingsFontsViewModel: ObservableObject {
+ 			return lastOutlineFonts?.deepestNumberingLevel ?? -1 != level
+ 		case .rowTopic(let level):
+ 			guard level > 1 else { return true }
+-			return lastOutlineFonts?.deepestTopicLevel ?? -1 != level
++			return false
+ 		case .rowNote(let level):
+ 			guard level > 1 else { return true }
+ 			return lastOutlineFonts?.deepestNoteLevel ?? -1 != level

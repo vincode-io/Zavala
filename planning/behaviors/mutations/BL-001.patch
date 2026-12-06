@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 58871e2c..865fba44 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -2997,7 +2997,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 			documentBacklinks = [EntityID]()
+ 		}
+ 				
+-		documentBacklinks?.append(entityID)
++		_ = entityID
+ 		documentMetaDataDidChange()
+ 		
+ 		requestCloudKitUpdate(for: id)

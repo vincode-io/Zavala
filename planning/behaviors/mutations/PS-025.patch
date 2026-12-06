@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..dd4b0b4d 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -1095,7 +1095,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 
+ 	func checkPointOutline() {
+ 		outline?.cursorCoordinates = currentRowTextView?.coordinates
+-		currentRowTextView?.endEditing(true)
+ 
+ 		if let outline {
+ 			Task.detached {

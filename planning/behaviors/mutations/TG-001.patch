@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Tag.swift b/VinOutlineKit/Sources/VinOutlineKit/Tag.swift
+index 5feaee07..d558ae65 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Tag.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Tag.swift
+@@ -82,7 +82,7 @@ public class Tag: Identifiable, Equatable {
+ 		
+ 		for element in elements {
+ 			if let trimmed = String(element).trimmed() {
+-				trimmedElements.append(trimmed)
++				trimmedElements.append(String(element))
+ 			}
+ 		}
+ 		

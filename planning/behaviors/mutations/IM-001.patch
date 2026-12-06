@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/Row/EditorRowTextView.swift b/Zavala/Editor/Row/EditorRowTextView.swift
+index 0b332e9c..38300f6c 100644
+--- a/Zavala/Editor/Row/EditorRowTextView.swift
++++ b/Zavala/Editor/Row/EditorRowTextView.swift
+@@ -477,7 +477,7 @@ class EditorRowTextView: UITextView, EditorTextInput {
+ 	func replaceCharacters(_ range: NSRange, withImage image: UIImage) {
+ 		let attachment = ImageTextAttachment()
+ 		attachment.image = image
+-		attachment.imageUUID = UUID().uuidString
++		attachment.imageUUID = nil
+ 		let imageAttrText = NSAttributedString(attachment: attachment)
+ 
+ 		let savedTypingAttributes = typingAttributes

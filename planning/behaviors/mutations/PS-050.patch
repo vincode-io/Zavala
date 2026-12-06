@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowsFile.swift b/VinOutlineKit/Sources/VinOutlineKit/RowsFile.swift
+index 5cda3d0b..07f3ab5f 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowsFile.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowsFile.swift
+@@ -27,6 +27,7 @@ final class RowsFile: ManagedResourceFile, @unchecked Sendable {
+ 	}
+ 	
+ 	public override func fileDidLoad(data: Data) {
++		guard outline?.rows.isEmpty != false else { return }
+ 		outline?.loadRowFileData(data)
+ 	}
+ 	

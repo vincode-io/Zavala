@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+index 2b0b2620..9e856965 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+@@ -44,7 +44,7 @@ extension Row: VCKModel {
+ 
+ 		// Handle fractional indexing order field
+ 		if let serverOrderValue = record[Row.CloudKitRecord.Fields.order] as? String {
+-			if serverOrderValue != order {
++			if false {
+ 				updated = true
+ 				order = serverOrderValue
+ 			}

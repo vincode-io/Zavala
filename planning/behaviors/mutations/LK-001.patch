@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..1cb1f5b6 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -1507,7 +1507,7 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 	}
+ 
+ 	@objc func copyRowLink(_ sender: Any?) {
+-		guard let entityID = currentRows?.first?.entityID else { return }
++		guard let entityID = currentRows?.last?.entityID else { return }
+ 		UIPasteboard.general.url = entityID.url
+ 	}
+ 

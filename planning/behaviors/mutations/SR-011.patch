@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..e287c453 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -600,7 +600,7 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 		case .paste:
+ 			return UIPasteboard.general.contains(pasteboardTypes: [UTType.utf8PlainText.identifier, Row.typeIdentifier])
+ 		case .find, .findAndReplace, .findNext, .findPrevious, .useSelectionForFind:
+-			if outline == nil {
++			if true {
+ 				return false
+ 			} else {
+ 				return super.canPerformAction(action, withSender: sender)

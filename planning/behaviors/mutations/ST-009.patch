@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..960a0175 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -616,7 +616,7 @@ private extension AppDefaults {
+ 	static func upgradeDefaultsToV3dot1() {
+ 		guard !Self.shared.upgradedDefaultsToV3dot1 else { return }
+ 		
+-		AppDefaults.shared.automaticallyCreateLinks = true
++		AppDefaults.shared.automaticallyCreateLinks = false
+ 		
+ 		Self.shared.upgradedDefaultsToV3dot1 = true
+ 	}

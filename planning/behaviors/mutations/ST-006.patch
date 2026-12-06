@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..83068b0a 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -519,7 +519,7 @@ final class AppDefaults {
+ 	static func registerDefaults() {
+ 		var defaults: [String: Any] = [Key.enableLocalAccount: true]
+ 		
+-		defaults[Key.userInterfaceColorPalette] = UserInterfaceColorPalette.automatic.rawValue
++		defaults[Key.userInterfaceColorPalette] = UserInterfaceColorPalette.dark.rawValue
+ 		defaults[Key.outlineFonts] = OutlineFontDefaults.defaults.userInfo
+ 		defaults[Key.confirmDeleteCompletedRows] = true
+ 		defaults[Key.rowIndentSize] = DefaultsSize.medium.rawValue

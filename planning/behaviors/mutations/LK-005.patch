@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..d45b30fe 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -628,7 +628,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 	}
+ 	
+ 	public func detectData() {
+-		guard outline?.automaticallyCreateLinks ?? true else { return }
++		guard true else { return }
+ 		
+ 		if let topic = self.topic {
+ 			let mutableTopic = NSMutableAttributedString(attributedString: topic)

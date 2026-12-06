@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 58871e2c..4162fbc0 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -3517,7 +3517,7 @@ private extension Outline {
+ 	
+ 	@discardableResult
+ 	func rebuildTransientData() -> Set<Int> {
+-		let reloadMovedRows = (numberingStyle ?? .none) != .none
++		let reloadMovedRows = false
+ 		let transient = TransientDataVisitor(isCompletedFilterOn: isCompletedFilterOn, isSearching: isSearching, reloadMovedRows: reloadMovedRows)
+ 		
+ 		if let focusRow {

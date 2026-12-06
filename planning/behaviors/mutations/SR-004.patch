@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+index d0b89655..8092767d 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+@@ -30,7 +30,7 @@ final class SearchResultVisitor {
+ 	}
+ 	
+ 	func visitor(_ visited: Row) {
+-		guard !(isCompletedFilterOn && visited.isComplete ?? false), let searchRegEx else {
++		guard let searchRegEx else {
+ 			return
+ 		}
+ 		

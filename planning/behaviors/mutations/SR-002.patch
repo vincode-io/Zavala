@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+index d0b89655..b9147465 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/SearchResultVisitor.swift
+@@ -17,7 +17,7 @@ final class SearchResultVisitor {
+ 	var firstMatch = true
+ 	
+ 	init(searchText: String, options: Outline.SearchOptions, isCompletedFilterOn: Bool, isNotesFilterOn: Bool) {
+-		let search = options.contains(.wholeWords) ? "\\b\(searchText)\\b" : searchText
++		let search = searchText
+ 		
+ 		if options.contains(.caseInsensitive) {
+ 			searchRegEx = search.searchRegEx(caseInsensitive: true)

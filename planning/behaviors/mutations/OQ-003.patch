@@ -1,0 +1,12 @@
+diff --git a/Zavala/OpenQuickly/OpenQuicklyViewController.swift b/Zavala/OpenQuickly/OpenQuicklyViewController.swift
+--- a/Zavala/OpenQuickly/OpenQuicklyViewController.swift
++++ b/Zavala/OpenQuickly/OpenQuicklyViewController.swift
+@@ -37,7 +37,7 @@
+ 		}
+ 		
+ 		searchTextField.userStoppedTypingHandler = { [weak self] in
+-			self?.doneBarButtonItem.isEnabled = self?.searchTextField.isShowingResults ?? false
++			self?.doneBarButtonItem.isEnabled = true
+ 		}
+ 		
+ 		let searchItems = appDelegate.accountManager.activeDocuments.map { SearchTextFieldItem(title: $0.title ?? "", associatedObject: $0.id) }

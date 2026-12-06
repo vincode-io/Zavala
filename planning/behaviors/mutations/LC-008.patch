@@ -1,0 +1,13 @@
+diff --git a/Zavala/EditorContainerViewController.swift b/Zavala/EditorContainerViewController.swift
+index a4160c13..80f62159 100644
+--- a/Zavala/EditorContainerViewController.swift
++++ b/Zavala/EditorContainerViewController.swift
+@@ -251,7 +251,7 @@ class EditorContainerViewController: UIViewController, MainCoordinator, MainCoor
+ 			return !isOutlineFunctionsUnavailable && editorViewController?.outline?.isLocked != true && editorViewController?.outline?.isCollaborating != true
+ 		case .removeLock:
+ 			if let outline = editorViewController?.outline {
+-				return outline.isLocked == true && LockSessionManager.shared.isUnlocked(outline.id)
++				return outline.isLocked == true
+ 			}
+ 			return false
+ 		case .lockNow:

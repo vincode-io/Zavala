@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..caab4a00 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -335,7 +335,7 @@ class MainSplitViewController: UISplitViewController, MainCoordinator, MainCoord
+ 			return appDelegate.accountManager.isSyncAvailable
+ 		case .manageSharing:
+ 			return !isManageSharingUnavailable && editorViewController?.outline?.isLocked != true
+-		case .share, .showGetInfo, .deleteOutline, .exportPDFDocs, .exportPDFLists, .exportHTMLDocs, .exportHTMLLists, .exportMarkdownDocs, .exportMarkdownLists, .exportOPMLs, .printDocs, .printLists, .printScreens:
++		case .share, .showGetInfo, .deleteOutline, .exportPDFDocs, .exportPDFLists, .exportHTMLDocs, .exportHTMLLists, .exportMarkdownDocs, .exportMarkdownLists, .exportOPMLs, .printDocs, .printLists:
+ 			return !isOutlineFunctionsUnavailable
+ 		case .addLock:
+ 			return !isOutlineFunctionsUnavailable && editorViewController?.outline?.isLocked != true && editorViewController?.outline?.isCollaborating != true

@@ -1,0 +1,15 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..4247f9b3 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -27,8 +27,8 @@ enum UserInterfaceColorPalette: Int, CustomStringConvertible, CaseIterable {
+ }
+ 
+ enum CreateRows: Int, CustomStringConvertible, CaseIterable {
+-	case indentedWithChildren = 0
+-	case atSameLevel = 1
++	case indentedWithChildren = 1
++	case atSameLevel = 0
+ 
+ 	var description: String {
+ 		switch self {

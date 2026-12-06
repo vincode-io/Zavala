@@ -1,0 +1,11 @@
+diff --git a/Zavala/LockSessionManager.swift b/Zavala/LockSessionManager.swift
+--- a/Zavala/LockSessionManager.swift
++++ b/Zavala/LockSessionManager.swift
+@@ -114,7 +114,6 @@
+ 		guard let date = backgroundEnteredDate else { return }
+ 		let elapsed = Self.now().timeIntervalSince(date)
+ 		if elapsed >= backgroundTimeoutInterval {
+-			lockNow()
+ 		}
+ 		backgroundEnteredDate = nil
+ 	}

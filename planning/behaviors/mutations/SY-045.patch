@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..1ae5d939 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -112,7 +112,7 @@ extension Outline: VCKModel {
+ 		// Retry up to 5 times with a 2-second delay to give iCloud Keychain
+ 		// a chance to sync the encryption key from another device.
+ 		if isLocked == true && encryptionService == nil {
+-			for attempt in 1...5 {
++			for attempt in 1...1 {
+ 				encryptionService = Self.encryptionServiceProvider?(id)
+ 				if encryptionService != nil {
+ 					break

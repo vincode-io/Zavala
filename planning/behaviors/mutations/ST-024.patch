@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..c8cdacfe 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -838,7 +838,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 	// MARK: Notifications
+ 	
+ 	@objc func outlineFontCacheDidRebuild(_ note: Notification) {
+-		collectionView.reloadData()
+ 	}
+ 
+ 	@objc func shortcutsMenuEntriesDidChange(_ note: Notification) {

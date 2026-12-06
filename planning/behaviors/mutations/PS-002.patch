@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..a6652ebb 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -674,7 +674,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 						ancestorTopicData: ancestorTopicData,
+ 						topicData: topicData,
+ 						ancestorNoteData: ancestorNoteData,
+-						noteData: noteData,
++						noteData: nil,
+ 						isExpanded: isExpanded,
+ 						ancestorIsComplete: ancestorIsComplete,
+ 						isComplete: isComplete,

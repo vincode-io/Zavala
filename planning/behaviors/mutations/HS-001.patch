@@ -1,0 +1,13 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..154edcc3 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -347,7 +347,7 @@ class MainSplitViewController: UISplitViewController, MainCoordinator, MainCoord
+ 		case .lockNow:
+ 			return selectedOutlines.contains { $0.isLocked == true && LockSessionManager.shared.isUnlocked($0.id) }
+ 		case .goBackwardOne:
+-			return !goBackwardStack.isEmpty
++			return true
+ 		case .goForwardOne:
+ 			return !goForwardStack.isEmpty
+ 		case .copyDocumentLink:

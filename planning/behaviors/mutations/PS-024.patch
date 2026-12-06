@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..4ec6da55 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -2211,7 +2211,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 			updateRowStrings(row, texts)
+ 		}
+ 		
+-		outlineContentDidChange()
++		if !applyChanges { outlineContentDidChange() }
+ 		
+ 		if isBeingViewed && applyChanges {
+ 			guard let shadowTableIndex = row.shadowTableIndex else { return }

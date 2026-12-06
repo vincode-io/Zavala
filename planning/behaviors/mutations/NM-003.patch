@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..14c16906 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -881,7 +881,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 	
+ 	@objc func outlineTextPreferencesDidChange(_ note: Notification) {
+ 		if note.object as? Outline == outline {
+-			collectionView.reloadData()
+ 		}
+ 	}
+ 	

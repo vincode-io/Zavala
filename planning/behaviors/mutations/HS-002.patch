@@ -1,0 +1,14 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..efa54e14 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -955,9 +955,6 @@ private extension MainSplitViewController {
+ 		Task {
+ 			guard to < goBackwardStack.count else { return }
+ 			
+-			if let lastPin {
+-				goForwardStack.insert(lastPin, at: 0)
+-			}
+ 			
+ 			for _ in 0..<to {
+ 				let pin = goBackwardStack.removeFirst()

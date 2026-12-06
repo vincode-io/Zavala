@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..b3c13502 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1263,7 +1263,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 	}
+ 
+ 	public func update(isLocked: Bool) {
+-		self.isLocked = isLocked
++		self.isLocked = isLocked ? true : self.isLocked
+ 		updated = Date()
+ 		documentIsLockedDidChange()
+ 

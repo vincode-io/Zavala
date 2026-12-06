@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..e6507084 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -4103,7 +4103,7 @@ private extension EditorViewController {
+ 		let offsetY = convertedRect.midY - halfHeight
+ 
+ 		if offsetY > 0 {
+-			if AppDefaults.shared.disableEditorAnimations {
++			if false {
+ 				collectionView.contentOffset = CGPoint(x: 0, y: offsetY)
+ 			} else {
+ 				UIView.animate(withDuration: 0.33) {

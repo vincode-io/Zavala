@@ -1,0 +1,13 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..bd1d1d35 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -522,7 +522,7 @@ final class AppDefaults {
+ 		defaults[Key.userInterfaceColorPalette] = UserInterfaceColorPalette.automatic.rawValue
+ 		defaults[Key.outlineFonts] = OutlineFontDefaults.defaults.userInfo
+ 		defaults[Key.confirmDeleteCompletedRows] = true
+-		defaults[Key.rowIndentSize] = DefaultsSize.medium.rawValue
++		defaults[Key.rowIndentSize] = DefaultsSize.small.rawValue
+ 		defaults[Key.rowSpacingSize] = DefaultsSize.medium.rawValue
+ 		
+ 		AppDefaults.store.register(defaults: defaults)

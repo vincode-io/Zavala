@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/Row/EditorRowViewCell.swift b/Zavala/Editor/Row/EditorRowViewCell.swift
+index fff3a376..abd91ad9 100644
+--- a/Zavala/Editor/Row/EditorRowViewCell.swift
++++ b/Zavala/Editor/Row/EditorRowViewCell.swift
+@@ -78,7 +78,7 @@ class EditorRowViewCell: UICollectionViewListCell {
+ 			searchResultCoordinates.append(SearchResultCoordinates(isCurrentResult: src.isCurrentResult, row: src.row, isInNotes: src.isInNotes, range: src.range))
+ 		}
+ 		
+-		let numberingFont = OutlineFontCache.shared.numberingFont(level: row.trueLevel)
++		let numberingFont = OutlineFontCache.shared.topicFont(level: row.trueLevel)
+ 		let numberingColor = OutlineFontCache.shared.numberingColor(level: row.trueLevel)
+ 		let topicFont = OutlineFontCache.shared.topicFont(level: row.trueLevel)
+ 		let topicColor = OutlineFontCache.shared.topicColor(level: row.trueLevel)

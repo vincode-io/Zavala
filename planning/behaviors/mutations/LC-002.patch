@@ -1,0 +1,12 @@
+diff --git a/Zavala/MainCoordinator.swift b/Zavala/MainCoordinator.swift
+index f4a36842..3aba905f 100644
+--- a/Zavala/MainCoordinator.swift
++++ b/Zavala/MainCoordinator.swift
+@@ -403,7 +403,6 @@ extension MainCoordinator {
+ 				outline.update(isLocked: true)
+ 
+ 				LockSessionManager.shared.markUnlocked(outline.id)
+-				DocumentIndexer.removeIndex(for: .outline(outline))
+ 
+ 				await outline.forceSave()
+ 				await outline.unload()

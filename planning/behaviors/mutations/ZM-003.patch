@@ -1,0 +1,13 @@
+diff --git a/Zavala/Utility/OutlineFontCache.swift b/Zavala/Utility/OutlineFontCache.swift
+index 0c5fc29f..0119efb6 100644
+--- a/Zavala/Utility/OutlineFontCache.swift
++++ b/Zavala/Utility/OutlineFontCache.swift
+@@ -149,7 +149,7 @@ extension OutlineFontCache {
+ 				noteFonts.append(UIFontMetrics(forTextStyle: .body).scaledFont(for: font))
+ 				noteColors.append(config.color.uiColor)
+ 			case .backlinks:
+-				backlinkFont = UIFontMetrics(forTextStyle: .footnote).scaledFont(for: font).with(traits: .traitItalic)
++				backlinkFont = UIFontMetrics(forTextStyle: .footnote).scaledFont(for: UIFont(name: config.name, size: CGFloat(config.size)) ?? font).with(traits: .traitItalic)
+ 				backlinkColor = config.color.uiColor
+ 			}
+ 		}

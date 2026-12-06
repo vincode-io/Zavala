@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+index 4b6bffc0..e8c6a522 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline.swift
+@@ -1481,7 +1481,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
+ 	
+ 	public func endSearching() {
+ 		outlineSearchWillEnd()
+-		isSearching = .notSearching
++		isSearching = .searching
+ 		searchText = ""
+ 
+ 		guard isBeingViewed else { return }

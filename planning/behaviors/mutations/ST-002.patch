@@ -1,0 +1,15 @@
+diff --git a/Zavala/AppDefaults.swift b/Zavala/AppDefaults.swift
+index 99925b9e..903c941d 100644
+--- a/Zavala/AppDefaults.swift
++++ b/Zavala/AppDefaults.swift
+@@ -41,8 +41,8 @@ enum CreateRows: Int, CustomStringConvertible, CaseIterable {
+ }
+ 
+ enum EditorMaxWidth: Int, CustomStringConvertible, CaseIterable {
+-	case normal = 0
+-	case wide = 1
++	case normal = 1
++	case wide = 0
+ 	case fullWidth = 2
+ 	
+ 	var points: CGFloat? {

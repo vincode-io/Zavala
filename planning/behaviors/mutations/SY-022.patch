@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitActionRequest.swift b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitActionRequest.swift
+index 9ed2c799..7a4fdb17 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitActionRequest.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitActionRequest.swift
+@@ -62,7 +62,7 @@ public struct CloudKitActionRequest: Codable, Hashable, Equatable {
+ 		}
+ 		
+ 		queuedRequests.append(contentsOf: requests)
+-		Self.save(cloudKitAccountFolder: cloudKitAccountFolder, requests: queuedRequests)
++
+ 	}
+ 	
+ 	static func clear(cloudKitAccountFolder: URL) {

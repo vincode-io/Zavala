@@ -1,0 +1,12 @@
+diff --git a/Zavala/Dialogs/GetInfoView.swift b/Zavala/Dialogs/GetInfoView.swift
+index 8c5f5575..ea50919e 100644
+--- a/Zavala/Dialogs/GetInfoView.swift
++++ b/Zavala/Dialogs/GetInfoView.swift
+@@ -251,6 +251,7 @@ class GetInfoViewModel: ObservableObject {
+ 											   checkSpellingWhileTyping: checkSpellingWhileTyping,
+ 											   correctSpellingAutomatically: correctSpellingAutomatically)
+ 		outline.update(defaults: outlineDefaults)
++		AppDefaults.shared.numberingStyle = numberingStyle
+ 	}
+ 	
+ }

@@ -1,0 +1,13 @@
+diff --git a/Zavala/OpenQuickly/MainOpenQuicklyViewController.swift b/Zavala/OpenQuickly/MainOpenQuicklyViewController.swift
+index d2a5c71c..05fe7c63 100644
+--- a/Zavala/OpenQuickly/MainOpenQuicklyViewController.swift
++++ b/Zavala/OpenQuickly/MainOpenQuicklyViewController.swift
+@@ -34,7 +34,7 @@ class MainOpenQuicklyViewController: UIViewController {
+ 			self.dismiss(animated: true)
+ 		}
+ 		
+-		let searchItems = appDelegate.accountManager.activeDocuments.map { SearchTextFieldItem(title: $0.title ?? "", associatedObject: $0.id) }
++		let searchItems = appDelegate.accountManager.activeDocuments.prefix(1).map { SearchTextFieldItem(title: $0.title ?? "", associatedObject: $0.id) }
+ 		searchTextField.filterItems(searchItems)
+ 	}
+ 

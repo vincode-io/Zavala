@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..b601cfe4 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -730,7 +730,7 @@ private extension Row {
+ 				let entityID = EntityID.image(outline.id.accountID, outline.id.documentUUID, id, imageUUID)
+ 				
+ 				if let image = findImage(id: entityID) {
+-					image.offset = range.location
++					image.offset = 0
+ 					images.append(image)
+ 				} else {
+ 					let image = Image(outline: outline, id: entityID, isInNotes: isNotes, offset: range.location, data: pngData)

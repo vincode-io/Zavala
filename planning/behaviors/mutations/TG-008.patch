@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Account.swift b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+index 801c4bc6..bb650984 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Account.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Account.swift
+@@ -747,7 +747,7 @@ public final class Account: Identifiable, Equatable {
+ 		}
+ 
+ 		for doc in documents ?? [Document]() {
+-			doc.deleteTag(tag)
++			_ = doc
+ 		}
+ 
+ 		tags?.removeFirst(object: tag)

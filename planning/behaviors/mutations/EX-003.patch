@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownDocVisitor.swift b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownDocVisitor.swift
+index 08f4bb30..70c5681d 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownDocVisitor.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/RowVisitors/MarkdownDocVisitor.swift
+@@ -47,7 +47,7 @@ final class MarkdownDocVisitor {
+ 		if let topicMarkdown = visited.topicMarkdown(type: linkType, format: true, useAltLinks: useAltLinks, useSidecar: useSidecar, headingLinks: headingLinks), !topicMarkdown.isEmpty {
+ 			if let noteMarkdown = visited.noteMarkdown(type: linkType, format: true, useAltLinks: useAltLinks, useSidecar: useSidecar, headingLinks: headingLinks) {
+ 				markdown.append("\n\n")
+-				markdown.append(String(repeating: "#", count: indentLevel + 2))
++				markdown.append(String(repeating: "#", count: indentLevel + 3))
+ 				markdown.append(" \(topicMarkdown)")
+ 				if !noteMarkdown.isEmpty {
+ 					markdown.append("\n\n\(noteMarkdown)")

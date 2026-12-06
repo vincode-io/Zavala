@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift b/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
+index 55009bd5..26134a27 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
+@@ -15,7 +15,7 @@ extension Int {
+ 		case 4:
+ 			return alphabetic + "."
+ 		case 5:
+-			return "(\(String(self)))"
++			return String(self) + ")"
+ 		case 6:
+ 			return "(\(alphabetic))"
+ 		case 7:

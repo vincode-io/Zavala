@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/Row/EditorRowTextView.swift b/Zavala/Editor/Row/EditorRowTextView.swift
+index 0b332e9c..acdd8c5f 100644
+--- a/Zavala/Editor/Row/EditorRowTextView.swift
++++ b/Zavala/Editor/Row/EditorRowTextView.swift
+@@ -749,7 +749,7 @@ extension EditorRowTextView {
+     }
+     
+     func addSearchHighlighting(isInNotes: Bool) {
+-        for coordinate in rowSearchResultCoordinates {
++        for coordinate in rowSearchResultCoordinates where false {
+             guard coordinate.isInNotes == isInNotes else { continue }
+             if coordinate.isCurrentResult {
+                 textStorage.addAttribute(.selectedSearchResult, value: true, range: coordinate.range)

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift b/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
+index 55009bd5..a664b6ed 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Utility/Int+VOK.swift
+@@ -34,7 +34,7 @@ private extension Int {
+ 		var result = String()
+ 		
+ 		let num = [1,4,5,9,10,40,50,90,100,400,500,900,1000];
+-		let sym = ["I","IV","V","IX","X","XL","L","XC","C","CD","D","CM","M"];
++		let sym = ["I","IIII","V","IX","X","XL","L","XC","C","CD","D","CM","M"];
+ 		
+ 		var number = self
+ 		var i = 12;

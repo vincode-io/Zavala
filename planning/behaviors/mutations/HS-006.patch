@@ -1,0 +1,12 @@
+diff --git a/Zavala/MainSplitViewController.swift b/Zavala/MainSplitViewController.swift
+index 3388ce7f..d551b893 100644
+--- a/Zavala/MainSplitViewController.swift
++++ b/Zavala/MainSplitViewController.swift
+@@ -51,7 +51,6 @@ class MainSplitViewController: UISplitViewController, MainCoordinator, MainCoord
+ 		var userInfo = activity.userInfo == nil ? [AnyHashable: Any]() : activity.userInfo
+ 
+ 		userInfo![UserInfoKeys.goBackwardStack] = goBackwardStack.map { $0.userInfo }
+-		userInfo![UserInfoKeys.goForwardStack] = goForwardStack.map { $0.userInfo }
+ 
+ 		if traitCollection.userInterfaceIdiom == .mac {
+ 			userInfo![UserInfoKeys.collectionsWidth] = primaryColumnWidth

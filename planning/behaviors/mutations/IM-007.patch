@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row.swift b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+index 452d3746..12ee1124 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row.swift
+@@ -502,7 +502,7 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
+ 				let imageUUID = String(strippedString[captureRange])
+ 				if let data = images?[imageUUID] {
+ 					let imageID = EntityID.image(entityID.accountID, entityID.documentUUID, entityID.rowUUID, imageUUID)
+-					matchedImages.append(Image(outline: outline!, id: imageID, isInNotes: isInNotes, offset: offset, data: data))
++					_ = Image(outline: outline!, id: imageID, isInNotes: isInNotes, offset: offset, data: data)
+ 				}
+ 			}
+ 

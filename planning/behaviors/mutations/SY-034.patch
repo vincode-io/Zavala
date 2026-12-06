@@ -1,0 +1,12 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+index 00933491..c8ae985f 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+CloudKit.swift
+@@ -250,7 +250,6 @@ extension Outline: VCKModel {
+ 		
+         let serverTitle = record[Outline.CloudKitRecord.Fields.title] as? String
+ 		if title != serverTitle {
+-			title = serverTitle
+ 			if isBeingViewed {
+ 				documentTitleDidChange()
+ 			}

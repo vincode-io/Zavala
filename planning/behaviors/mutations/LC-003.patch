@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..91218f95 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -1065,7 +1065,7 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 		updateNavigationMenus()
+ 		collectionView.reloadData()
+ 
+-		if outline.isLocked == true && !LockSessionManager.shared.isUnlocked(outline.id) {
++		if outline.isLocked == true && LockSessionManager.shared.isUnlocked(outline.id) {
+ 			showLockedView(outline: outline)
+ 		} else if let searchText {
+ 			Task { @MainActor in

@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+index 2b0b2620..b425385c 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+@@ -142,7 +142,7 @@ extension Row: VCKModel {
+ 		let recordParentID = merge(client: parentID, ancestor: ancestorParentID, server: serverParentID)
+ 		record[Row.CloudKitRecord.Fields.parentRowID] = recordParentID
+ 
+-		let recordIsComplete = merge(client: isComplete, ancestor: ancestorIsComplete, server: serverIsComplete) ?? false
++		let recordIsComplete = isComplete ?? false
+ 		record[Row.CloudKitRecord.Fields.isComplete] = recordIsComplete ? "1" : "0"
+ 
+ 		let topicString = topicData?.toAttributedString()

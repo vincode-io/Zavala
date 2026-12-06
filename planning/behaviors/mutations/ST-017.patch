@@ -1,0 +1,12 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 6182c20a..4141ba5c 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -866,7 +866,6 @@ class EditorViewController: UIViewController, DocumentsActivityItemsConfiguratio
+ 
+ 			guard let layout = self.collectionView.collectionViewLayout as? EditorCollectionViewCompositionalLayout else { return }
+ 			if layout.editorMaxWidth != AppDefaults.shared.editorMaxWidth.points {
+-				layout.editorMaxWidth = AppDefaults.shared.editorMaxWidth.points
+ 				self.collectionView.reloadData()
+ 			}
+ 		}

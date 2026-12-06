@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitManager.swift b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitManager.swift
+index 8d65642d..d054138a 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitManager.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/CloudKit/CloudKitManager.swift
+@@ -594,7 +594,7 @@ private extension CloudKitManager {
+ 				if let row = outline.findRow(id: rowRequest.id.rowUUID) {
+ 					addSave(zoneID, row)
+ 				} else {
+-					addDelete(rowRequest)
++					continue
+ 				}
+ 			}
+ 			

@@ -1,0 +1,13 @@
+diff --git a/Zavala/Editor/EditorViewController.swift b/Zavala/Editor/EditorViewController.swift
+index 65b6df19..fd6e63d5 100644
+--- a/Zavala/Editor/EditorViewController.swift
++++ b/Zavala/Editor/EditorViewController.swift
+@@ -3246,7 +3246,7 @@ private extension EditorViewController {
+ 	func moveCursorToTagInput() {
+ 		if let outline {
+ 			let indexPath = IndexPath(row: outline.tags.count, section: Outline.Section.tags.rawValue)
+-			collectionView.scrollToItem(at: indexPath, at: [], animated: !AppDefaults.shared.disableEditorAnimations)
++			collectionView.scrollToItem(at: indexPath, at: [], animated: false)
+ 			Task {
+ 				if let tagInputCell = collectionView.cellForItem(at: indexPath) as? EditorTagInputViewCell {
+ 					tagInputCell.takeCursor()

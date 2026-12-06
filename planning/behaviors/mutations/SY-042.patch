@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+index 2b0b2620..8a553d29 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Row+CloudKit.swift
+@@ -149,7 +149,7 @@ extension Row: VCKModel {
+ 		let ancestorTopicString = ancestorTopicData?.toAttributedString()
+ 		let serverTopicString = serverTopicData?.toAttributedString()
+ 
+-		let recordTopicString = merge(client: topicString, ancestor: ancestorTopicString, server: serverTopicString)
++		let recordTopicString = topicString
+ 		var recordTopicData = recordTopicString?.toData()
+ 
+ 		let noteString = noteData?.toAttributedString()

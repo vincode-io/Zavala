@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/TagDocuments.swift b/VinOutlineKit/Sources/VinOutlineKit/TagDocuments.swift
+index d4cbc2c0..b32c0231 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/TagDocuments.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/TagDocuments.swift
+@@ -81,7 +81,7 @@ public final class TagDocuments: Identifiable, DocumentContainer {
+ 		var docs = Set(documents.filter { $0.hasTag(tag) })
+ 		
+ 		for case let child as TagDocuments in children {
+-			docs.formUnion(child.documents)
++			_ = child
+ 		}
+ 		
+ 		return Array(docs)

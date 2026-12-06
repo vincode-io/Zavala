@@ -1,0 +1,13 @@
+diff --git a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+index f6e0e62c..2d435703 100644
+--- a/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
++++ b/VinOutlineKit/Sources/VinOutlineKit/Outline+Persistence.swift
+@@ -82,7 +82,7 @@ public extension Outline {
+ 				}
+ 			} catch {
+ 				logger.error("Rows encryption failed: \(error.localizedDescription, privacy: .public)")
+-				return nil
++				return rowsData
+ 			}
+ 		}
+ 
