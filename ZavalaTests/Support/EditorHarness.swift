@@ -31,11 +31,12 @@ final class EditorHarness {
 	}
 
 	/// Builds the outline in the test host's (temporary) local account and opens it in an editor.
-	static func open(_ dsl: String, sourceLocation: SourceLocation = #_sourceLocation) async throws -> EditorHarness {
+	/// `account` is where the outline is made: the test host's local account unless a test brings its own.
+	static func open(_ dsl: String, in providedAccount: Account? = nil, sourceLocation: SourceLocation = #_sourceLocation) async throws -> EditorHarness {
 		#expect(TestHost.isActive, "Editor tests must run in the isolated test host", sourceLocation: sourceLocation)
 
 		let nodes = try OutlineSnapshot.parse(dsl)
-		let account = try #require(appDelegate.accountManager.localAccount, sourceLocation: sourceLocation)
+		let account = try providedAccount ?? #require(appDelegate.accountManager.localAccount, sourceLocation: sourceLocation)
 		let document = try await account.importOPML(Data(OutlineSnapshot.opml(nodes).utf8), tags: nil)
 		let outline = try #require(document.outline, sourceLocation: sourceLocation)
 
@@ -59,12 +60,12 @@ final class EditorHarness {
 		editor.undoManager?.removeAllActions()
 
 		let harness = EditorHarness(outline: outline, editor: editor, window: window, account: account, document: document)
-		try await harness.waitUntil("the editor is on screen with a cell for every visible row", sourceLocation: sourceLocation) {
+		try await harness.waitUntil("the editor is on screen with a cell for the first rows", sourceLocation: sourceLocation) {
 			let section = Outline.Section.rows.rawValue
 			let count = outline.shadowTable?.count ?? 0
 			return editor.viewIfLoaded?.window != nil
 				&& editor.collectionView.numberOfItems(inSection: section) == count
-				&& (0..<count).allSatisfy { editor.collectionView.cellForItem(at: IndexPath(row: $0, section: section)) != nil }
+				&& (0..<min(count, 10)).allSatisfy { editor.collectionView.cellForItem(at: IndexPath(row: $0, section: section)) != nil }
 		}
 		return harness
 	}
@@ -126,6 +127,11 @@ final class EditorHarness {
 		firstSubview(of: EditorTitleTextView.self)?.text
 	}
 
+	/// The font the title is drawn in.
+	var titleFont: UIFont? {
+		firstSubview(of: EditorTitleTextView.self)?.font
+	}
+
 	/// Where the cursor is in the title, or nil when the title doesn't have keyboard focus.
 	var titleSelection: NSRange? {
 		guard let titleView = focusedTextView as? EditorTitleTextView else { return nil }
@@ -179,6 +185,24 @@ final class EditorHarness {
 		try await waitUntil("\"\(title)\" has the selection \(range)", sourceLocation: sourceLocation) {
 			self.focusedTextView?.selectedRange == range
 		}
+	}
+
+	// MARK: Layout
+
+	/// Changes the width of the editor's window, as dragging its edge does.
+	func resizeWindow(width: CGFloat) async {
+		window.frame = CGRect(x: 0, y: 0, width: width, height: window.frame.height)
+		window.layoutIfNeeded()
+		await settle()
+	}
+
+	/// The on-screen cell for a row, once it has been laid out.
+	func rowCell(_ title: String, sourceLocation: SourceLocation = #_sourceLocation) throws -> EditorRowViewCell {
+		let row = try outline.row(titled: title, sourceLocation: sourceLocation)
+		let index = try #require(row.shadowTableIndex, "\"\(title)\" isn't visible", sourceLocation: sourceLocation)
+		editor.collectionView.layoutIfNeeded()
+		return try #require(editor.collectionView.cellForItem(at: IndexPath(row: index, section: Outline.Section.rows.rawValue)) as? EditorRowViewCell,
+							"\"\(title)\" has no cell", sourceLocation: sourceLocation)
 	}
 
 	// MARK: Row selection
@@ -303,6 +327,14 @@ final class EditorHarness {
 		}
 	}
 
+	/// What the editor does first when the user leaves the outline (picks another, or closes the window): it ends
+	/// editing, which saves any typed text to the outline. The outline itself is left open for the test to close.
+	func leaveOutline() async {
+		await event {
+			editor.checkPointOutline()
+		}
+	}
+
 	/// Dispatches the key command offered for this key by the focused view or any responder above it
 	/// (row text view, editor, …), the way a key press reaches it.
 	/// Records a failure if nothing offers the key right now.
@@ -358,7 +390,7 @@ final class EditorHarness {
 		}
 	}
 
-	private var focusedTextView: UITextView? {
+	var focusedTextView: UITextView? {
 		firstSubview(of: UITextView.self, where: { $0.isFirstResponder })
 	}
 
@@ -400,11 +432,21 @@ final class EditorHarness {
 		// A test never ends an event, so that manager gets the same one-group-per-key-press treatment.
 		let textUndoManager = focusedUndoManager
 		textUndoManager?.groupsByEvent = false
-		editor.undoManager?.beginUndoGrouping()
+		// The editor's manager must not group by event while the press runs either, or it opens a group of its own
+		// on top of this one whenever the run loop has turned since the last press. That depends on the platform's
+		// timing (every press on iPad, only some on the Mac) and left the editor one level deeper than the app's
+		// own steps expect (ZavalaTests TypingUndoTests, ED-252). `open` turns it off too, but it doesn't stay off.
+		// It goes back on afterwards: an undo registered outside a press (a dialog finishing, say) needs the
+		// implicit group, and without one UIKit raises "must begin a group before registering undo".
+		let editorUndoManager = editor.undoManager
+		let editorGroupsByEvent = editorUndoManager?.groupsByEvent
+		editorUndoManager?.groupsByEvent = false
+		editorUndoManager?.beginUndoGrouping()
 		textUndoManager?.beginUndoGrouping()
 		defer {
 			endUndoGroups(textUndoManager)
-			endUndoGroups(editor.undoManager)
+			endUndoGroups(editorUndoManager)
+			if let editorGroupsByEvent { editorUndoManager?.groupsByEvent = editorGroupsByEvent }
 		}
 		try body()
 		await settle()

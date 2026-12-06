@@ -156,6 +156,13 @@ final class AppDefaults {
 		static let lastReviewPromptAppVersion = "lastReviewPromptAppVersion"
 	}
 	
+	/// Settings that sync between devices (the outline defaults, the owner fields, the shortcuts menu) live in the
+	/// iCloud key-value store. A test host keeps them in its own throwaway defaults instead: the store does nothing
+	/// without the iCloud entitlement, and with it a test would change the developer's real settings.
+	static var syncedStore: any SyncedKeyValueStore {
+		TestHost.isActive ? store : NSUbiquitousKeyValueStore.default
+	}
+
 	let isDeveloperBuild: Bool = {
 		if let dev = Bundle.main.object(forInfoDictionaryKey: "DeveloperEntitlements") as? String, dev == "-dev" {
 			return true
@@ -210,28 +217,28 @@ final class AppDefaults {
 
 	var ownerName: String? {
 		get {
-			NSUbiquitousKeyValueStore.default.string(forKey: Key.ownerName)
+			AppDefaults.syncedStore.string(forKey: Key.ownerName)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.ownerName)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.ownerName)
 		}
 	}
 
 	var ownerEmail: String? {
 		get {
-			NSUbiquitousKeyValueStore.default.string(forKey: Key.ownerEmail)
+			AppDefaults.syncedStore.string(forKey: Key.ownerEmail)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.ownerEmail)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.ownerEmail)
 		}
 	}
 	
 	var ownerURL: String? {
 		get {
-			NSUbiquitousKeyValueStore.default.string(forKey: Key.ownerURL)
+			AppDefaults.syncedStore.string(forKey: Key.ownerURL)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.ownerURL)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.ownerURL)
 		}
 	}
 	
@@ -266,49 +273,49 @@ final class AppDefaults {
 	
 	var automaticallyChangeLinkTitles: Bool {
 		get {
-			return NSUbiquitousKeyValueStore.default.bool(forKey: Key.automaticallyChangeLinkTitles)
+			return AppDefaults.syncedStore.bool(forKey: Key.automaticallyChangeLinkTitles)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.automaticallyChangeLinkTitles)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.automaticallyChangeLinkTitles)
 		}
 	}
 	
 	var automaticallyCreateLinks: Bool {
 		get {
-			return NSUbiquitousKeyValueStore.default.bool(forKey: Key.automaticallyCreateLinks)
+			return AppDefaults.syncedStore.bool(forKey: Key.automaticallyCreateLinks)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.automaticallyCreateLinks)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.automaticallyCreateLinks)
 		}
 	}
 	
 	var numberingStyle: Outline.NumberingStyle {
 		get {
-			guard let numberingStyleRawValue = NSUbiquitousKeyValueStore.default.string(forKey: Key.numberingStyle) else {
+			guard let numberingStyleRawValue = AppDefaults.syncedStore.string(forKey: Key.numberingStyle) else {
 				return Outline.NumberingStyle.none
 			}
 			return Outline.NumberingStyle(rawValue: numberingStyleRawValue) ?? .none
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue.rawValue, forKey: Key.numberingStyle)
+			AppDefaults.syncedStore.set(newValue.rawValue, forKey: Key.numberingStyle)
 		}
 	}
 		
 	var checkSpellingWhileTyping: Bool {
 		get {
-			return NSUbiquitousKeyValueStore.default.bool(forKey: Key.checkSpellingWhileTyping)
+			return AppDefaults.syncedStore.bool(forKey: Key.checkSpellingWhileTyping)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.checkSpellingWhileTyping)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.checkSpellingWhileTyping)
 		}
 	}
 	
 	var correctSpellingAutomatically: Bool {
 		get {
-			return NSUbiquitousKeyValueStore.default.bool(forKey: Key.correctSpellingAutomatically)
+			return AppDefaults.syncedStore.bool(forKey: Key.correctSpellingAutomatically)
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.correctSpellingAutomatically)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.correctSpellingAutomatically)
 		}
 	}
 	
@@ -428,10 +435,10 @@ final class AppDefaults {
 
 	var shortcutsMenuEntries: [String] {
 		get {
-			return NSUbiquitousKeyValueStore.default.object(forKey: Key.shortcutsMenuEntries) as? [String] ?? []
+			return AppDefaults.syncedStore.object(forKey: Key.shortcutsMenuEntries) as? [String] ?? []
 		}
 		set {
-			NSUbiquitousKeyValueStore.default.set(newValue, forKey: Key.shortcutsMenuEntries)
+			AppDefaults.syncedStore.set(newValue, forKey: Key.shortcutsMenuEntries)
 		}
 	}
 
@@ -626,3 +633,14 @@ private extension AppDefaults {
 	}
 	
 }
+
+/// What AppDefaults needs from the store for settings that sync between devices.
+protocol SyncedKeyValueStore: AnyObject {
+	func string(forKey aKey: String) -> String?
+	func bool(forKey aKey: String) -> Bool
+	func object(forKey aKey: String) -> Any?
+	func set(_ anObject: Any?, forKey aKey: String)
+}
+
+extension UserDefaults: SyncedKeyValueStore {}
+extension NSUbiquitousKeyValueStore: SyncedKeyValueStore {}

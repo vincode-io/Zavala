@@ -8,6 +8,7 @@
 import Foundation
 import Security
 import CryptoKit
+import os
 import VinOutlineKit
 
 enum LockError: LocalizedError {
@@ -33,12 +34,41 @@ enum LockError: LocalizedError {
 	}
 }
 
+/// Where an outline's AES key is kept.
+protocol LockKeyStoring: Sendable {
+	func createKey(for outlineID: EntityID) throws -> SymmetricKey
+	func retrieveKey(for outlineID: EntityID) throws -> SymmetricKey?
+	func deleteKey(for outlineID: EntityID) throws
+}
+
 final class LockKeyManager {
 
-	private static let keychainService = "io.vincode.Zavala.OutlineLock"
+	/// The app keeps outline keys in the iCloud keychain. A test host can't: the keychain isn't reachable from an
+	/// unsigned build (`errSecMissingEntitlement` on the simulator), and from a signed one a test would write real
+	/// synchronizable items into the developer's own iCloud keychain. It keeps them in memory instead.
+	nonisolated(unsafe) static var keyStore: any LockKeyStoring = TestHost.isActive ? InMemoryLockKeyStore() : KeychainLockKeyStore()
+
+	static func createKey(for outlineID: EntityID) throws -> SymmetricKey {
+		try keyStore.createKey(for: outlineID)
+	}
+
+	static func retrieveKey(for outlineID: EntityID) throws -> SymmetricKey? {
+		try keyStore.retrieveKey(for: outlineID)
+	}
+
+	static func deleteKey(for outlineID: EntityID) throws {
+		try keyStore.deleteKey(for: outlineID)
+	}
+
+}
+
+/// The real store: one synchronizable keychain item per outline.
+struct KeychainLockKeyStore: LockKeyStoring {
+
+	private let keychainService = "io.vincode.Zavala.OutlineLock"
 
 	/// Generate a new AES-256 key for an outline and store it in iCloud Keychain.
-	static func createKey(for outlineID: EntityID) throws -> SymmetricKey {
+	func createKey(for outlineID: EntityID) throws -> SymmetricKey {
 		let key = SymmetricKey(size: .bits256)
 		let keyData = key.withUnsafeBytes { Data($0) }
 
@@ -60,7 +90,7 @@ final class LockKeyManager {
 	}
 
 	/// Retrieve the AES key for an outline from Keychain.
-	static func retrieveKey(for outlineID: EntityID) throws -> SymmetricKey? {
+	func retrieveKey(for outlineID: EntityID) throws -> SymmetricKey? {
 		let query: [String: Any] = [
 			kSecClass as String: kSecClassGenericPassword,
 			kSecAttrService as String: keychainService,
@@ -82,7 +112,7 @@ final class LockKeyManager {
 	}
 
 	/// Delete the key when removing lock from an outline.
-	static func deleteKey(for outlineID: EntityID) throws {
+	func deleteKey(for outlineID: EntityID) throws {
 		let query: [String: Any] = [
 			kSecClass as String: kSecClassGenericPassword,
 			kSecAttrService as String: keychainService,
@@ -94,6 +124,27 @@ final class LockKeyManager {
 		guard status == errSecSuccess || status == errSecItemNotFound else {
 			throw LockError.keychainDeleteFailed(status)
 		}
+	}
+
+}
+
+/// What the test host uses: keys for the run only, never written anywhere.
+final class InMemoryLockKeyStore: LockKeyStoring {
+
+	private let keys = OSAllocatedUnfairLock<[EntityID: SymmetricKey]>(initialState: [:])
+
+	func createKey(for outlineID: EntityID) throws -> SymmetricKey {
+		let key = SymmetricKey(size: .bits256)
+		keys.withLock { $0[outlineID] = key }
+		return key
+	}
+
+	func retrieveKey(for outlineID: EntityID) throws -> SymmetricKey? {
+		keys.withLock { $0[outlineID] }
+	}
+
+	func deleteKey(for outlineID: EntityID) throws {
+		keys.withLock { _ = $0.removeValue(forKey: outlineID) }
 	}
 
 }
