@@ -198,10 +198,8 @@ final class ExportFormatBehaviors: VOKTestCase {
 			</html>
 
 			""")
-		// The heading at the top of the page isn't escaped: "<Chips>" is read as a tag and disappears from the page.
-		withKnownIssue("ZB-017 The title is written into Markdown and HTML without escaping, so a title containing < or > loses text") {
-			#expect(lines.contains(titleHeading))
-		}
+		// The heading at the top of the page is escaped too, so "<Chips>" isn't read as a tag.
+		#expect(lines.contains(titleHeading))
 	}
 
 	@Test("EX-006 OPML has the title, owner, tags, settings, and each row nested by level, with its note and completion")

@@ -792,27 +792,20 @@ private extension Row {
 				// The \u{fffc} character is a placeholder character for RTF. It should always be there, but if not
 				// we will insert the image markdown string anyway.
 				if offset < result.length, result.attributedSubstring(from: attachmentRange).string == "\u{fffc}" {
-					result.replaceCharacters(in: attachmentRange, with: markdownString)
+					result.replaceCharacters(in: attachmentRange, with: NSAttributedString(string: markdownString, attributes: [.markdownLiteral: true]))
 				} else {
-					result.insert(NSAttributedString(string: markdownString), at: offset)
+					result.insert(NSAttributedString(string: markdownString, attributes: [.markdownLiteral: true]), at: offset)
 				}
 			}
 		}
 
-		// Markdown will try to escape underscores in link URLs, but we don't want that. Most likely they are file names.
+		// The image Markdown is marked as literal so that it isn't escaped along with the rest of the text.
 		let markdown = result.markdownRepresentation
-		let linkURLPattern = /(!?\[[^\]]*\])\(([^)]+)\)/
-		let fixedMarkdown = markdown.replacing(linkURLPattern) { match in
-			let linkText = String(match.output.1)
-			let urlPart = String(match.output.2)
-			let fixedURL = urlPart.replacingOccurrences(of: "\\_", with: "_")
-			return "\(linkText)(\(fixedURL))"
-		}
 
 		if format {
-			return wrapMarkdownLines(fixedMarkdown)
+			return wrapMarkdownLines(markdown)
 		} else {
-			return fixedMarkdown
+			return markdown
 		}
 	}
 	

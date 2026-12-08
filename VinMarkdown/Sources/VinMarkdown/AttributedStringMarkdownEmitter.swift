@@ -66,6 +66,12 @@ struct AttributedStringMarkdownEmitter {
 			let currentAttributes = normalizedAttributedString.attributes(at: index, effectiveRange: &currentRange)
 			let currentString = normalizedNSString.substring(with: currentRange)
 
+			if currentAttributes[.markdownLiteral] != nil {
+				result += currentString
+				index = currentRange.location + currentRange.length
+				continue
+			}
+
 			var nextAttributes: [NSAttributedString.Key: Any]? = nil
 			let nextIndex = currentRange.location + currentRange.length
 			if nextIndex < normalizedLength {
@@ -112,7 +118,7 @@ struct AttributedStringMarkdownEmitter {
 			index = currentRange.location + currentRange.length
 		}
 
-		return result
+		return escapeBlockMarkers(in: result)
 	}
 
 	static func debugRepresentation(of attributedString: NSAttributedString) -> String {
@@ -281,6 +287,31 @@ private func addEscapesInMarkdownString(_ text: inout String, marker: String) {
 	}
 }
 
+/// Escapes the characters that would start a code span, a link, an autolink or HTML tag, or a character reference.
+/// A `<` only starts an autolink or tag when it's followed by a letter, `/`, `!`, or `?`, so `1 < 2` is left alone.
+private func addInlineEscapes(_ text: inout String) {
+	text = text.replacing(/[`\[\]]|<(?=[A-Za-z\/!?])/) { "\\" + $0.output }
+	text = text.replacing(/&(?=#[0-9]{1,7};|#[xX][0-9a-fA-F]{1,6};|[A-Za-z][A-Za-z0-9]{1,31};)/) { _ in "\\&" }
+}
+
+/// Escapes the characters that only mean something at the beginning or end of a line: an ATX heading marker or
+/// block quote marker at the beginning, and a closing heading sequence at the end. List markers and horizontal
+/// rules are left alone on purpose so that they can be typed into rows.
+private func escapeBlockMarkers(in markdown: String) -> String {
+	let lines = markdown.split(separator: "\n", omittingEmptySubsequences: false).map { line in
+		var line = String(line)
+		if let match = line.firstMatch(of: /^[ \t]*(?:#{1,6}(?:[ \t]|$)|>)/) {
+			let leadingWhitespace = match.output.prefix { $0 == " " || $0 == "\t" }
+			line.insert("\\", at: line.index(line.startIndex, offsetBy: leadingWhitespace.count))
+		}
+		if let match = line.firstMatch(of: /[ \t](#+)[ \t]*$/) {
+			line.insert("\\", at: match.output.1.startIndex)
+		}
+		return line
+	}
+	return lines.joined(separator: "\n")
+}
+
 private func updateMarkdownString(
 	_ result: inout String,
 	normalizedString: NSString,
@@ -304,6 +335,7 @@ private func updateMarkdownString(
 		addEscapesInMarkdownString(&text, marker: literalBackslash)
 		addEscapesInMarkdownString(&text, marker: literalAsterisk)
 		addEscapesInMarkdownString(&text, marker: literalUnderscore)
+		addInlineEscapes(&text)
 	}
 	result += text
 

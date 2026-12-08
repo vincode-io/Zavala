@@ -45,6 +45,9 @@ private let literalPlusSign = "+"
 private let literalMinusSign = "-"
 private let literalDot = "."
 private let literalExclamationPoint = "!"
+private let literalLessThan = "<"
+private let literalGreaterThan = ">"
+private let literalAmpersand = "&"
 
 private let escapeCharacter: unichar = UInt16(("\\").utf16.first!)
 private let spaceCharacter: unichar = UInt16((" ").utf16.first!)
@@ -85,6 +88,9 @@ struct InlineMarkdownParser {
 		chars += literalMinusSign
 		chars += literalDot
 		chars += literalExclamationPoint
+		chars += literalLessThan
+		chars += literalGreaterThan
+		chars += literalAmpersand
 		return CharacterSet(charactersIn: chars)
 	}()
 

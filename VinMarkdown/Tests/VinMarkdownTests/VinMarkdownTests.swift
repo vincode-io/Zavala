@@ -214,6 +214,29 @@ import Foundation
 	#expect(checkRichTextToMarkdown(attrTestString, compareString))
 }
 
+@Test func testInlineMarkerEscapes() {
+	let attrTestString = NSMutableAttributedString(string: "Fish & <Chips> [x](y) `code` &copy; &#169; AT&T 1 < 2")
+	let compareString = "Fish & \\<Chips> \\[x\\](y) \\`code\\` \\&copy; \\&#169; AT&T 1 < 2"
+	#expect(checkRichTextToMarkdown(attrTestString, compareString))
+	#expect(checkMarkdownToRichText(compareString, "[Fish & <Chips> [x](y) `code` &copy; &#169; AT&T 1 < 2](    )"))
+	#expect(checkRoundTrip(compareString))
+}
+
+@Test func testBlockMarkerEscapes() {
+	let attrTestString = NSMutableAttributedString(string: "# Not a heading\n> Not a quote\n  ## Indented\nC# stays, Issue #\n#hashtag")
+	let compareString = "\\# Not a heading\n\\> Not a quote\n  \\## Indented\nC# stays, Issue \\#\n#hashtag"
+	#expect(checkRichTextToMarkdown(attrTestString, compareString))
+	#expect(checkMarkdownToRichText(compareString, "[# Not a heading\\n> Not a quote\\n  ## Indented\\nC# stays, Issue #\\n#hashtag](    )"))
+	#expect(checkRoundTrip(compareString))
+}
+
+@Test func testMarkdownLiteralIsNotEscaped() {
+	let attrTestString = NSMutableAttributedString(string: "See _this_ ")
+	attrTestString.append(NSAttributedString(string: "![](my_files/image.png)", attributes: [.markdownLiteral: true]))
+	let compareString = "See \\_this\\_ ![](my_files/image.png)"
+	#expect(checkRichTextToMarkdown(attrTestString, compareString))
+}
+
 @Test func testBackslashEscapes() {
 	let testString = "This is two \\\\\\\\ escapes and this is \\\\\\\\\\\\ three and don't break here \\"
 	let compareString = "[This is two \\\\ escapes and this is \\\\\\ three and don't break here \\](    )"

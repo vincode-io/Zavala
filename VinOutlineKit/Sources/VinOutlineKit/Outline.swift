@@ -16,6 +16,7 @@ import CloudKit
 import OrderedCollections
 import Markdown
 import VinUtility
+import VinMarkdown
 
 public extension Notification.Name {
 	static let OutlineTagsDidChange = Notification.Name(rawValue: "OutlineTagsDidChange")
@@ -1126,7 +1127,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 	public func markdownDoc(useAltLinks: Bool = false, useSidecar: Bool = false, linkType: UTType = .md) -> String {
 		load()
 
-		var md = "# \(title ?? "")"
+		var md = "# \(markdownTitle)"
 
 		// Only Markdown gets heading links. The HTML that we generate doesn't have id attributes
 		// on its headings, so a heading anchor wouldn't have anything to link to there.
@@ -1159,6 +1160,11 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 		return wrapInHTMLDocument(body: HTMLFormatter.format(markdown))
 	}
 
+	/// The title escaped as Markdown so that characters like `<`, `*`, and `_` show up literally in the heading.
+	private var markdownTitle: String {
+		return NSAttributedString(string: title ?? "").markdownRepresentation
+	}
+
 	private func wrapInHTMLDocument(body: String) -> String {
 		var html = "<!DOCTYPE html>\n"
 		html.append("<html>\n")
@@ -1180,7 +1186,7 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 	public func markdownList(format: Bool, useAltLinks: Bool = false, useSidecar: Bool = false, linkType: UTType = .md) -> String {
 		load()
 
-		var md = "# \(title ?? "")\n\n"
+		var md = "# \(markdownTitle)\n\n"
 		rows.forEach {
 			let visitor = MarkdownListVisitor(format: format, useAltLinks: useAltLinks, useSidecar: useSidecar, numberingStyle: numberingStyle ?? .none, linkType: linkType)
 			$0.visit(visitor: visitor.visitor)

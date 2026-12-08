@@ -24,6 +24,8 @@ let vinFamilyAttribute = NSFontDescriptor.AttributeName.family
 
 public extension NSAttributedString.Key {
 	static let codeInline: NSAttributedString.Key = .init("io.vincode.VinMarkdown.CodeInline")
+	/// Text with this attribute is already Markdown, so it's written out as is, without escaping or formatting.
+	static let markdownLiteral: NSAttributedString.Key = .init("io.vincode.VinMarkdown.MarkdownLiteral")
 }
 
 public extension NSAttributedString {
