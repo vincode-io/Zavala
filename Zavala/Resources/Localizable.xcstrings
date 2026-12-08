@@ -8,6 +8,12 @@
             "state" : "machine_translated",
             "value" : "%@"
           }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
         }
       }
     },
