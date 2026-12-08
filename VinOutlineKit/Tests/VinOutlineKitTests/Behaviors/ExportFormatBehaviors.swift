@@ -109,7 +109,7 @@ final class ExportFormatBehaviors: VOKTestCase {
 			</head>
 			<body>
 			<h1>Behavior Fixture</h1>
-			<h2>Chapter</h2>
+			<h2><a id="chapter"></a>Chapter</h2>
 			<p>Chapter text</p>
 			<ul>
 			<li><p>Point</p>
