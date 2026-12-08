@@ -318,14 +318,45 @@ final class SearchBehaviors: VOKTestCase {
 			- apple and apple
 			""")
 
-		// With a longer or shorter replacement, the second match is replaced at the position it had before
-		// the first one changed the row's length. (A shorter one, such as "b", ends the app with an out-of-range error.)
+		// With a longer or shorter replacement, the second match moves with the length change and is still replaced. (#345)
 		replaceAll(outline, with: "banana")
-		withKnownIssue("#345 (ZB-018) Replace All uses the match positions from before the first replacement, so a row with two matches is corrupted when the replacement has a different length") {
-			expectOutline(outline, """
-				- banana and banana
-				""")
-		}
+		expectOutline(outline, """
+			- banana and banana
+			""")
+		undoManager.undo()
+		expectOutline(outline, """
+			- apple and apple
+			""")
+
+		replaceAll(outline, with: "b")
+		expectOutline(outline, """
+			- b and b
+			""")
+		undoManager.undo()
+		expectOutline(outline, """
+			- apple and apple
+			""")
+	}
+
+	@Test("SR-015 Replace changes the right word when an earlier match in the same row was already replaced")
+	func sr015() async throws {
+		let (outline, accountManager) = try await makeOutline("""
+			- apple and apple
+			""")
+		defer { deleteAccountManager(accountManager) }
+		outline.search(for: "apple", options: [])
+		outline.nextSearchResult()
+
+		replaceCurrent(outline, with: "banana")
+		expectOutline(outline, """
+			- banana and apple
+			""")
+
+		outline.nextSearchResult()
+		replaceCurrent(outline, with: "b")
+		expectOutline(outline, """
+			- banana and b
+			""")
 	}
 
 	@Test("SR-013 The search text is matched as typed, including characters such as + . ( ?")

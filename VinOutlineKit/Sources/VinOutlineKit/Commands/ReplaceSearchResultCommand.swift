@@ -9,8 +9,8 @@ public final class ReplaceSearchResultCommand: OutlineCommand {
 	private let coordinates: [SearchResultCoordinates]
 	private let replacementText: String
 	private var oldRowStrings = [(Row, RowStrings)]()
-	private var oldRangeLength: Int?
-	
+	private var oldRanges = [(SearchResultCoordinates, NSRange)]()
+
 	public init(actionName: String,
 				undoManager: UndoManager,
 				delegate: OutlineCommandDelegate,
@@ -25,10 +25,12 @@ public final class ReplaceSearchResultCommand: OutlineCommand {
 			oldRowStrings.append((coordinate.row, coordinate.row.rowStrings))
 		}
 		
-		if let length = coordinates.first?.range.length {
-			oldRangeLength = length
+		// Replacing can move the other matches in the affected rows, so remember all of their ranges.
+		let rows = Set(coordinates.map(\.row))
+		for coordinate in outline.searchResultCoordinates + coordinates where rows.contains(coordinate.row) {
+			oldRanges.append((coordinate, coordinate.range))
 		}
-		
+
 		super.init(actionName: actionName, undoManager: undoManager, delegate: delegate, outline: outline)
 
 	}
@@ -38,8 +40,8 @@ public final class ReplaceSearchResultCommand: OutlineCommand {
 	}
 	
 	public override func undo() {
-		for coordinate in coordinates {
-			coordinate.range.length = oldRangeLength ?? 0
+		for (coordinate, range) in oldRanges {
+			coordinate.range = range
 		}
 		
 		for (row, rowStrings) in oldRowStrings {

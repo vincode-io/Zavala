@@ -1433,22 +1433,41 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 	public func replaceSearchResults(_ coordinates: [SearchResultCoordinates], with replacement: String) {
 		var reloads = Set<Int>()
 		
+		let replacementLength = (replacement as NSString).length
+
+		// Every match that might need moving, without duplicates. SearchResultCoordinates hashes its mutable range, so use identity.
+		var seen = Set<ObjectIdentifier>()
+		let allCoordinates = (searchResultCoordinates + coordinates).filter { seen.insert(ObjectIdentifier($0)).inserted }
+
 		for coordinate in coordinates {
 			guard coordinate.range.length != 0 else { continue }
-			
+
+			let range = coordinate.range
+
 			if coordinate.isInNotes {
-				guard let attrString = coordinate.row.note else { continue }
+				guard let attrString = coordinate.row.note, NSMaxRange(range) <= attrString.length else { continue }
 				let mutableAttrString = NSMutableAttributedString(attributedString: attrString)
-				mutableAttrString.replaceCharacters(in: coordinate.range, with: replacement)
+				mutableAttrString.replaceCharacters(in: range, with: replacement)
 				coordinate.row.note = mutableAttrString
 			} else {
-				guard let attrString = coordinate.row.topic else { continue }
+				guard let attrString = coordinate.row.topic, NSMaxRange(range) <= attrString.length else { continue }
 				let mutableAttrString = NSMutableAttributedString(attributedString: attrString)
-				mutableAttrString.replaceCharacters(in: coordinate.range, with: replacement)
+				mutableAttrString.replaceCharacters(in: range, with: replacement)
 				coordinate.row.topic = mutableAttrString
 			}
-			
+
 			coordinate.range.length = 0
+
+			// The replacement changed the length of the text, so move the later matches in the same text to stay on their words.
+			let delta = replacementLength - range.length
+			if delta != 0 {
+				for other in allCoordinates where other !== coordinate
+					&& other.row == coordinate.row
+					&& other.isInNotes == coordinate.isInNotes
+					&& other.range.location >= NSMaxRange(range) {
+					other.range.location += delta
+				}
+			}
 
 			if let reload = coordinate.row.shadowTableIndex {
 				reloads.insert(reload)
