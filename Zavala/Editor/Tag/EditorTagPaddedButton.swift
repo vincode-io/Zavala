@@ -36,4 +36,15 @@ class EditorTagPaddedButton: UIButton {
 					  height: titleSize.height + titleInsets.top + titleInsets.bottom)
 	}
 
+	override func layoutSubviews() {
+		super.layoutSubviews()
+
+		// Keep the title within our insets so it keeps its padding (and truncates)
+		// when the button is constrained narrower than its intrinsic width.
+		guard let titleLabel else { return }
+		let paddedBounds = bounds.inset(by: titleInsets)
+		guard titleLabel.frame.minX < paddedBounds.minX || titleLabel.frame.maxX > paddedBounds.maxX else { return }
+		titleLabel.frame = CGRect(x: paddedBounds.minX, y: titleLabel.frame.minY, width: paddedBounds.width, height: titleLabel.frame.height)
+	}
+
 }
