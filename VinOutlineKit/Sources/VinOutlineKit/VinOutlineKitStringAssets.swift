@@ -40,4 +40,31 @@ extension String {
 	static let rowDeserializationError = String(localized: "label.text.unable-to-deserialize-row-data",
                                                 bundle: .module, comment: "Label: Unable to deserialize the row data.")
 
+	static let outlineErrorUnreadableTitle = String(localized: "label.text.unable-to-read-outline",
+													bundle: .module, comment: "Alert Title: Unable to Read Outline")
+
+	static func outlineErrorRowsFileUnreadableCopyKept(outlineTitle: String, copyName: String) -> String {
+		return String(localized: "label.text.unable-to-read-outline-copy-kept-message-\(outlineTitle)-\(copyName)",
+					  bundle: .module,
+					  comment: "Alert Message: Zavala couldn't read the rows of “Outline Title”, so it opened without them. A copy of the unreadable file was kept as “File Name”.")
+	}
+
+	static func outlineErrorRowsFileUnreadableNotSaved(outlineTitle: String) -> String {
+		return String(localized: "label.text.unable-to-read-outline-not-saved-message-\(outlineTitle)",
+					  bundle: .module,
+					  comment: "Alert Message: Zavala couldn't read the rows of “Outline Title”, so it opened without them. Changes to it won't be saved, so that the unreadable file isn't replaced.")
+	}
+
+	static func outlineErrorImagesFileUnreadableCopyKept(outlineTitle: String, copyName: String) -> String {
+		return String(localized: "label.text.unable-to-read-outline-images-copy-kept-message-\(outlineTitle)-\(copyName)",
+					  bundle: .module,
+					  comment: "Alert Message: Zavala couldn't read the images of “Outline Title”, so it opened without them. A copy of the unreadable file was kept as “File Name”.")
+	}
+
+	static func outlineErrorImagesFileUnreadableNotSaved(outlineTitle: String) -> String {
+		return String(localized: "label.text.unable-to-read-outline-images-not-saved-message-\(outlineTitle)",
+					  bundle: .module,
+					  comment: "Alert Message: Zavala couldn't read the images of “Outline Title”, so it opened without them. Changes to its images won't be saved, so that the unreadable file isn't replaced.")
+	}
+
 }

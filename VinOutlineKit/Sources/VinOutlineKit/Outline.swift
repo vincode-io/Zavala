@@ -406,6 +406,13 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 				ancestorIsLocked = isLocked
 			}
 		}
+		didSet {
+			// Removing a lock syncs every row and image again, so ones that couldn't be read without the key are replaced anyway.
+			if oldValue == true && isLocked != true {
+				isRowsFileUnreadable = false
+				isImagesFileUnreadable = false
+			}
+		}
 	}
 
 	/// Provides an encryption service for a locked outline. Set by the app layer at launch.
@@ -660,7 +667,14 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 	
 	var rowsFile: RowsFile?
 	var imagesFile: ImagesFile?
-	
+
+	/// True when the rows file is on disk but its rows couldn't be read, and no copy of it was kept. For example the
+	/// outline is locked and its key is unavailable. The rows in memory are incomplete, so they must not be saved over it.
+	var isRowsFileUnreadable = false
+
+	/// The same as `isRowsFileUnreadable`, for the images file.
+	var isImagesFileUnreadable = false
+
 	var batchCloudKitRequests = 0
 	var cloudKitRequestsIDs = Set<EntityID>()
 	
@@ -2867,10 +2881,14 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 			encryptionService = Self.encryptionServiceProvider?(id)
 		}
 
+		// Only reset here, not in unload(). A save that failed because the file was unreadable is retried after
+		// unload() returns, and it must still be refused then. Loading sets the flag again if the file still can't be read.
+		isRowsFileUnreadable = false
 		rowsFile = RowsFile(outline: self)
 		rowsFile?.load()
 
 		if includeImages {
+			isImagesFileUnreadable = false
 			imagesFile = ImagesFile(outline: self)
 			imagesFile?.load()
 		}

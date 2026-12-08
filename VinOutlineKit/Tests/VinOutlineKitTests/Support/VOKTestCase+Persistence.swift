@@ -55,6 +55,13 @@ extension VOKTestCase {
 		return account.folder.appendingPathComponent("\(outline.id.documentUUID).plist")
 	}
 
+	/// Where the outline's images are stored. Like `rowsFileURL(for:)`, used only to damage, replace, or remove the file.
+	@MainActor
+	func imagesFileURL(for outline: Outline) throws -> URL {
+		let account = try #require(outline.account)
+		return account.folder.appendingPathComponent("\(outline.id.documentUUID)_images.plist")
+	}
+
 	/// True if any file in the outline's account folder holds exactly these bytes. That is what "kept for recovery" means.
 	@MainActor
 	func accountFolderContains(_ bytes: Data, for outline: Outline) throws -> Bool {

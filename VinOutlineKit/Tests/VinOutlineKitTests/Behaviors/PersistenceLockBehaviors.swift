@@ -104,9 +104,33 @@ final class PersistenceLockBehaviors: VOKTestCase {
 		TestLockKeys.shared.makeAvailable(outline.id)
 		outline.load()
 		outline.prepareForViewing()
-		withKnownIssue("#347 (ZB-013) A save while the key is missing replaces the encrypted file with an empty outline") {
-			expectOutline(outline, start)
-		}
+		expectOutline(outline, start)
+	}
+
+	@Test("PS-033 A locked outline whose key can't be fetched does not lose its images when it is saved in the meantime")
+	func ps033() async throws {
+		let (outline, accountManager) = try await makeOutline(start)
+		defer { deleteAccountManager(accountManager) }
+		let picture = Data((0..<64).map { UInt8($0) })
+		_ = try attachImage(picture, toRowTitled: "Okapi", in: outline)
+		await lock(outline)
+
+		try await dropFromMemory(outline)
+		TestLockKeys.shared.makeUnavailable(outline.id)
+		outline.load()
+		outline.prepareForViewing()
+		#expect(outline.images?.isEmpty ?? true, "Control: without the key the images can't be read.")
+
+		// With no images in memory, a save used to delete the images file.
+		await outline.forceSave()
+		await outline.unload()
+		#expect(FileManager.default.fileExists(atPath: try imagesFileURL(for: outline).path(percentEncoded: false)),
+				"A save while the key was missing deleted the images file.")
+
+		TestLockKeys.shared.makeAvailable(outline.id)
+		outline.load()
+		outline.prepareForViewing()
+		#expect(try imageData(in: outline, rowTitled: "\u{FFFC}Okapi") == [picture])
 	}
 
 }

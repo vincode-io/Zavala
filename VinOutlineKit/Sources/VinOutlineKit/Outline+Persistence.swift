@@ -9,14 +9,22 @@ public extension Outline {
 
 	func loadRowFileData(_ data: Data) {
 		var rowData = data
-		if isLocked == true, let encryptionService {
+		if isLocked == true {
+			// Without the key the rows can't be read, but the file is fine and will read once the key is available.
+			// This also happens if a lock was removed and the key got deleted before the remove lock sync happened,
+			// in which case all the rows get synced again anyway. Either way, don't save over the file.
+			guard let encryptionService else {
+				logger.error("Rows decryption skipped: the encryption key is unavailable")
+				isRowsFileUnreadable = true
+				return
+			}
 			do {
 				if let decryptedData = try encryptionService.decrypt(data) {
 					rowData = decryptedData
 				}
 			} catch {
+				// The rows may have been saved before the lock reached this device, so try to read them as they are.
 				logger.error("Rows decryption failed: \(error.localizedDescription, privacy: .public)")
-				return
 			}
 		}
 
@@ -26,12 +34,12 @@ public extension Outline {
 		do {
 			outlineRows = try decoder.decode(OutlineRows.self, from: rowData)
 		} catch {
-			// If a lock was removed, the encryption service could be nil because the key got deleted before
-			// the remove lock sync happened. That makes it impossible to decrypt the data on disk, so we get
-			// here. It doesn't matter though because on an unlock, we sync all the rows in the outline anyway.
-			logger.info("Rows read deserialization failed: \(error.localizedDescription, privacy: .public)")
+			logger.error("Rows read deserialization failed: \(error.localizedDescription, privacy: .public)")
+			rowsFileCouldNotBeRead(data)
 			return
 		}
+
+		isRowsFileUnreadable = false
 
 		// Build the row index from decoded data
 		var tempIndex = [String: Row]()
@@ -55,6 +63,12 @@ public extension Outline {
 	}
 
 	func buildRowFileData() -> Data? {
+		// The rows in memory are missing the ones that couldn't be read, so saving them would lose those rows.
+		guard !isRowsFileUnreadable else {
+			logger.error("Rows save skipped: the rows file couldn't be read and would be replaced")
+			return nil
+		}
+
 		// Collect all rows from the row index
 		var keyedRowCoders = [String: RowCoder]()
 		for (key, row) in rowIndex {
@@ -91,14 +105,20 @@ public extension Outline {
 
 	func loadImageFileData(_ data: Data) {
 		var imageData = data
-		if isLocked == true, let encryptionService {
+		if isLocked == true {
+			// Same as the rows: without the key the images can't be read, but the file is fine, so don't save over it.
+			guard let encryptionService else {
+				logger.error("Images decryption skipped: the encryption key is unavailable")
+				isImagesFileUnreadable = true
+				return
+			}
 			do {
 				if let decryptedData = try encryptionService.decrypt(data) {
 					imageData = decryptedData
 				}
 			} catch {
+				// The images may have been saved before the lock reached this device, so try to read them as they are.
 				logger.error("Images decryption failed: \(error.localizedDescription, privacy: .public)")
-				return
 			}
 		}
 
@@ -107,9 +127,12 @@ public extension Outline {
 		do {
 			outlineImageCoders = try decoder.decode([String: [ImageCoder]].self, from: imageData)
 		} catch {
-			logger.info("Images read deserialization failed: \(error.localizedDescription, privacy: .public)")
+			logger.error("Images read deserialization failed: \(error.localizedDescription, privacy: .public)")
+			imagesFileCouldNotBeRead(data)
 			return
 		}
+
+		isImagesFileUnreadable = false
 
 		var outlineImages = [String: [Image]]()
 		for (key, imageCoders) in outlineImageCoders {
@@ -121,6 +144,13 @@ public extension Outline {
 	}
 
 	func buildImageFileData() -> Data? {
+		// The images in memory are missing the ones that couldn't be read, so saving, or deleting the file because
+		// there seem to be no images, would lose them.
+		guard !isImagesFileUnreadable else {
+			logger.error("Images save skipped: the images file couldn't be read and would be replaced")
+			return nil
+		}
+
 		guard let images, !images.isEmpty else {
 			imagesFile?.delete()
 			return nil
@@ -154,6 +184,30 @@ public extension Outline {
 		}
 
 		return imagesData
+	}
+
+	// MARK: - Unreadable Rows
+
+	/// Keeps a copy of a rows file that couldn't be read, so the next save doesn't destroy it, and tells the user.
+	private func rowsFileCouldNotBeRead(_ data: Data) {
+		let copyURL = rowsFile?.keepUnreadableCopy(of: data)
+
+		// Without a copy, the only way to keep the unreadable rows is to not save over them.
+		isRowsFileUnreadable = copyURL == nil
+
+		let error = OutlineError.rowsFileUnreadable(outlineTitle: title ?? .noTitle, copyName: copyURL?.lastPathComponent)
+		account?.accountManager?.errorHandler?.presentError(error, title: .outlineErrorUnreadableTitle)
+	}
+
+	/// Keeps a copy of an images file that couldn't be read, so the next save doesn't destroy it, and tells the user.
+	private func imagesFileCouldNotBeRead(_ data: Data) {
+		let copyURL = imagesFile?.keepUnreadableCopy(of: data)
+
+		// Without a copy, the only way to keep the unreadable images is to not save over them.
+		isImagesFileUnreadable = copyURL == nil
+
+		let error = OutlineError.imagesFileUnreadable(outlineTitle: title ?? .noTitle, copyName: copyURL?.lastPathComponent)
+		account?.accountManager?.errorHandler?.presentError(error, title: .outlineErrorUnreadableTitle)
 	}
 
 	// MARK: - Migration

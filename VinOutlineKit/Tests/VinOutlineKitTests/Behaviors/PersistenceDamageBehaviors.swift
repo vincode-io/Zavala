@@ -43,17 +43,12 @@ final class PersistenceDamageBehaviors: VOKTestCase {
 		// Control: the damaged file is what is on disk now, and the helper can find it.
 		#expect(try accountFolderContains(unreadable, for: outline))
 
-		withKnownIssue("#347 (ZB-013) Zavala loads the outline from a file it can't read and tells the user nothing") {
-			#expect(!reportedErrors.isEmpty, "Zavala loaded an outline from a file it could not read and told the user nothing.")
-		}
+		#expect(!reportedErrors.isEmpty, "Zavala loaded an outline from a file it could not read and told the user nothing.")
 
 		// The user sees an empty outline and starts typing, which saves over the file.
 		addEmptyRow(to: outline)
 		await outline.save()
-		let unreadableKept = try accountFolderContains(unreadable, for: outline)
-		withKnownIssue("#347 (ZB-013) The next save replaces the unreadable file and no copy of it is kept") {
-			#expect(unreadableKept, "The unreadable file was overwritten and no copy of it was kept.")
-		}
+		#expect(try accountFolderContains(unreadable, for: outline), "The unreadable file was overwritten and no copy of it was kept.")
 	}
 
 	@Test("PS-041 A rows file that was cut short, as after a crash in the middle of a write, is treated the same as one that can't be read")
@@ -72,16 +67,11 @@ final class PersistenceDamageBehaviors: VOKTestCase {
 
 		#expect(try accountFolderContains(Data(cutShort), for: outline))
 
-		withKnownIssue("#347 (ZB-013) Zavala loads the outline from a cut-short file and tells the user nothing") {
-			#expect(!reportedErrors.isEmpty, "Zavala loaded an outline from a cut-short file and told the user nothing.")
-		}
+		#expect(!reportedErrors.isEmpty, "Zavala loaded an outline from a cut-short file and told the user nothing.")
 
 		addEmptyRow(to: outline)
 		await outline.save()
-		let cutShortKept = try accountFolderContains(Data(cutShort), for: outline)
-		withKnownIssue("#347 (ZB-013) The next save replaces the cut-short file and no copy of it is kept") {
-			#expect(cutShortKept, "The cut-short file was overwritten and no copy of it was kept.")
-		}
+		#expect(try accountFolderContains(Data(cutShort), for: outline), "The cut-short file was overwritten and no copy of it was kept.")
 	}
 
 	@Test("PS-042 A save that fails leaves the previous copy alone, and the edit is tried again later instead of being forgotten")
@@ -90,31 +80,32 @@ final class PersistenceDamageBehaviors: VOKTestCase {
 		defer { deleteAccountManager(accountManager) }
 		await outline.forceSave()
 
-		// A read-only file stands in for any write error (full disk, lost permissions).
+		// A read-only account folder stands in for any write error (full disk, lost permissions). Saves are atomic, a
+		// new file renamed over the old one, so making only the file read-only wouldn't stop them; the folder must be.
 		let url = try rowsFileURL(for: outline)
+		let folder = url.deletingLastPathComponent()
 		let previous = try Data(contentsOf: url)
-		try FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: url.path)
+		try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
+		defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path) }
 		try typeIntoRow("Alpha", text: "Alpha!", in: outline)
 		await outline.save()
 		// Control: the write really was refused, and the previous copy is as it was.
 		#expect(try Data(contentsOf: url) == previous)
 
 		// The problem goes away, and the app saves again, as it does when the user keeps working or closes the outline.
-		try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+		try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path)
 		await outline.save()
 
 		// Closing the outline writes nothing more if the app already believes it saved, so this reads what is on disk.
 		try await reopen(outline)
-		withKnownIssue("#346 (ZB-014) After a failed save the app believes the edit is saved, so it is never written") {
-			expectOutline(outline, """
-				- Alpha!
-				- Bravo
-				- Charlie
-				""")
-		}
+		expectOutline(outline, """
+			- Alpha!
+			- Bravo
+			- Charlie
+			""")
 	}
 
-	@Test("PS-043 A save that can't build its data writes nothing, not even the unencrypted rows, and the edit is written once the outline can be saved again (#346 (ZB-014): it never is)")
+	@Test("PS-043 A save that can't build its data writes nothing, not even the unencrypted rows, and the edit is written once the outline can be saved again")
 	func ps043() async throws {
 		let (outline, accountManager) = try await makeOutline(start)
 		defer { deleteAccountManager(accountManager) }
@@ -136,13 +127,11 @@ final class PersistenceDamageBehaviors: VOKTestCase {
 		await outline.save()
 
 		try await reopen(outline)
-		withKnownIssue("#346 (ZB-014) After a save that couldn't build its data the app believes the edit is saved, so it is never written") {
-			expectOutline(outline, """
-				- Alpha!
-				- Bravo
-				- Charlie
-				""")
-		}
+		expectOutline(outline, """
+			- Alpha!
+			- Bravo
+			- Charlie
+			""")
 	}
 
 	@Test("PS-044 An outline whose rows file is missing opens as an empty outline and can be used")
@@ -159,6 +148,33 @@ final class PersistenceDamageBehaviors: VOKTestCase {
 		expectOutline(outline, "")
 		addEmptyRow(to: outline)
 		expectOutline(outline, "-")
+	}
+
+	@Test("PS-045 An images file that can't be read is treated the same as PS-040: the user is told, and the file is kept")
+	func ps045() async throws {
+		let (outline, accountManager) = try await makeOutline(start)
+		defer { deleteAccountManager(accountManager) }
+		_ = try attachImage(Data((0..<64).map { UInt8($0) }), toRowTitled: "Alpha", in: outline)
+		await outline.forceSave()
+
+		let unreadable = Data("not an images file".utf8)
+		try await dropFromMemory(outline)
+		try unreadable.write(to: imagesFileURL(for: outline))
+		outline.load()
+		outline.prepareForViewing()
+
+		#expect(!reportedErrors.isEmpty, "Zavala loaded an outline from an images file it could not read and told the user nothing.")
+
+		// The user adds a picture, which saves the images file.
+		let newPicture = Data((64..<128).map { UInt8($0) })
+		_ = try attachImage(newPicture, toRowTitled: "Bravo", in: outline)
+		await outline.save()
+		#expect(try accountFolderContains(unreadable, for: outline), "The unreadable images file was overwritten and no copy of it was kept.")
+
+		// Control: with a copy kept, the outline is saved as usual.
+		try await reopen(outline)
+		// A row that holds a picture has the picture's placeholder character at the start of its text.
+		#expect(try imageData(in: outline, rowTitled: "\u{FFFC}Bravo") == [newPicture])
 	}
 
 }

@@ -832,6 +832,216 @@
           }
         }
       }
+    },
+    "label.text.unable-to-read-outline" : {
+      "comment" : "Alert Title: Unable to Read Outline",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gliederung kann nicht gelesen werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to Read Outline"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unable to Read Outline"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unable to Read Outline"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "アウトラインを読み込めません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "无法读取大纲"
+          }
+        }
+      }
+    },
+    "label.text.unable-to-read-outline-copy-kept-message-%@-%@" : {
+      "comment" : "Alert Message: Zavala couldn't read the rows of “Outline Title”, so it opened without them. A copy of the unreadable file was kept as “File Name”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Zeilen der Gliederung „%1$@“ konnten nicht gelesen werden, daher wurde sie ohne Zeilen geöffnet. Eine Kopie der nicht lesbaren Datei wurde unter dem Namen „%2$@“ aufbewahrt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala couldn’t read the rows of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the rows of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the rows of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@”の行を読み込めなかったため、行なしで開きました。読み込めなかったファイルのコピーは“%2$@”として保存されています。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala 无法读取“%1$@”中的行，因此打开时不含这些行。无法读取的文件已另存一份副本，名为“%2$@”。"
+          }
+        }
+      }
+    },
+    "label.text.unable-to-read-outline-images-copy-kept-message-%@-%@" : {
+      "comment" : "Alert Message: Zavala couldn't read the images of “Outline Title”, so it opened without them. A copy of the unreadable file was kept as “File Name”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Bilder der Gliederung „%1$@“ konnten nicht gelesen werden, daher wurde sie ohne Bilder geöffnet. Eine Kopie der nicht lesbaren Datei wurde unter dem Namen „%2$@“ aufbewahrt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala couldn’t read the images of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the images of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the images of “%1$@”, so it opened without them. A copy of the unreadable file was kept as “%2$@”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@”の画像を読み込めなかったため、画像なしで開きました。読み込めなかったファイルのコピーは“%2$@”として保存されています。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala 无法读取“%1$@”中的图片，因此打开时不含这些图片。无法读取的文件已另存一份副本，名为“%2$@”。"
+          }
+        }
+      }
+    },
+    "label.text.unable-to-read-outline-images-not-saved-message-%@" : {
+      "comment" : "Alert Message: Zavala couldn't read the images of “Outline Title”, so it opened without them. Changes to its images won't be saved, so that the unreadable file isn't replaced.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Bilder der Gliederung „%@“ konnten nicht gelesen werden, daher wurde sie ohne Bilder geöffnet. Änderungen an ihren Bildern werden nicht gespeichert, damit die nicht lesbare Datei nicht ersetzt wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala couldn’t read the images of “%@”, so it opened without them. Changes to its images won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the images of “%@”, so it opened without them. Changes to its images won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the images of “%@”, so it opened without them. Changes to its images won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@”の画像を読み込めなかったため、画像なしで開きました。読み込めなかったファイルが置き換えられないように、画像への変更は保存されません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala 无法读取“%@”中的图片，因此打开时不含这些图片。对其图片的更改将不会被保存，以免替换无法读取的文件。"
+          }
+        }
+      }
+    },
+    "label.text.unable-to-read-outline-not-saved-message-%@" : {
+      "comment" : "Alert Message: Zavala couldn't read the rows of “Outline Title”, so it opened without them. Changes to it won't be saved, so that the unreadable file isn't replaced.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Zeilen der Gliederung „%@“ konnten nicht gelesen werden, daher wurde sie ohne Zeilen geöffnet. Änderungen daran werden nicht gespeichert, damit die nicht lesbare Datei nicht ersetzt wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala couldn’t read the rows of “%@”, so it opened without them. Changes to it won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the rows of “%@”, so it opened without them. Changes to it won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala couldn’t read the rows of “%@”, so it opened without them. Changes to it won’t be saved, so that the unreadable file isn’t replaced."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@”の行を読み込めなかったため、行なしで開きました。読み込めなかったファイルが置き換えられないように、このアウトラインへの変更は保存されません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala 无法读取“%@”中的行，因此打开时不含这些行。对此大纲的更改将不会被保存，以免替换无法读取的文件。"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
