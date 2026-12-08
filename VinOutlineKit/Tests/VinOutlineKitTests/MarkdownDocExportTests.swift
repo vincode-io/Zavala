@@ -91,6 +91,69 @@ final class MarkdownDocExportTests: VOKTestCase {
 		deleteAccountManager(accountManager)
 	}
 
+	@Test("HTML Doc export puts an anchor in a heading and links a Row Link to it")
+	func rowLinkToHeadingRowInHTMLDoc() async throws {
+		let accountManager = buildAccountManager()
+		let outline = try buildOutline(accountManager: accountManager)
+
+		let headingRow = Row(outline: outline, topicMarkdown: "My Heading", noteMarkdown: "Heading note")
+		let linkingRow = Row(outline: outline, topicMarkdown: "Linking Row")
+		outline.createRowsInsideAtEnd([headingRow, linkingRow], afterRowContainer: outline)
+
+		try link(linkingRow, to: headingRow, text: "Jump")
+
+		let html = outline.htmlDoc()
+
+		#expect(html.contains("<h2><a id=\"my-heading\"></a>My Heading</h2>"))
+		#expect(html.contains("<a href=\"#my-heading\">Jump</a>"))
+		#expect(!html.contains("zavala://row"))
+
+		deleteAccountManager(accountManager)
+	}
+
+	@Test("HTML Doc export gives repeated headings distinct anchors that Row Links can reach")
+	func rowLinksToRepeatedHeadingsInHTMLDoc() async throws {
+		let accountManager = buildAccountManager()
+		let outline = try buildOutline(accountManager: accountManager)
+
+		let firstHeadingRow = Row(outline: outline, topicMarkdown: "My Heading", noteMarkdown: "First note")
+		let secondHeadingRow = Row(outline: outline, topicMarkdown: "My Heading", noteMarkdown: "Second note")
+		let firstLinkingRow = Row(outline: outline, topicMarkdown: "First Link")
+		let secondLinkingRow = Row(outline: outline, topicMarkdown: "Second Link")
+		outline.createRowsInsideAtEnd([firstHeadingRow, secondHeadingRow, firstLinkingRow, secondLinkingRow], afterRowContainer: outline)
+
+		try link(firstLinkingRow, to: firstHeadingRow, text: "First")
+		try link(secondLinkingRow, to: secondHeadingRow, text: "Second")
+
+		let html = outline.htmlDoc()
+
+		#expect(html.contains("<a id=\"my-heading\"></a>My Heading"))
+		#expect(html.contains("<a id=\"my-heading-1\"></a>My Heading"))
+		#expect(html.contains("<a href=\"#my-heading\">First</a>"))
+		#expect(html.contains("<a href=\"#my-heading-1\">Second</a>"))
+
+		deleteAccountManager(accountManager)
+	}
+
+	@Test("HTML Doc export links a Row Link to a heading Row in another outline when using alt links")
+	func rowLinkToHeadingRowInOtherOutlineInHTMLDoc() async throws {
+		let accountManager = buildAccountManager()
+		let outline = try buildOutline(accountManager: accountManager, title: "Linking Outline")
+		let otherOutline = try buildOutline(accountManager: accountManager, title: "Other Outline")
+
+		let otherHeadingRow = Row(outline: otherOutline, topicMarkdown: "Other Heading", noteMarkdown: "Other note")
+		otherOutline.createRowsInsideAtEnd([otherHeadingRow], afterRowContainer: otherOutline)
+
+		let linkingRow = Row(outline: outline, topicMarkdown: "Linking Row")
+		outline.createRowsInsideAtEnd([linkingRow], afterRowContainer: outline)
+
+		try link(linkingRow, to: otherHeadingRow, text: "Jump")
+
+		#expect(outline.htmlDoc(useAltLinks: true).contains("<a href=\"Other_Outline.html#other-heading\">Jump</a>"))
+
+		deleteAccountManager(accountManager)
+	}
+
 	@Test("Heading slugs drop punctuation and replace spaces with hyphens")
 	func headingSlugs() {
 		#expect(MarkdownDocHeadingLinks.slug(for: "My Heading") == "my-heading")
