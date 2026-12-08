@@ -17698,6 +17698,88 @@
         }
       }
     },
+    "label.text.save-failed" : {
+      "comment" : "Label: Unable to Save Changes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Änderungen können nicht gespeichert werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to Save Changes"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to Save Changes"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to Save Changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "変更を保存できません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "无法保存更改"
+          }
+        }
+      }
+    },
+    "label.text.save-failed-message" : {
+      "comment" : "Label: Zavala is unable to save your recent changes. It will keep trying, but if you quit before a save succeeds, those changes will be lost.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala kann Ihre letzten Änderungen nicht speichern. Es wird weiterhin versucht, aber wenn Sie Zavala beenden, bevor das Speichern gelingt, gehen diese Änderungen verloren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala is unable to save your recent changes. It will keep trying, but if you quit before a save succeeds, those changes will be lost."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala is unable to save your recent changes. It will keep trying, but if you quit before a save succeeds, those changes will be lost."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavala is unable to save your recent changes. It will keep trying, but if you quit before a save succeeds, those changes will be lost."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "最近の変更を保存できません。保存は引き続き試みますが、保存が完了する前にZavalaを終了すると、これらの変更は失われます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zavala无法保存您最近的更改。它会继续尝试，但如果您在保存成功前退出，这些更改将会丢失。"
+          }
+        }
+      }
+    },
     "label.text.scroll-mode" : {
       "comment" : "Label: Scroll Mode",
       "localizations" : {

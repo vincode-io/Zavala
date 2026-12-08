@@ -401,6 +401,9 @@ extension String {
 	static let rowSpacingControlLabel = String(localized: "label.text.row-spacing", comment: "Label: Row Spacing")
 
 	static let saveControlLabel = String(localized: "button.text.save", comment: "Action: Save")
+	static let saveFailedTitle = String(localized: "label.text.save-failed", comment: "Label: Unable to Save Changes")
+	static let saveFailedMessage = String(localized: "label.text.save-failed-message",
+										  comment: "Label: Zavala is unable to save your recent changes. It will keep trying, but if you quit before a save succeeds, those changes will be lost.")
 	static let scrollModeControlLabel = String(localized: "label.text.scroll-mode", comment: "Label: Scroll Mode")
 	static let searchPlaceholder = String(localized: "label.text.search", comment: "Label: Search")
 	static let secondaryTextControlLabel = String(localized: "label.text.secondary-text", comment: "Label: Secondary Text")

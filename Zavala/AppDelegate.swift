@@ -10,6 +10,7 @@ import Foundation
 import OSLog
 import Intents
 import VinOutlineKit
+import VinUtility
 
 @MainActor var appDelegate: AppDelegate!
 
@@ -459,6 +460,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, FileActionResponder {
 		NotificationCenter.default.addObserver(self, selector: #selector(lockStateDidChange), name: .DocumentIsLockedDidChange, object: nil)
 		NotificationCenter.default.addObserver(self, selector: #selector(lockStateDidChange), name: .LockSessionDidClose, object: nil)
 		NotificationCenter.default.addObserver(self, selector: #selector(lockStateDidChange), name: .LockSessionDidOpen, object: nil)
+		NotificationCenter.default.addObserver(self, selector: #selector(managedResourceFileRepeatedlyFailedToSave(_:)), name: .ManagedResourceFileRepeatedlyFailedToSave, object: nil)
 
 		#if targetEnvironment(macCatalyst)
 		guard let pluginPath = (Bundle.main.builtInPlugInsPath as NSString?)?.appendingPathComponent("AppKitPlugin.bundle"),
@@ -968,6 +970,18 @@ private extension AppDelegate {
 
 	@objc func accountDocumentsDidChange() {
 		cleanUpHistory()
+	}
+
+	@objc func managedResourceFileRepeatedlyFailedToSave(_ note: Notification) {
+		// Several files can fail at the same time, so don't stack alerts on top of one another.
+		guard mainCoordinator?.presentedViewController == nil else { return }
+
+		var message = String.saveFailedMessage
+		if let error = note.userInfo?[ManagedResourceFile.UserInfoKeys.error] as? Error {
+			message += "\n\n\(error.localizedDescription)"
+		}
+
+		mainCoordinator?.presentError(title: .saveFailedTitle, message: message)
 	}
 
 	@objc func accountManagerAccountsDidChange() {
