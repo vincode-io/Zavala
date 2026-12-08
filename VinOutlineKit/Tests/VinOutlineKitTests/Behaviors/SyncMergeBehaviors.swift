@@ -246,4 +246,28 @@ final class SyncMergeBehaviors: VOKTestCase {
 		try await reopen(outline)
 		#expect(try outline.row(titled: "Alpha beta, from the other device").id == alpha.id, "once the key came, the other device's text was read")
 	}
+
+	@Test("SY-046 Text typed into a row that had none is merged with the server's text, not replaced by it, even when typed over several saves")
+	func sy046() async throws {
+		let (outline, _, accountManager) = try await makeCloudKitOutline(start)
+		defer { deleteAccountManager(accountManager) }
+
+		// A row with no text, as last synced.
+		let bravo = try outline.row(titled: "Bravo")
+		bravo.topic = nil
+		bravo.clearSyncData()
+
+		// Another device typed into it; this device typed too, saved after a pause and again at the end.
+		let server = try serverRecord(for: bravo) { $0[Row.CloudKitRecord.Fields.topicData] = self.topicData("Server", in: outline) }
+		bravo.topic = NSAttributedString(string: "Hel")
+		bravo.topic = NSAttributedString(string: "Hello")
+
+		// Saved and reloaded before the send, as when the app is quit.
+		let reloaded = Row(coder: bravo.toCoder())
+		#expect(reloaded.hasAncestorTopicData, "that this device changed the text is kept with the row")
+		#expect(reloaded.ancestorTopicData == nil, "and so is the text it changed from: none")
+
+		bravo.apply(conflict(serverRecord: server))
+		#expect(text(try #require(bravo.buildRecord()), Row.CloudKitRecord.Fields.topicData) == "HelloServer", "both devices' text is kept")
+	}
 }

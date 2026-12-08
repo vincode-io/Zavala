@@ -16,8 +16,10 @@ struct RowCoder: Codable {
 
 	public let cloudKitMetaData: Data?
 	public let id: String
+	public let hasAncestorTopicData: Bool
 	public let ancestorTopicData: Data?
 	public let topicData: Data?
+	public let hasAncestorNoteData: Bool
 	public let ancestorNoteData: Data?
 	public let noteData: Data?
 	public let isExpanded: Bool
@@ -35,8 +37,10 @@ struct RowCoder: Codable {
 	private enum CodingKeys: String, CodingKey {
 		case cloudKitMetaData
 		case id
+		case hasAncestorTopicData
 		case ancestorTopicData
 		case topicData
+		case hasAncestorNoteData
 		case ancestorNoteData
 		case noteData
 		case isExpanded
@@ -95,6 +99,10 @@ struct RowCoder: Codable {
 		ancestorNoteData = try? container.decode(Data.self, forKey: .ancestorNoteData)
 		noteData = try? container.decode(Data.self, forKey: .noteData)
 
+		// Rows saved before these flags existed only had an ancestor if it was non-nil
+		hasAncestorTopicData = (try? container.decode(Bool.self, forKey: .hasAncestorTopicData)) ?? (ancestorTopicData != nil)
+		hasAncestorNoteData = (try? container.decode(Bool.self, forKey: .hasAncestorNoteData)) ?? (ancestorNoteData != nil)
+
 		// Fractional indexing properties (with defaults for backward compatibility during migration)
 		self.order = (try? container.decode(String.self, forKey: .order)) ?? ""
 		self.parentID = try? container.decode(String.self, forKey: .parentID)
@@ -104,8 +112,10 @@ struct RowCoder: Codable {
 
 	init(cloudKitMetaData: Data?,
 		 id: String,
+		 hasAncestorTopicData: Bool,
 		 ancestorTopicData: Data?,
 		 topicData: Data?,
+		 hasAncestorNoteData: Bool,
 		 ancestorNoteData: Data?,
 		 noteData: Data?,
 		 isExpanded: Bool,
@@ -119,8 +129,10 @@ struct RowCoder: Codable {
 		 ancestorParentID: String?) {
 		self.cloudKitMetaData = cloudKitMetaData
 		self.id = id
+		self.hasAncestorTopicData = hasAncestorTopicData
 		self.ancestorTopicData = ancestorTopicData
 		self.topicData = topicData
+		self.hasAncestorNoteData = hasAncestorNoteData
 		self.ancestorNoteData = ancestorNoteData
 		self.noteData = noteData
 		self.isExpanded = isExpanded
@@ -138,8 +150,10 @@ struct RowCoder: Codable {
 		var container = encoder.container(keyedBy: CodingKeys.self)
 		try container.encode(cloudKitMetaData, forKey: .cloudKitMetaData)
 		try container.encode(id, forKey: .id)
+		try container.encode(hasAncestorTopicData, forKey: .hasAncestorTopicData)
 		try container.encode(ancestorTopicData, forKey: .ancestorTopicData)
 		try container.encode(topicData, forKey: .topicData)
+		try container.encode(hasAncestorNoteData, forKey: .hasAncestorNoteData)
 		try container.encode(ancestorNoteData, forKey: .ancestorNoteData)
 		try container.encode(noteData, forKey: .noteData)
 		try container.encode(isExpanded, forKey: .isExpanded)

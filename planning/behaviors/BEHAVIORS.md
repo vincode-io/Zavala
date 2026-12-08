@@ -598,6 +598,7 @@ Persistence format, record field names, and CloudKit record shape are out of sco
 | SY-043 | Rows inserted at the same place on two devices both appear between their neighbours, and both devices end up with the same order (ZB-029: they don't always) | L1 | SyncMergeBehaviors/sy043() | covered · verified 2026-12-04 · known bug ZB-029 |
 | SY-044 | A document from the older row-order-list format is given fractional order values the first time it arrives, keeping its order and nesting, and every migrated row is queued to be sent back | L1 | SyncMergeBehaviors/sy044() | covered · verified 2026-12-04 |
 | SY-045 | The lock state merges like other fields; if the encryption key isn't on this device yet, the rows wait for it (2 seconds between tries) and are read once it arrives (giving up after 5 tries is not tested) | L1 | SyncMergeBehaviors/sy045() | covered · verified 2026-12-04 |
+| SY-046 | Text typed into a row that had none is merged with the server's text, not replaced by it, even when typed over several saves | L1 | SyncMergeBehaviors/sy046() | covered · verified 2026-12-07 |
 
 ## SY: Sharing
 
@@ -696,6 +697,7 @@ Places where Zavala behaves wrongly. The test asserts the correct behavior and w
 | ZB-029 | Rows whose order values are equal are put in the order they come out of `rowIndex.values`, a dictionary, so two devices can show the same two rows in different orders (`rebuildRowsHierarchy`, then `rebalanceIfDuplicateOrders` writes that order back and queues it for sending). Two devices that insert at the same place both choose the same order value. | SY-043 | open |
 | ZB-030 | `CloudKitManager.updateSharedDatabaseChangeToken(nil)` does nothing (its `guard let token` returns for nil), so `accountDidDelete` doesn't clear the shared-database change token as it looks meant to. Harmless today: the token goes with the account's own file and folder. | SY-006 | open (very low severity) |
 | ZB-031 | Deleting the local or the iCloud account leaves the file presenters of its account file and of its open outlines' files registered with the system (`deleteLocalAccount()` and `deleteCloudKitAccount()` never suspend them). Showed up as about three leaked presenters per test, enough on the iPad simulator to stop PS-050..052 being told their file changed. | PS-060 | fixed in this series (the "Release file presenters when an account is deleted" commit; PS-060, 2026-12-05) |
+| ZB-032 | A row's text or note that was empty (nil) before this device's edit lost to the server's on a conflict, and a second edit before a sync overwrote the remembered ancestor. `Row.topicData`/`noteData` used a nil ancestor to mean "not captured yet", so an empty-text ancestor looked uncaptured: the merge saw no local change and took the server's text, and the next edit captured its intermediate text as the ancestor. Fixed with `hasAncestorTopicData`/`hasAncestorNoteData`. The same nil sentinel is still used for `Row.parentID` and several optional `Outline` and `Image` fields. | SY-046 | fixed in this series (2026-12-07) |
 
 ---
 

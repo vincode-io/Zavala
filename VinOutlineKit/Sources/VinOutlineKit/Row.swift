@@ -337,12 +337,16 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
 	
 	public var searchResultCoordinates = NSHashTable<SearchResultCoordinates>.weakObjects()
 	
+	// Whether ancestorTopicData holds the value from before this device's edit. It's tracked separately because
+	// that value can itself be nil, e.g. for a new row, and nil can't also mean "not captured yet".
+	var hasAncestorTopicData = false
 	var ancestorTopicData: Data?
 	var serverTopicData: Data?
 	var topicData: Data? {
 		willSet {
-			if isCloudKit && ancestorTopicData == nil {
+			if isCloudKit && !hasAncestorTopicData {
 				ancestorTopicData = topicData
+				hasAncestorTopicData = true
 			}
 		}
 		didSet {
@@ -350,12 +354,15 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
 		}
 	}
 	
+	// See hasAncestorTopicData
+	var hasAncestorNoteData = false
 	var ancestorNoteData: Data?
 	var serverNoteData: Data?
 	var noteData: Data? {
 		willSet {
-			if isCloudKit && ancestorNoteData == nil {
+			if isCloudKit && !hasAncestorNoteData {
 				ancestorNoteData = noteData
+				hasAncestorNoteData = true
 			}
 		}
 		didSet {
@@ -413,8 +420,10 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
 	init(coder: RowCoder) {
 		self.cloudKitMetaData = coder.cloudKitMetaData
 		self.id = coder.id
+		self.hasAncestorTopicData = coder.hasAncestorTopicData
 		self.ancestorTopicData = coder.ancestorTopicData
 		self.topicData = coder.topicData
+		self.hasAncestorNoteData = coder.hasAncestorNoteData
 		self.ancestorNoteData = coder.ancestorNoteData
 		self.noteData = coder.noteData
 		self.isExpanded = coder.isExpanded
@@ -671,8 +680,10 @@ public final class Row: NSObject, NSCopying, RowContainer, Identifiable {
 	func toCoder() -> RowCoder {
 		return RowCoder(cloudKitMetaData: cloudKitMetaData,
 						id: id,
+						hasAncestorTopicData: hasAncestorTopicData,
 						ancestorTopicData: ancestorTopicData,
 						topicData: topicData,
+						hasAncestorNoteData: hasAncestorNoteData,
 						ancestorNoteData: ancestorNoteData,
 						noteData: noteData,
 						isExpanded: isExpanded,

@@ -146,14 +146,16 @@ extension Row: VCKModel {
 		record[Row.CloudKitRecord.Fields.isComplete] = recordIsComplete ? "1" : "0"
 
 		let topicString = topicData?.toAttributedString()
-		let ancestorTopicString = ancestorTopicData?.toAttributedString()
+		// An ancestor captured as nil means the row had no text before this device's edit, so merge against empty
+		// text. Otherwise a nil ancestor reads as "not changed here" and the server's text replaces this device's.
+		let ancestorTopicString = hasAncestorTopicData ? ancestorTopicData?.toAttributedString() ?? NSAttributedString() : nil
 		let serverTopicString = serverTopicData?.toAttributedString()
 
 		let recordTopicString = merge(client: topicString, ancestor: ancestorTopicString, server: serverTopicString)
 		var recordTopicData = recordTopicString?.toData()
 
 		let noteString = noteData?.toAttributedString()
-		let ancestorNoteString = ancestorNoteData?.toAttributedString()
+		let ancestorNoteString = hasAncestorNoteData ? ancestorNoteData?.toAttributedString() ?? NSAttributedString() : nil
 		let serverNoteString = serverNoteData?.toAttributedString()
 
 		let recordNoteString = merge(client: noteString, ancestor: ancestorNoteString, server: serverNoteString)
@@ -182,9 +184,11 @@ extension Row: VCKModel {
 		ancestorIsComplete = nil
 		serverIsComplete = nil
 
+		hasAncestorTopicData = false
 		ancestorTopicData = nil
 		serverTopicData = nil
 
+		hasAncestorNoteData = false
 		ancestorNoteData = nil
 		serverNoteData = nil
 	}
