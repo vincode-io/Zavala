@@ -86,7 +86,7 @@ final class SyncMergeBehaviors: VOKTestCase {
 		#expect(text(try #require(bravo.buildRecord()), Row.CloudKitRecord.Fields.noteData) == "Server's note", "a deletion doesn't override a newer value")
 	}
 
-	@Test("SY-042 A row's text and its note are merged character by character, not replaced whole (#348 (ZB-028): a longer local insertion, or a local deletion, scrambles the merge)")
+	@Test("SY-042 A row's text and its note are merged character by character, not replaced whole")
 	func sy042() async throws {
 		let (outline, _, accountManager) = try await makeCloudKitOutline(start)
 		defer { deleteAccountManager(accountManager) }
@@ -113,9 +113,7 @@ final class SyncMergeBehaviors: VOKTestCase {
 		try typeIntoRow("Charlie", text: "Charlie and LOCAL friends", in: outline)
 		charlie.apply(conflict(serverRecord: serverCharlie))
 		let merged = text(try #require(charlie.buildRecord()), Row.CloudKitRecord.Fields.topicData)
-		withKnownIssue("#348 (ZB-028) The text merge puts a remote insertion in the wrong place when the local edit inserted several characters or deleted some") {
-			#expect(merged == "Charlie and LOCAL friends SERVER")
-		}
+		#expect(merged == "Charlie and LOCAL friends SERVER")
 	}
 
 	@Test("SY-043 Rows inserted at the same place on two devices both appear between their neighbours, and both devices end up with the same order (ZB-029: they don't always)")
