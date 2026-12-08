@@ -185,8 +185,8 @@ final class SyncReceiveBehaviors: VOKTestCase {
 		defer { deleteAccountManager(accountManager) }
 
 		// Tags: the document has "keep" and "drop"; the other device removes "drop".
-		let keep = account.createTag(name: "keep")
-		let drop = account.createTag(name: "drop")
+		let keep = try #require(account.createTag(name: "keep"))
+		let drop = try #require(account.createTag(name: "drop"))
 		outline.createTag(keep)
 		outline.createTag(drop)
 		outline.clearSyncData()

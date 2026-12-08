@@ -51,8 +51,8 @@ struct AddOutlineAppIntent: AppIntent, CustomIntentMigratedAppIntent, Predictabl
 		
 		var tags = [Tag]()
 		for tagName in tagNames ?? [] {
-			if !tagName.isEmpty {
-				await tags.append(account.createTag(name: tagName))
+			if let tag = await account.createTag(name: tagName) {
+				tags.append(tag)
 			}
 		}
 		

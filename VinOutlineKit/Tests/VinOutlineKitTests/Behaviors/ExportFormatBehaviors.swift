@@ -216,7 +216,7 @@ final class ExportFormatBehaviors: VOKTestCase {
 		outline.update(ownerEmail: "pat@example.com")
 		outline.update(ownerURL: "https://example.com/pat")
 		outline.numberingStyle = .decimal
-		outline.createTag(account.createTag(name: "work"))
+		outline.createTag(try #require(account.createTag(name: "work")))
 		outline.automaticallyCreateLinks = true
 		outline.automaticallyChangeLinkTitles = false
 		outline.checkSpellingWhileTyping = true

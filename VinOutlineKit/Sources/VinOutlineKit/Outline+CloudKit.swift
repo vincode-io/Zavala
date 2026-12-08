@@ -325,7 +325,7 @@ extension Outline: VCKModel {
         serverWebPageURL = record[Outline.CloudKitRecord.Fields.webPageURL] as? String
 
         let errorTagNames = record[Outline.CloudKitRecord.Fields.tagNames] as? [String] ?? [String]()
-        serverTagIDs = errorTagNames.map({ account.createTag(name: $0) }).map({ $0.id })
+        serverTagIDs = errorTagNames.compactMap({ account.createTag(name: $0) }).map({ $0.id })
         
         let errorDocumentLinks = record[Outline.CloudKitRecord.Fields.documentLinks] as? [String] ?? [String]()
         serverDocumentLinks = errorDocumentLinks.compactMap { EntityID(description: $0) }
@@ -532,7 +532,7 @@ private extension Outline {
 
 	func applyTags(_ record: CKRecord, _ account: Account) {
 		let serverTagNames = record[Outline.CloudKitRecord.Fields.tagNames] as? [String] ?? []
-		let serverTagIDs = serverTagNames.map({ account.createTag(name: $0) }).map({ $0.id })
+		let serverTagIDs = serverTagNames.compactMap({ account.createTag(name: $0) }).map({ $0.id })
 		
 		let oldTagNames = tags.map { $0.name }
 		let oldTagIDs = tagIDs

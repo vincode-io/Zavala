@@ -56,8 +56,8 @@ final class PersistenceReopenBehaviors: VOKTestCase {
 		outline.update(ownerName: "Pat Example")
 		outline.update(ownerEmail: "pat@example.com")
 		outline.numberingStyle = .legal
-		outline.createTag(account.createTag(name: "work"))
-		outline.createTag(account.createTag(name: "ideas"))
+		outline.createTag(try #require(account.createTag(name: "work")))
+		outline.createTag(try #require(account.createTag(name: "ideas")))
 
 		accountManager = await restart(accountManager)
 		let reopened = try openOutline(id, in: accountManager)
@@ -253,7 +253,7 @@ final class PersistenceReopenBehaviors: VOKTestCase {
 		var accountManager = buildAccountManager()
 		defer { deleteAccountManager(accountManager) }
 		let account = try #require(accountManager.localAccount)
-		let work = account.createTag(name: "work")
+		let work = try #require(account.createTag(name: "work"))
 		_ = account.createTag(name: "home")
 		let one = account.createOutline(title: "One", tags: [work])
 		let two = account.createOutline(title: "Two")

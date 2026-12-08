@@ -34,6 +34,8 @@ extension String {
 												  bundle: .module, comment: "Label: Unable to extract readable content from the web page.")
 	static let accountErrorRenameTagExists = String(localized: "label.text.tag-already-exists",
                                                     bundle: .module, comment: "Label: This Tag name already exists. Please choose a different name.")
+	static let accountErrorRenameTagEmpty = String(localized: "label.text.tag-name-empty",
+												   bundle: .module, comment: "Label: A Tag name can't be empty. Please choose a different name.")
 	static let accountErrorScopedResource =	String(localized: "label.text.unable-to-access-security-scoped-resoruces",
                                                    bundle: .module, comment: "Label: Unable to access security scoped resource.")
 

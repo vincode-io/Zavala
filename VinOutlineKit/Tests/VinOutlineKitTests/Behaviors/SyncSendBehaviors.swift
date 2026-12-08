@@ -100,7 +100,7 @@ final class SyncSendBehaviors: VOKTestCase {
 		outline.update(ownerName: "Someone")
 		await expectQueue(["document"], after: "changing the owner")
 
-		let tag = account.createTag(name: "queued")
+		let tag = try #require(account.createTag(name: "queued"))
 		outline.createTag(tag)
 		await expectQueue(["document"], after: "adding a tag")
 

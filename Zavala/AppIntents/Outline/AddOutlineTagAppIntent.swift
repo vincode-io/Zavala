@@ -7,6 +7,7 @@
 
 import Foundation
 import AppIntents
+import VinOutlineKit
 
 struct AddOutlineTagAppIntent: AppIntent, CustomIntentMigratedAppIntent, PredictableIntent, ZavalaAppIntent {
     static let intentClassName = "AddOutlineTagIntent"
@@ -46,9 +47,14 @@ struct AddOutlineTagAppIntent: AppIntent, CustomIntentMigratedAppIntent, Predict
 			throw ZavalaAppIntentError.outlineIsLocked
 		}
 
-		guard let tag = outline.account?.createTag(name: tagName) else {
+		guard let account = outline.account else {
 			await suspend()
 			throw ZavalaAppIntentError.unexpectedError
+		}
+
+		guard let tag = account.createTag(name: tagName) else {
+			await suspend()
+			throw AccountError.renameTagNameEmptyError
 		}
 		
 		outline.createTag(tag)

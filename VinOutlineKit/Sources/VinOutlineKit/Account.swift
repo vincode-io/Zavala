@@ -31,6 +31,7 @@ public enum AccountError: LocalizedError {
 	case webPageDownloadError
 	case webPageParserError
 	case renameTagNameExistsError
+	case renameTagNameEmptyError
 
 	public var errorDescription: String? {
 		switch self {
@@ -46,6 +47,8 @@ public enum AccountError: LocalizedError {
 			return .accountErrorWebPageParse
 		case .renameTagNameExistsError:
 			return .accountErrorRenameTagExists
+		case .renameTagNameEmptyError:
+			return .accountErrorRenameTagEmpty
 		case .securityScopeError:
 			return .accountErrorScopedResource
 		}
@@ -466,8 +469,7 @@ public final class Account: Identifiable, Equatable {
 
 		if let tagNodes = headNode?["tags"]?.first?["tag"] {
 			for tagNode in tagNodes {
-				if let tagName = tagNode.content {
-					let tag = createTag(name: tagName)
+				if let tagName = tagNode.content, let tag = createTag(name: tagName) {
 					outline.createTag(tag)
 				}
 			}
@@ -636,9 +638,11 @@ public final class Account: Identifiable, Equatable {
 		}).first
 	}
 	
+	/// Returns nil if the name is empty after it is normalized, for example " " or "/".
 	@discardableResult
-	public func createTag(name: String) -> Tag {
+	public func createTag(name: String) -> Tag? {
 		let normalizedName = Tag.normalize(name: name)
+		guard !normalizedName.isEmpty else { return nil }
 		
 		if let tag = tags?.first(where: { $0.name == normalizedName }) {
 			return tag
@@ -674,6 +678,10 @@ public final class Account: Identifiable, Equatable {
 		guard let accountTags = tags else { return }
 
 		let normalizedTagName = Tag.normalize(name: newTagName)
+
+		guard !normalizedTagName.isEmpty else {
+			throw AccountError.renameTagNameEmptyError
+		}
 
 		if hasTag(name: normalizedTagName) {
 			throw AccountError.renameTagNameExistsError

@@ -67,7 +67,7 @@ private extension RenameTagViewController {
 	}
 	
 	func updateUI() {
-		renameBarButtonItem.isEnabled = !(tagNameTextField.text?.isEmpty ?? true)
+		renameBarButtonItem.isEnabled = !Tag.normalize(name: tagNameTextField.text ?? "").isEmpty
 	}
 	
 }

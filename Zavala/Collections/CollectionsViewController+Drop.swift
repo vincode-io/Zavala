@@ -129,8 +129,9 @@ extension CollectionsViewController: UICollectionViewDropDelegate {
 					}
 					
 					for tagName in tagNames {
-						let tag = containerAccount.createTag(name: tagName)
-						newDocument.createTag(tag)
+						if let tag = containerAccount.createTag(name: tagName) {
+							newDocument.createTag(tag)
+						}
 					}
 					
 					newDocument.deleteAllBacklinks()

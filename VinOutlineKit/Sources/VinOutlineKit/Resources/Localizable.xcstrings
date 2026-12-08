@@ -546,6 +546,47 @@
         }
       }
     },
+    "label.text.tag-name-empty" : {
+      "comment" : "Label: A Tag name can't be empty. Please choose a different name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Tag-Name darf nicht leer sein. Bitte wählen Sie einen anderen Namen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Tag name can't be empty. Please choose a different name."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Tag name can't be empty. Please choose a different name."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Tag name can't be empty. Please choose a different name."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "タグ名を空にすることはできません。別の名前を選択してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标签名称不能为空。请选择其他名称。"
+          }
+        }
+      }
+    },
     "label.text.unable-to-access-security-scoped-resoruces" : {
       "comment" : "Label: Unable to access security scoped resource.",
       "localizations" : {

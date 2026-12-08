@@ -27,7 +27,7 @@ final class TagBehaviors: VOKTestCase {
 
 	@discardableResult
 	private func makeOutline(_ title: String, tags: [String], in account: Account) throws -> Outline {
-		let document = account.createOutline(title: title, tags: tags.map { account.createTag(name: $0) })
+		let document = account.createOutline(title: title, tags: tags.compactMap { account.createTag(name: $0) })
 		return try #require(document.outline)
 	}
 
@@ -44,11 +44,11 @@ final class TagBehaviors: VOKTestCase {
 		let (account, accountManager) = try makeAccount()
 		defer { deleteAccountManager(accountManager) }
 
-		let created = account.createTag(name: "  a / b/ ")
+		let created = try #require(account.createTag(name: "  a / b/ "))
 		#expect(created.name == "a/b")
 		#expect(names(account) == ["a", "a/b"])
 
-		#expect(account.createTag(name: "//c///d  /").name == "c/d")
+		#expect(account.createTag(name: "//c///d  /")?.name == "c/d")
 		#expect(names(account) == ["a", "a/b", "c", "c/d"])
 	}
 
@@ -57,8 +57,8 @@ final class TagBehaviors: VOKTestCase {
 		let (account, accountManager) = try makeAccount()
 		defer { deleteAccountManager(accountManager) }
 
-		let first = account.createTag(name: "work")
-		let again = account.createTag(name: " work ")
+		let first = try #require(account.createTag(name: "work"))
+		let again = try #require(account.createTag(name: " work "))
 		#expect(first.id == again.id)
 		#expect(names(account) == ["work"])
 
@@ -73,7 +73,7 @@ final class TagBehaviors: VOKTestCase {
 		let (account, accountManager) = try makeAccount()
 		defer { deleteAccountManager(accountManager) }
 
-		let deep = account.createTag(name: "a/b/c")
+		let deep = try #require(account.createTag(name: "a/b/c"))
 		#expect(names(account) == ["a", "a/b", "a/b/c"])
 		#expect((deep.level, deep.partialName, deep.parentName) == (2, "c", "a/b"))
 
@@ -190,8 +190,8 @@ final class TagBehaviors: VOKTestCase {
 		defer { deleteAccountManager(accountManager) }
 		let outline = try makeOutline("Doc", tags: ["work"], in: account)
 
-		outline.createTag(account.createTag(name: "work"))
-		outline.createTag(account.createTag(name: " work/ "))
+		outline.createTag(try #require(account.createTag(name: "work")))
+		outline.createTag(try #require(account.createTag(name: " work/ ")))
 
 		#expect(tagNames(outline) == ["work"])
 		#expect(outline.tagCount == 1)
@@ -201,7 +201,7 @@ final class TagBehaviors: VOKTestCase {
 	func tg010() async throws {
 		let (account, accountManager) = try makeAccount()
 		defer { deleteAccountManager(accountManager) }
-		let tags = [account.createTag(name: "work/plans"), account.createTag(name: "urgent")]
+		let tags = [try #require(account.createTag(name: "work/plans")), try #require(account.createTag(name: "urgent"))]
 
 		let created = try #require(account.createOutline(title: "New", tags: tags).outline)
 		#expect(tagNames(created) == ["urgent", "work/plans"])
@@ -222,8 +222,8 @@ final class TagBehaviors: VOKTestCase {
 		let (account, accountManager) = try makeAccount()
 		defer { deleteAccountManager(accountManager) }
 
-		let lower = account.createTag(name: "work")
-		let upper = account.createTag(name: "Work")
+		let lower = try #require(account.createTag(name: "work"))
+		let upper = try #require(account.createTag(name: "Work"))
 
 		#expect(lower.id != upper.id)
 		#expect(Set(names(account)) == ["work", "Work"])
@@ -237,18 +237,14 @@ final class TagBehaviors: VOKTestCase {
 		account.createTag(name: "work")
 		#expect(names(account) == ["work"])
 
-		account.createTag(name: " / ")
-		withKnownIssue("ZB-022 A name that is empty after trimming creates a tag with an empty name") {
-			#expect(names(account) == ["work"])
-		}
+		#expect(account.createTag(name: " / ") == nil)
+		#expect(account.createTag(name: " ") == nil)
+		#expect(names(account) == ["work"])
 
-		// Clear the empty tag the line above made, so the rename below is checked on its own.
-		if let empty = account.findTag(name: "") { account.forceDeleteTag(empty) }
-
-		try? account.renameTag(try tag("work", in: account), to: "  /  ")
-		withKnownIssue("ZB-022 Renaming a tag to a name that is empty after trimming gives it an empty name") {
-			#expect(names(account) == ["work"])
+		#expect(throws: AccountError.self) {
+			try account.renameTag(try tag("work", in: account), to: "  /  ")
 		}
+		#expect(names(account) == ["work"])
 	}
 
 }
