@@ -19,6 +19,10 @@ final class MarkdownDocVisitor {
 	/// Maps the ID of each Row that can be linked to onto the link that the export uses for it.
 	let headingLinks: [String: String]
 
+	/// Maps the ID of each heading Row onto the anchor ID that is written into its heading. Only the
+	/// HTML export needs these, because Markdown headings have their own implicit anchors.
+	let anchorIDs: [String: String]
+
 	var indentLevel = 0
 	var markdown = String()
 
@@ -27,11 +31,12 @@ final class MarkdownDocVisitor {
 	/// The Rows that were exported as headings, in the order that they appear in the document.
 	private(set) var headingRows = [Row]()
 
-	init(useAltLinks: Bool, useSidecar: Bool, linkType: UTType = .md, headingLinks: [String: String] = [:]) {
+	init(useAltLinks: Bool, useSidecar: Bool, linkType: UTType = .md, headingLinks: [String: String] = [:], anchorIDs: [String: String] = [:]) {
 		self.useAltLinks = useAltLinks
 		self.useSidecar = useSidecar
 		self.linkType = linkType
 		self.headingLinks = headingLinks
+		self.anchorIDs = anchorIDs
 	}
 	
 	func visitor(_ visited: Row) {
@@ -48,7 +53,9 @@ final class MarkdownDocVisitor {
 			if let noteMarkdown = visited.noteMarkdown(type: linkType, format: true, useAltLinks: useAltLinks, useSidecar: useSidecar, headingLinks: headingLinks) {
 				markdown.append("\n\n")
 				markdown.append(String(repeating: "#", count: indentLevel + 2))
-				markdown.append(" \(topicMarkdown)")
+				// An empty anchor gives the HTML heading an ID that Row Links can point at.
+				let anchor = anchorIDs[visited.id].map { "<a id=\"\($0)\"></a>" } ?? ""
+				markdown.append(" \(anchor)\(topicMarkdown)")
 				if !noteMarkdown.isEmpty {
 					markdown.append("\n\n\(noteMarkdown)")
 				}

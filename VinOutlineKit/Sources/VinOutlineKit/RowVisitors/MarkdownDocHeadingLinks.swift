@@ -23,6 +23,12 @@ struct MarkdownDocHeadingLinks {
 	let linkType: UTType
 	let useAltLinks: Bool
 
+	/// Maps the ID of each Row that this Outline exports as a heading onto the ID of the anchor that
+	/// the HTML export puts in that heading, so that the Row Links can point at it.
+	func anchorIDs() -> [String: String] {
+		return headingSlugs(for: outline)
+	}
+
 	/// Maps the ID of each Row that can be linked to onto the link that the export should use for it.
 	func build() -> [String: String] {
 		var headingLinks = [String: String]()

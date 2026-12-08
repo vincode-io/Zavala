@@ -1114,11 +1114,13 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 
 		var md = "# \(title ?? "")"
 
-		// Only Markdown gets heading links. The HTML that we generate doesn't have id attributes
-		// on its headings, so a heading anchor wouldn't have anything to link to there.
-		let headingLinks = linkType == .md ? MarkdownDocHeadingLinks(outline: self, linkType: linkType, useAltLinks: useAltLinks).build() : [String: String]()
+		// HTML headings get an anchor ID written into them, so that Row Links can point at them the
+		// same way that Markdown headings do.
+		let headingLinker = MarkdownDocHeadingLinks(outline: self, linkType: linkType, useAltLinks: useAltLinks)
+		let headingLinks = headingLinker.build()
+		let anchorIDs = linkType == .html ? headingLinker.anchorIDs() : [String: String]()
 
-		let visitor = MarkdownDocVisitor(useAltLinks: useAltLinks, useSidecar: useSidecar, linkType: linkType, headingLinks: headingLinks)
+		let visitor = MarkdownDocVisitor(useAltLinks: useAltLinks, useSidecar: useSidecar, linkType: linkType, headingLinks: headingLinks, anchorIDs: anchorIDs)
 		rows.forEach {
 			$0.visit(visitor: visitor.visitor)
 		}
