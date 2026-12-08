@@ -54,12 +54,31 @@ struct GetImagesForOutlineAppIntent: AppIntent, CustomIntentMigratedAppIntent, P
 		}
 
 		let allImages = imageGroups.flatMap({ $0 })
-		
-		for image in allImages {
-			let file = IntentFile(data: image.data!, filename: "\(image.id.imageUUID).png", type: .png)
-			files.append(file)
+
+		// Return file backed IntentFiles instead of in-memory data. In-memory data gets serialized
+		// into the reply sent back to Shortcuts, which fails with an "Unknown Error" when the
+		// outline has many or large images.
+		let dirURL = URL.temporaryDirectory.appending(path: "GetImagesForOutline").appending(path: UUID().uuidString)
+
+		do {
+			try FileManager.default.createDirectory(at: dirURL, withIntermediateDirectories: true)
+
+			for image in allImages {
+				guard let data = image.data else { continue }
+				let filename = "\(image.id.imageUUID).png"
+				let imageURL = dirURL.appending(path: filename)
+				try data.write(to: imageURL)
+
+				var file = IntentFile(fileURL: imageURL, filename: filename, type: .png)
+				file.removedOnCompletion = true
+				files.append(file)
+			}
+		} catch {
+			await outline.unload()
+			await suspend()
+			throw error
 		}
-		
+
 		await outline.unload()
 
 		await suspend()
