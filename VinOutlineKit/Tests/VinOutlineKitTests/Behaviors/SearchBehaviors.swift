@@ -405,9 +405,7 @@ final class SearchBehaviors: VOKTestCase {
 		outline.search(for: "apple", options: [])
 
 		#expect(matches(outline) == ["  apple pie"], "Control: the row is found.")
-		withKnownIssue("ZB-020 Matches are found in the trimmed text, so their positions are off by the leading spaces") {
-			#expect(outline.searchResultCoordinates.map(\.range) == [NSRange(location: 2, length: 5)])
-		}
+		#expect(outline.searchResultCoordinates.map(\.range) == [NSRange(location: 2, length: 5)])
 	}
 
 }

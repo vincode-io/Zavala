@@ -37,7 +37,7 @@ final class SearchResultVisitor {
 			return
 		}
 		
-		if let topicText = visited.topic?.string.makeSearchable() {
+		if let topicText = visited.topic.map({ searchableText($0.string) }) {
 			for match in searchRegEx.allMatches(in: topicText) {
 				let coordinates = SearchResultCoordinates(isCurrentResult: firstMatch, row: visited, isInNotes: false, range: match.range)
 				searchResultCoordinates.append(coordinates)
@@ -49,7 +49,7 @@ final class SearchResultVisitor {
 			}
 		}
 		
-		if !isNotesFilterOn, let noteText = visited.note?.string.makeSearchable() {
+		if !isNotesFilterOn, let noteText = visited.note.map({ searchableText($0.string) }) {
 			for match in searchRegEx.allMatches(in: noteText) {
 				let coordinates = SearchResultCoordinates(isCurrentResult: firstMatch, row: visited, isInNotes: true, range: match.range)
 				searchResultCoordinates.append(coordinates)
@@ -64,6 +64,11 @@ final class SearchResultVisitor {
 		visited.rows.forEach { row in
 			row.visit(visitor: visitor)
 		}
+	}
+	
+	// Don't use makeSearchable here, because it trims whitespace and the match ranges must line up with the original text
+	private func searchableText(_ text: String) -> String {
+		return text.folding(options: .diacriticInsensitive, locale: .current)
 	}
 	
 }
