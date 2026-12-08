@@ -32,5 +32,15 @@ class EditorTagViewCell: UICollectionViewCell {
 		content.delegate = delegate
 		contentConfiguration = content
 	}
+
+	// The tags section is a horizontal group that throws if a single item is wider than
+	// the group, so keep large Dynamic Type sizes and rotations from overflowing it.
+	override func preferredLayoutAttributesFitting(_ layoutAttributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {
+		let attributes = super.preferredLayoutAttributesFitting(layoutAttributes)
+		if let collectionView = superview as? UICollectionView {
+			attributes.size.width = min(attributes.size.width, collectionView.safeAreaLayoutGuide.layoutFrame.width)
+		}
+		return attributes
+	}
 	
 }
