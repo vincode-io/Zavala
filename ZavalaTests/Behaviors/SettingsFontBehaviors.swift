@@ -45,19 +45,15 @@ struct SettingsFontBehaviors {
 		}
 		#expect(fonts.rowFontConfigs[.rowTopic(1)]?.color == .primaryText)
 		#expect(fonts.rowFontConfigs[.rowNote(1)]?.color == .secondaryText)
+		#expect(fonts.rowFontConfigs[.rowNumbering(1)]?.color == .secondaryText)
 
 		// The Restore Defaults button is disabled exactly while the saved fonts equal the defaults, so on a fresh
-		// install, with nothing changed, they should be equal. They aren't: the first-launch colour upgrade turns
-		// the numbering colour from secondary to primary. Every other field matches.
+		// install, with nothing changed, they are equal (the first-launch colour upgrade keeps every default colour).
 		let defaults = OutlineFontDefaults.defaults
-		for field in fields where field != .rowNumbering(1) {
+		for field in fields {
 			#expect(fonts.rowFontConfigs[field] == defaults.rowFontConfigs[field], "\(field)")
 		}
-		#expect(fonts.rowFontConfigs[.rowNumbering(1)]?.size == defaults.rowFontConfigs[.rowNumbering(1)]?.size)
-		let sameAsDefaults = fonts == defaults
-		withKnownIssue("ZB-015 A fresh install's fonts differ from the defaults (numbering colour), so Restore Defaults is enabled") {
-			#expect(sameAsDefaults)
-		}
+		#expect(fonts == defaults)
 		var changed = fonts
 		changed.rowFontConfigs[.rowTopic(1)]?.size = 20
 		AppDefaults.shared.outlineFonts = changed

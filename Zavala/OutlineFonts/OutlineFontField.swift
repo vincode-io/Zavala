@@ -17,7 +17,7 @@ enum OutlineFontField: Hashable, Equatable, CustomStringConvertible {
 	
 	var isSecondary: Bool {
 		switch self {
-		case .tags, .rowNote, .backlinks:
+		case .tags, .rowNumbering, .rowNote, .backlinks:
 			return true
 		default:
 			return false
