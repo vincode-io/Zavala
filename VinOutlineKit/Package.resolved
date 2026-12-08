@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-async-algorithms",
       "state" : {
-        "revision" : "6c050d5ef8e1aa6342528460db614e9770d7f804",
-        "version" : "1.1.1"
+        "revision" : "13713a4ffdee8abd929f92568ee9462a46ae26e0",
+        "version" : "1.1.7"
       }
     },
     {
@@ -25,7 +25,7 @@
       "location" : "https://github.com/swiftlang/swift-cmark.git",
       "state" : {
         "branch" : "gfm",
-        "revision" : "924936d0427cb25a61169739a7660230bffa6ea6"
+        "revision" : "7898f1b3e4befeecee56cb4a3bc8eebd2cb63219"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections.git",
       "state" : {
-        "revision" : "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
-        "version" : "1.3.0"
+        "revision" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "version" : "1.7.7"
       }
     },
     {
@@ -43,7 +43,7 @@
       "location" : "https://github.com/apple/swift-markdown.git",
       "state" : {
         "branch" : "main",
-        "revision" : "55d66d9a9e8d4fd3f48d111b0d437e82fe451903"
+        "revision" : "27b7fc1a19068bcea3d2072db0ce86360d1400ed"
       }
     },
     {
@@ -52,7 +52,7 @@
       "location" : "https://github.com/vincode-io/SwiftyJSCore.git",
       "state" : {
         "branch" : "main",
-        "revision" : "eb3c79f11a48f8a1b4428eedae236dfc2b35fc0b"
+        "revision" : "3be19d78e55206ea0e8da05ff814046ae3bcbada"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/vincode-io/VinCloudKit.git",
       "state" : {
         "branch" : "main",
-        "revision" : "bffa73124f31e49e7f6ca167cf3ef9b8e9dd149e"
+        "revision" : "6ce082eeb9e2906e9f776ce2e3e3214ed056a5bc"
       }
     },
     {
@@ -79,7 +79,7 @@
       "location" : "https://github.com/vincode-io/VinUtility.git",
       "state" : {
         "branch" : "main",
-        "revision" : "d6403774ae244d55ca6548438ce8352a75772eec"
+        "revision" : "525004607b88d9d13b02b857583e4aafd5459f61"
       }
     },
     {
@@ -88,7 +88,7 @@
       "location" : "https://github.com/vincode-io/VinXML.git",
       "state" : {
         "branch" : "main",
-        "revision" : "38e83e0cf0c631e7f2aa1a0b73ac83e16f929c81"
+        "revision" : "70d0e7429a41f8e0f071ab1e2bda669cc696ed69"
       }
     }
   ],
