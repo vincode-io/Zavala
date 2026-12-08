@@ -270,7 +270,7 @@ final class SearchBehaviors: VOKTestCase {
 			""")
 	}
 
-	@Test("SR-010 A search finds text that differs only by accents: \"cafe\" finds \"caf\u{E9}\", and \"caf\u{E9}\" finds it with Ignore Case on")
+	@Test("SR-010 A search finds text that differs only by accents: \"cafe\" finds \"caf\u{E9}\", and \"caf\u{E9}\" finds \"cafe\", with or without Ignore Case")
 	func sr010() async throws {
 		let (outline, accountManager) = try await makeOutline("""
 			- A caf\u{E9} stop
@@ -291,13 +291,10 @@ final class SearchBehaviors: VOKTestCase {
 		outline.search(for: "caf\u{E9}", options: [.caseInsensitive])
 		#expect(matches(outline) == both)
 
-		// Without Ignore Case the accent in the query is kept, but the rows are searched without accents,
-		// so the row that has the accented word isn't found.
+		// Accents in the query are ignored whether or not Ignore Case is on.
 		outline.endSearching()
 		outline.search(for: "caf\u{E9}", options: [])
-		withKnownIssue("ZB-021 Without Ignore Case, the rows are searched without accents but the query keeps them, so an accented word finds nothing") {
-			#expect(matches(outline).contains("A caf\u{E9} stop"))
-		}
+		#expect(matches(outline) == both)
 	}
 
 	@Test("SR-012 Replace All changes every match in a row that has more than one, whatever the replacement's length")
