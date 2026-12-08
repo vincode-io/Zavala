@@ -44,7 +44,7 @@ extension EditorViewController: UICollectionViewDropDelegate {
 	}
 	
 	func collectionView(_ collectionView: UICollectionView, performDropWith coordinator: UICollectionViewDropCoordinator) {
-		let destinationIndexPath = correctDestinationIndexPath(session: coordinator.session)
+		let destinationIndexPath = validatedDestinationIndexPath(session: coordinator.session)
 		
 		if coordinator.session.localDragSession != nil {
 			localRowDrop(coordinator: coordinator, destinationIndexPath: destinationIndexPath)
@@ -71,6 +71,18 @@ private extension EditorViewController {
 		}
 		
 		return correctDestination
+	}
+	
+	// Only index paths in the rows section that fall within the shadow table are usable as drop targets.
+	// Anything else (title, tags, backlinks, or a stale presentation index) is treated as no destination.
+	func validatedDestinationIndexPath(session: UIDropSession) -> IndexPath? {
+		guard let indexPath = correctDestinationIndexPath(session: session),
+			  indexPath.section == adjustedRowsSection,
+			  let shadowTable = outline?.shadowTable,
+			  shadowTable.indices.contains(indexPath.row) else {
+			return nil
+		}
+		return indexPath
 	}
 	
 	func localDropProposal(session: UIDropSession, destinationIndexPath: IndexPath) -> UICollectionViewDropProposal {
@@ -227,6 +239,12 @@ private extension EditorViewController {
 	
 	func remoteRowDrop(coordinator: UICollectionViewDropCoordinator, rowGroups: [RowGroup], destinationIndexPath: IndexPath?) {
 		guard !rowGroups.isEmpty, let outline = self.outline, let shadowTable = outline.shadowTable else { return }
+
+		// The shadow table may have changed while the item providers were loading, so revalidate the destination
+		var destinationIndexPath = destinationIndexPath
+		if let indexPath = destinationIndexPath, !shadowTable.indices.contains(indexPath.row) {
+			destinationIndexPath = nil
+		}
 
 		// Dropping into a Row is easy peasy
 		if coordinator.proposal.intent == .insertIntoDestinationIndexPath, let dropInIndexPath = destinationIndexPath {
