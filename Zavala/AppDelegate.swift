@@ -922,14 +922,25 @@ private extension AppDelegate {
 	}
 	
 	@objc private func didEnterBackground() {
-		let backgroundTaskID = UIApplication.shared.beginBackgroundTask { [weak self] in
+		// The system terminates the app if the background task isn't ended by the time it expires, so
+		// whichever of the expiration handler or the sync finishes first ends it.
+		var backgroundTaskID = UIBackgroundTaskIdentifier.invalid
+
+		func endBackgroundTask() {
+			guard backgroundTaskID != .invalid else { return }
+			UIApplication.shared.endBackgroundTask(backgroundTaskID)
+			backgroundTaskID = .invalid
+		}
+
+		backgroundTaskID = UIApplication.shared.beginBackgroundTask { [weak self] in
 			self?.logger.info("CloudKit sync processing terminated for running too long.")
+			endBackgroundTask()
 		}
 
 		Task {
 			await accountManager.sync()
 			await accountManager.suspend()
-			UIApplication.shared.endBackgroundTask(backgroundTaskID)
+			endBackgroundTask()
 		}
 		
 		AppDefaults.shared.documentHistory = history.map { $0.userInfo }

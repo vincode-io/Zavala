@@ -344,13 +344,12 @@ private extension CloudKitManager {
 		}
 		
 		await requestsSemaphore.wait()
-		guard let requests = CloudKitActionRequest.load(cloudKitAccountFolder: cloudKitAccountFolder), !requests.isEmpty else {
+		guard let requests = CloudKitActionRequest.beginSending(cloudKitAccountFolder: cloudKitAccountFolder) else {
 			logger.info("No pending requests to send.")
 			requestsSemaphore.signal()
 			return
 		}
 
-		CloudKitActionRequest.clear(cloudKitAccountFolder: cloudKitAccountFolder)
 		requestsSemaphore.signal()
 
 		logger.info("Sending \(requests.count) requests.")
@@ -425,11 +424,11 @@ private extension CloudKitManager {
 			self.logger.info("Saving \(leftOverRequests.count) requests.")
 
 			await requestsSemaphore.wait()
-			CloudKitActionRequest.append(cloudKitAccountFolder: cloudKitAccountFolder, requests: leftOverRequests)
+			CloudKitActionRequest.endSending(cloudKitAccountFolder: cloudKitAccountFolder, leftOverRequests: leftOverRequests)
 			requestsSemaphore.signal()
 		} catch {
 			await requestsSemaphore.wait()
-			CloudKitActionRequest.append(cloudKitAccountFolder: cloudKitAccountFolder, requests: requests)
+			CloudKitActionRequest.endSending(cloudKitAccountFolder: cloudKitAccountFolder, leftOverRequests: requests)
 			requestsSemaphore.signal()
 
 			throw error

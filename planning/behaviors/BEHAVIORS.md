@@ -568,8 +568,9 @@ Persistence format, record field names, and CloudKit record shape are out of sco
 | SY-023 | Several queued updates for the same row are sent as one save of the row as it is now | L1 | SyncSendBehaviors/sy023() | covered · verified 2026-12-04 |
 | SY-024 | A queued update for a row, picture, or document that no longer exists is sent as a delete; a row's children and a document's rows and pictures aren't deleted one by one, since the server deletes them with their parent | L1 | SyncSendBehaviors/sy024() | covered · verified 2026-12-04 |
 | SY-025 | A save is accepted only if the server's copy hasn't changed since this device last saw it; otherwise the device merges (see SY-040s) and sends again | L1 **(?)** | — | uncovered |
-| SY-026 | If the send fails, all requests that were taken for it are put back in the queue; if it partly succeeds, only the unsent ones are | L1 **(?)** | — | uncovered |
+| SY-026 | If the send fails, all requests that were taken for it are put back in the queue; if it partly succeeds, only the unsent ones are | L1 | SyncSendBehaviors/sy026() | covered · verified 2026-12-07 |
 | SY-027 | The text and notes of a locked outline's rows are encrypted in what is sent | L1 | SyncSendBehaviors/sy027() | covered · verified 2026-12-04 |
+| SY-028 | Requests taken for a send stay on disk until the send finishes, so a device stopped mid-send sends them again; an edit made during a send is sent after it | L1 | SyncSendBehaviors/sy028() | covered · verified 2026-12-07 |
 
 ## SY: Receiving remote edits
 

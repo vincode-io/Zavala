@@ -239,4 +239,51 @@ final class SyncSendBehaviors: VOKTestCase {
 		let plainTopic = try #require(try service.decrypt(sentTopic))
 		#expect(plainTopic.toAttributedString()?.string == "Zebra secret")
 	}
+
+	@Test("SY-026 If the send fails, all requests that were taken for it are put back in the queue; if it partly succeeds, only the unsent ones are")
+	func sy026() async throws {
+		let (outline, _, manager, accountManager) = try await makeManagedCloudKitOutline(start)
+		defer { deleteAccountManager(accountManager) }
+		let folder = accountManager.cloudKitAccountFolder
+
+		try typeIntoRow("Alpha", text: "Alpha edited", in: outline)
+		try typeIntoRow("Bravo", text: "Bravo edited", in: outline)
+		_ = await settledQueue(manager)
+
+		// Failed: everything taken goes back.
+		let taken = try #require(CloudKitActionRequest.beginSending(cloudKitAccountFolder: folder))
+		CloudKitActionRequest.endSending(cloudKitAccountFolder: folder, leftOverRequests: taken)
+		#expect(describe(Array(await manager.loadRequests()), in: outline) == ["document", "row: Alpha edited", "row: Bravo edited"])
+
+		// Partly sent: only what is left over goes back.
+		let retaken = try #require(CloudKitActionRequest.beginSending(cloudKitAccountFolder: folder))
+		let unsent = retaken.filter { describe([$0], in: outline) == ["row: Bravo edited"] }
+		CloudKitActionRequest.endSending(cloudKitAccountFolder: folder, leftOverRequests: unsent)
+		#expect(describe(Array(await manager.loadRequests()), in: outline) == ["row: Bravo edited"])
+	}
+
+	@Test("SY-028 Requests taken for a send stay on disk until the send finishes, so a device stopped mid-send sends them again; an edit made during a send is sent after it")
+	func sy028() async throws {
+		let (outline, account, manager, accountManager) = try await makeManagedCloudKitOutline(start)
+		defer { deleteAccountManager(accountManager) }
+		let folder = accountManager.cloudKitAccountFolder
+
+		try typeIntoRow("Alpha", text: "Alpha edited", in: outline)
+		_ = await settledQueue(manager)
+		let taken = try #require(CloudKitActionRequest.beginSending(cloudKitAccountFolder: folder))
+		#expect(describe(Array(taken), in: outline) == ["document", "row: Alpha edited"])
+
+		// Stopped mid-send: a new manager on the same folder, as after a relaunch, still has the requests.
+		account.initializeCloudKit(errorHandler: self)
+		let restarted = try #require(account.cloudKitManager)
+		#expect(describe(Array(await restarted.loadRequests()), in: outline) == ["document", "row: Alpha edited"], "the requests being sent weren't lost")
+		let retaken = try #require(CloudKitActionRequest.beginSending(cloudKitAccountFolder: folder))
+		#expect(describe(Array(retaken), in: outline) == ["document", "row: Alpha edited"], "and the next send takes them again")
+
+		// Edited again during that send, which then succeeds: the new edit is still queued.
+		try typeIntoRow("Alpha edited", text: "Alpha edited again", in: outline)
+		_ = await settledQueue(restarted)
+		CloudKitActionRequest.endSending(cloudKitAccountFolder: folder, leftOverRequests: [])
+		#expect(describe(Array(await restarted.loadRequests()), in: outline) == ["document", "row: Alpha edited again"])
+	}
 }
