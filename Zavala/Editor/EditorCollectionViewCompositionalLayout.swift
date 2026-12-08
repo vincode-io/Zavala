@@ -116,6 +116,8 @@ private extension EditorCollectionViewCompositionalLayout {
 		
 		// At this point, all cells are left aligned
 		// Reset tracking values and add extra left padding to center align entire row
+		// Rows are centered within the safe area, which is offset from the left edge in landscape
+		let safeAreaFrame = collectionView!.safeAreaLayoutGuide.layoutFrame
 		leftMargin = leftPadding
 		maxY = -1.0
 		currentRow = 0
@@ -125,11 +127,11 @@ private extension EditorCollectionViewCompositionalLayout {
 			if layoutAttribute.frame.origin.y >= maxY {
 				
 				// This layoutAttribute represents the left-most item in the row
-				leftMargin = leftPadding
+				leftMargin = safeAreaFrame.minX + leftPadding
 				
 				// Need to bump it up by an appended margin
 				let rowWidth = rowSizes[currentRow][1] - rowSizes[currentRow][0] // last.x - first.x
-				let appendedMargin = (collectionView!.safeAreaLayoutGuide.layoutFrame.width - leftPadding  - rowWidth - leftPadding) / 2
+				let appendedMargin = (safeAreaFrame.width - leftPadding  - rowWidth - leftPadding) / 2
 				leftMargin += appendedMargin
 				
 				currentRow += 1
