@@ -17,7 +17,10 @@ final class SearchResultVisitor {
 	var firstMatch = true
 	
 	init(searchText: String, options: Outline.SearchOptions, isCompletedFilterOn: Bool, isNotesFilterOn: Bool) {
-		let search = options.contains(.wholeWords) ? "\\b\(searchText)\\b" : searchText
+		// The search text is literal, so escape any regular expression syntax it contains
+		let escapedSearchText = NSRegularExpression.escapedPattern(for: searchText)
+		// Whole words uses lookarounds instead of \b, because \b never matches next to punctuation such as the ++ in c++
+		let search = options.contains(.wholeWords) ? "(?<!\\w)\(escapedSearchText)(?!\\w)" : escapedSearchText
 		
 		if options.contains(.caseInsensitive) {
 			searchRegEx = search.searchRegEx(caseInsensitive: true)

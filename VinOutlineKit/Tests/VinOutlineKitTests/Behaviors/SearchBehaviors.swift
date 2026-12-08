@@ -374,21 +374,23 @@ final class SearchBehaviors: VOKTestCase {
 
 		outline.endSearching()
 		outline.search(for: "1+1", options: [])
-		withKnownIssue("ZB-019 The search text is used as a regular expression") {
-			#expect(matches(outline) == ["1+1=2"])
-		}
+		#expect(matches(outline) == ["1+1=2"])
 
 		outline.endSearching()
 		outline.search(for: "a.c", options: [])
-		withKnownIssue("ZB-019 The search text is used as a regular expression") {
-			#expect(matches(outline) == ["a.c"])
-		}
+		#expect(matches(outline) == ["a.c"])
 
 		outline.endSearching()
 		outline.search(for: "c++", options: [])
-		withKnownIssue("ZB-019 The search text is used as a regular expression") {
-			#expect(matches(outline) == ["c++ code"])
-		}
+		#expect(matches(outline) == ["c++ code"])
+
+		outline.endSearching()
+		outline.search(for: "c++", options: [.wholeWords])
+		#expect(matches(outline) == ["c++ code"], "Whole words works when the search text ends with punctuation.")
+
+		outline.endSearching()
+		outline.search(for: "a.c", options: [.wholeWords])
+		#expect(matches(outline) == ["a.c"])
 	}
 
 	@Test("SR-014 Matches are found at their real position in the text, even when the text starts with spaces")
