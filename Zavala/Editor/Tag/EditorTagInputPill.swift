@@ -33,6 +33,10 @@ class EditorTagInputPill: UIView {
 	var buttonIsShowing = false
 	var heightConstraint: NSLayoutConstraint?
 
+	/// The horizontal padding around the text field, matching the title insets of the tag pills. This is explicit
+	/// rather than derived from the default layout margins, which iOS 27.3 no longer guarantees to be 8.
+	static let horizontalInset = EditorTagPaddedButton.defaultTitleInsets.left
+
 	/// Matches the height of `EditorTagPaddedButton` with its default insets, so the input pill and the
 	/// tag pills line up. The text field's intrinsic height runs taller than a label's, so we can't size from it.
 	var pillHeight: CGFloat {
@@ -60,7 +64,7 @@ class EditorTagInputPill: UIView {
 		button.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(button)
 		
-		buttonWidthConstraint = button.widthAnchor.constraint(equalToConstant: layoutMargins.right)
+		buttonWidthConstraint = button.widthAnchor.constraint(equalToConstant: Self.horizontalInset)
 		textFieldTrailingConstraint = textField.trailingAnchor.constraint(equalTo: button.leadingAnchor)
 		
 		heightConstraint = heightAnchor.constraint(equalToConstant: pillHeight)
@@ -74,7 +78,7 @@ class EditorTagInputPill: UIView {
 			border.trailingAnchor.constraint(equalTo: trailingAnchor),
 			heightConstraint!,
 			textField.centerYAnchor.constraint(equalTo: border.centerYAnchor),
-			textField.leadingAnchor.constraint(equalTo: border.layoutMarginsGuide.leadingAnchor),
+			textField.leadingAnchor.constraint(equalTo: border.leadingAnchor, constant: Self.horizontalInset),
 			textField.widthAnchor.constraint(lessThanOrEqualToConstant: textFieldMaxWidth),
 			button.topAnchor.constraint(equalTo: topAnchor),
 			button.trailingAnchor.constraint(equalTo: trailingAnchor),
