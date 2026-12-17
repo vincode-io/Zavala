@@ -151,7 +151,7 @@
           "log-environment-variables": true,
           "run-on-every-build": true,
           "shell": "/bin/sh",
-          "script": "xcrun -sdk macosx swift tools/VerifyNoBS.swift  --xcode  ${PROJECT_DIR}/${PROJECT_NAME}.xcodeproj/project.pbxproj\n",
+          "script": "xcrun -sdk macosx swift tools/VerifyNoBS.swift --xcode ${PROJECT_DIR}/${PROJECT_NAME}.xcodeproj\n",
         }, {
           "kind": "copy",
           "name": "Embed Frameworks",
