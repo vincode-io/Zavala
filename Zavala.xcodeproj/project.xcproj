@@ -1,0 +1,260 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_project_debug.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_project_release.xcconfig" } },
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+      "de",
+      "en-AU",
+      "en-GB",
+      "ja",
+      "zh-Hans",
+    ],
+  },
+  "files": [
+    { "path": "Zavala.xctestplan" },
+    { "path": "README.md" },
+    { "path": "LICENSE.md" },
+    {
+      "kind": "folder",
+      "path": "Zavala",
+      "target-membership": [
+        "Zavala",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Zavala",
+          "exclusions": [
+            "Resources/Info.plist",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "AppKitPlugin",
+      "target-membership": [
+        "AppKitPlugin",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "AppKitPlugin",
+          "exclusions": [
+            "Resources/Info.plist",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "SpotlightIndexExtension",
+      "membership-exceptions": [
+        {
+          "target": "SpotlightIndexExtension",
+          "inclusions": [
+            "IndexRequestHandler.swift",
+            "InfoPlist.xcstrings",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "ShareExtension",
+      "target-membership": [
+        "ShareExtension",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "ShareExtension",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "Shared",
+      "target-membership": [
+        "SpotlightIndexExtension",
+        "Zavala",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "SpotlightIndexExtension",
+          "exclusions": [
+            "WebImportQueue.swift",
+          ],
+        }, {
+          "target": "ShareExtension",
+          "inclusions": [
+            "WebImportQueue.swift",
+          ],
+        },
+      ],
+    },
+    { "kind": "folder", "path": "xcconfig" },
+    { "kind": "folder", "path": "ZavalaTests", "target-membership": [ "ZavalaTests" ] },
+    { "kind": "folder", "path": "ZavalaUITests", "target-membership": [ "ZavalaUITests" ] },
+    {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<SDK>/System/Library/Frameworks/SwiftUI.framework" },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/Zavala.app", "id": "5181A9342554D92000C153E8", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/AppKitPlugin.bundle", "id": "51E060AF25A4547400194066", "type": "wrapper.cfbundle", "index": false, "target-membership": [ { "build-phase": "Zavala/copy/Embed PlugIns", "platforms": [ "maccatalyst" ], "code-sign-on-copy": true, "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/SpotlightIndexExtension.appex", "id": "515D452026BB553600228229", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Zavala/copy/Embed PlugIns", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/ShareExtension.appex", "id": "512E3D8930241EA00028D3F6", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Zavala/copy/Embed PlugIns", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/ZavalaTests.xctest", "id": "08E1201F3078EB5900D7D99D", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/ZavalaUITests.xctest", "id": "08E123FB3079FC7300D7D99D", "type": "wrapper.cfbundle", "index": false },
+      ],
+    },
+    { "path": "VinMarkdown" },
+    { "path": "VinOutlineKit" },
+  ],
+  "targets": [
+    {
+      "name": "Zavala",
+      "id": "5181A9332554D92000C153E8",
+      "product": "Products/Zavala.app",
+      "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_iOSapp_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_iOSapp_target.xcconfig" } },
+      ],
+      "dependencies": [
+        { "target": "AppKitPlugin", "platforms": [ "maccatalyst" ] },
+        "SpotlightIndexExtension",
+        "ShareExtension",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        {
+          "kind": "script",
+          "name": "Update Info.plist",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "${SRCROOT}/tools/PlistBuildInfo.sh\n",
+        },
+        "resources",
+        {
+          "kind": "script",
+          "name": "Run VerifyNoBS",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "xcrun -sdk macosx swift tools/VerifyNoBS.swift  --xcode  ${PROJECT_DIR}/${PROJECT_NAME}.xcodeproj/project.pbxproj\n",
+        }, {
+          "kind": "copy",
+          "name": "Embed Frameworks",
+          "bundle-base-path": "frameworks-directory",
+        }, {
+          "kind": "copy",
+          "name": "Embed PlugIns",
+          "bundle-base-path": "plugins-directory",
+        },
+      ],
+      "package-product-members": [
+        {
+          "product-name": "VinOutlineKit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+    }, {
+      "name": "AppKitPlugin",
+      "id": "51E060AE25A4547400194066",
+      "product": "Products/AppKitPlugin.bundle",
+      "product-type": "bundle",
+      "last-swift-migration": "12.3",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_appkitplugin_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_appkitplugin_target.xcconfig" } },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    }, {
+      "name": "SpotlightIndexExtension",
+      "id": "515D451F26BB553600228229",
+      "product": "Products/SpotlightIndexExtension.appex",
+      "product-type": "app-extension",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_spotlightext_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_spotlightext_target.xcconfig" } },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "product-name": "VinOutlineKit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+    }, {
+      "name": "ShareExtension",
+      "id": "512E3D8830241EA00028D3F6",
+      "product": "Products/ShareExtension.appex",
+      "product-type": "app-extension",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_shareext_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_shareext_target.xcconfig" } },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    }, {
+      "name": "ZavalaTests",
+      "id": "08E1201E3078EB5900D7D99D",
+      "product": "Products/ZavalaTests.xctest",
+      "product-type": "bundle.unit-test",
+      "test-host-target": "Zavala",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_tests_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_tests_target.xcconfig" } },
+      ],
+      "dependencies": [
+        "Zavala",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    }, {
+      "name": "ZavalaUITests",
+      "id": "08E123FA3079FC7300D7D99D",
+      "product": "Products/ZavalaUITests.xctest",
+      "product-type": "bundle.ui-testing",
+      "test-host-target": "Zavala",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "xcconfig", "relative-path": "Zavala_uitests_target.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "xcconfig", "relative-path": "Zavala_uitests_target.xcconfig" } },
+      ],
+      "dependencies": [
+        "Zavala",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    },
+  ],
+  "last-upgrade": "16.0",
+  "last-swift-update": "27.0",
+}
