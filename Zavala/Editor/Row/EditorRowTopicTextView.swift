@@ -30,6 +30,7 @@ protocol EditorRowTopicTextViewDelegate: AnyObject {
 	func shouldMoveLeftOnReturn(_: EditorRowTopicTextView, rowID: String, topic: NSAttributedString?) -> Bool
 	func editLink(_: EditorRowTopicTextView, _ link: String?, text: String?, range: NSRange)
 	func zoomImage(_: EditorRowTopicTextView, _ image: UIImage, rect: CGRect)
+	func expandSampleText(_: EditorRowTopicTextView, rowID: String, command: SampleTextCommand)
 }
 
 class EditorRowTopicTextView: EditorRowTextView {
@@ -313,6 +314,12 @@ extension EditorRowTopicTextView: UITextViewDelegate {
 			return false
 		case "\n":
 			saveTextAsSeparateUndoStep()
+			// A row that holds only a sample-text command is replaced by its text when Return is pressed.
+			if let command = SampleTextCommand(attributedText.string) {
+				isTextChanged = false
+				editorDelegate?.expandSampleText(self, rowID: rowID, command: command)
+				return false
+			}
 			if cursorIsAtBeginning {
 				if editorDelegate?.shouldMoveLeftOnReturn(self, rowID: rowID, topic: cleansedAttributedText) ?? false {
 					isTextChanged = false

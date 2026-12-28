@@ -244,6 +244,10 @@ extension EditorRowContentView: EditorRowTopicTextViewDelegate {
 	func createRow(_: EditorRowTopicTextView, afterRowID: String, rowStrings: RowStrings) {
 		appliedConfiguration?.delegate?.editorRowCreateRow(afterRowID: afterRowID, rowStrings: rowStrings)
 	}
+
+	func expandSampleText(_: EditorRowTopicTextView, rowID: String, command: SampleTextCommand) {
+		appliedConfiguration?.delegate?.editorRowExpandSampleText(rowID: rowID, command: command)
+	}
 	
 	func splitRow(_: EditorRowTopicTextView, rowID: String, topic: NSAttributedString, cursorPosition: Int) {
 		appliedConfiguration?.delegate?.editorRowSplitRow(rowID: rowID, topic: topic, cursorPosition: cursorPosition)

@@ -26,6 +26,7 @@ protocol EditorRowViewCellDelegate: AnyObject {
 	func editorRowDeleteRow(rowID: String, rowStrings: RowStrings)
 	func editorRowCreateRow(beforeRowID: String, rowStrings: RowStrings?, moveCursor: Bool)
 	func editorRowCreateRow(afterRowID: String, rowStrings: RowStrings?)
+	func editorRowExpandSampleText(rowID: String, command: SampleTextCommand)
 	func editorRowSplitRow(rowID: String, topic: NSAttributedString, cursorPosition: Int)
 	func editorRowJoinRowWithPreviousSibling(rowID: String, attrText: NSAttributedString)
 	func editorRowShouldMoveLeftOnReturn(rowID: String, topic: NSAttributedString?) -> Bool

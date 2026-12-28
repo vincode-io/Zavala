@@ -2156,6 +2156,31 @@ extension EditorViewController: EditorRowViewCellDelegate {
 		createRow(beforeRows: [beforeRow], rowStrings: rowStrings, moveCursor: moveCursor)
 	}
 	
+	/// Replaces a row that holds a sample-text command with the text it makes. The first row takes the command's place,
+	/// and the rest become rows after it at the same level.
+	func editorRowExpandSampleText(rowID: String, command: SampleTextCommand) {
+		guard let row = outline?.findRow(id: rowID), let first = command.rows.first else { return }
+
+		textChanged(row: row,
+					rowStrings: .topicMarkdown(first),
+					isInNotes: false,
+					selection: NSRange(location: first.utf16.count, length: 0))
+
+		// Each new row goes after the one before it. The row strings given to createRow go to the row it follows, not to
+		// the new row, so the new row is created empty and its text is set once it is in the outline.
+		var anchor = row
+		for text in command.rows.dropFirst() {
+			createRow(afterRows: [anchor])
+			guard let index = anchor.shadowTableIndex, let table = outline?.shadowTable, index + 1 < table.count else { break }
+			let newRow = table[index + 1]
+			textChanged(row: newRow,
+						rowStrings: .topicMarkdown(text),
+						isInNotes: false,
+						selection: NSRange(location: text.utf16.count, length: 0))
+			anchor = newRow
+		}
+	}
+
 	func editorRowCreateRow(afterRowID: String, rowStrings: RowStrings?) {
 		guard let afterRow = outline?.findRow(id: afterRowID) else { return }
 		createRow(afterRows: [afterRow], rowStrings: rowStrings)
