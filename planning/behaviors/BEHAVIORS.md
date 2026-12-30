@@ -151,6 +151,7 @@ Drafted from reading Zavala's code (Task 6). A **(?)** marks a sentence I'm not 
 | ED-192 | Dropping rows onto themselves or their own descendants does nothing | L1 | DropBehaviors/ed192() | covered · verified 2026-10-09 |
 | ED-193 | Dropping rows from another outline copies them into this outline; the source outline is unchanged | L1 | DropBehaviors/ed193() | covered · verified 2026-10-09 |
 | ED-194 | Undo of a drop restores both the source and destination positions | L1 | DropBehaviors/ed194() | covered · verified 2026-10-09 |
+| ED-195 | Moving several rows down together keeps them together, in order, at the drop position | L1 | DropBehaviors/ed195() | covered · verified 2026-12-29 (failed before the fix) |
 
 Drag and drop is tested at the command level: a test can't perform a real drag, so each test runs the command the editor's drop delegate runs, with the destination the delegate computes. Open question: dragging a row *down* among its own siblings may land one place too far, because the delegate computes the index before the dragged row is removed (`Outline.moveRows` doesn't adjust it). That depends on UIKit's drag layout, so it needs a real drag (by hand, or an L3 flow in Task 19).
 
@@ -648,7 +649,7 @@ Every editing command and its behaviors, as the Task 6 cross-check. A command wi
 | Hide Notes (filter) | ED-156 |
 | Copy, Cut · CutRowCommand; Paste · PasteRowCommand | ED-170–173, ED-175 |
 | Ctrl-Cmd-R · DuplicateRowCommand | ED-174–175 |
-| Drag/drop · LocalDropRowCommand, RemoteDropRowCommand | ED-190–194 |
+| Drag/drop · LocalDropRowCommand, RemoteDropRowCommand | ED-190–195 |
 | Opt-Cmd-G · GroupRowsCommand | ED-210–211, ED-214 |
 | Opt-Cmd-S · SortRowsCommand | ED-212–214 |
 | ↑ ↓, Ctrl-P, Ctrl-N | ED-230–235 |

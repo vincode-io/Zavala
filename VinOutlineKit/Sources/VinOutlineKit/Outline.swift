@@ -2798,7 +2798,10 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 		moveRows(rowMoves)
 	}
 
-	func moveRows(_ rowMoves: [RowMove], rowStrings: RowStrings? = nil) {
+	/// Moves rows one at a time, so each child index applies to the parent as the earlier moves left it. With
+	/// `removingAllFirst`, every row is taken out before any is put back, so each child index is the row's final
+	/// position. A drop needs that: otherwise a row still waiting to move shifts the ones inserted before it.
+	func moveRows(_ rowMoves: [RowMove], rowStrings: RowStrings? = nil, removingAllFirst: Bool = false) {
 		// Never allow a row to be moved into itself or one of its own descendants. Doing so would
 		// create a cycle in the row tree and cause infinite recursion when reindexing the rows.
 		let rowMoves = rowMoves.filter { rowMove in
@@ -2842,8 +2845,16 @@ public final class Outline: RowContainer, Identifiable, Equatable, Hashable {
 		}
 		
 		// Move the rows in the tree
+		if removingAllFirst {
+			for rowMove in sortedRowMoves {
+				rowMove.row.parent?.removeRow(rowMove.row)
+			}
+		}
+		
 		for rowMove in sortedRowMoves {
-			rowMove.row.parent?.removeRow(rowMove.row)
+			if !removingAllFirst {
+				rowMove.row.parent?.removeRow(rowMove.row)
+			}
 			
 			if let parentRow = rowMove.row.parent as? Row {
 				autoCompleteUncomplete(row: parentRow)

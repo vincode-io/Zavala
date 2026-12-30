@@ -167,6 +167,34 @@ final class DropBehaviors: VOKTestCase {
 			""")
 	}
 
+	@Test("ED-195 Moving several rows down together keeps them together, in order, at the drop position")
+	func ed195() async throws {
+		let original = """
+			- A
+			- B
+			- C
+			- D
+			- E
+			"""
+		// The index counts the rows that aren't being dragged, so 2 is just after D when A and B are moved.
+		let cases: [(rows: [String], index: Int, after: [String])] = [
+			(["A", "B"], 1, ["C", "A", "B", "D", "E"]),
+			(["A", "B"], 2, ["C", "D", "A", "B", "E"]),
+			(["A", "B"], 3, ["C", "D", "E", "A", "B"]),
+			(["A", "D"], 2, ["B", "C", "A", "D", "E"])
+		]
+
+		for drag in cases {
+			let (outline, accountManager) = try await makeOutline(original)
+			defer { deleteAccountManager(accountManager) }
+			undoManager.removeAllActions()
+
+			drop(drag.rows, in: outline, toParent: outline, at: drag.index)
+
+			expectEdit(outline, before: original, after: drag.after.map { "- \($0)" }.joined(separator: "\n"))
+		}
+	}
+
 	// MARK: Helpers
 
 	/// What a drop of rows from this outline does once the editor has worked out the destination.

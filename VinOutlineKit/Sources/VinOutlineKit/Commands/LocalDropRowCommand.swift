@@ -30,11 +30,11 @@ public final class LocalDropRowCommand: OutlineCommand {
 	}
 	
 	public override func perform() {
-		outline.moveRows(rowMoves, rowStrings: nil)
+		outline.moveRows(rowMoves, rowStrings: nil, removingAllFirst: true)
 	}
 	
 	public override func undo() {
-		outline.moveRows(restoreMoves, rowStrings: nil)
+		outline.moveRows(restoreMoves, rowStrings: nil, removingAllFirst: true)
 	}
 	
 }
